@@ -1,0 +1,1017 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>ScrollEarn Pro - Withdraw</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        /* ====== EXACT STYLES FROM PROFILE PAGE ====== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        :root {
+            --primary: #fe2c55;
+            --primary-dark: #e02648;
+            --secondary: #25f4ee;
+            --accent: #ffd700;
+            --dark: #0a0a0f;
+            --darker: #050508;
+            --card: #12121a;
+            --light: #ffffff;
+            --gray: #8a8b91;
+            --gray-light: #b0b1b5;
+            --success: #00d084;
+            --success-dark: #00a859;
+            --warning: #ffa500;
+            --gradient-primary: linear-gradient(135deg, #fe2c55 0%, #ff6b6b 100%);
+            --gradient-secondary: linear-gradient(135deg, #25f4ee 0%, #00d084 100%);
+            --gradient-gold: linear-gradient(135deg, #ffd700 0%, #ffaa00 100%);
+            --shadow-glow: 0 0 30px rgba(254, 44, 85, 0.3);
+            --shadow-card: 0 10px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--darker);
+            color: var(--light);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .app-container {
+            max-width: 414px;
+            margin: 0 auto;
+            min-height: 100vh;
+            position: relative;
+            padding-bottom: 100px;
+        }
+
+        /* Header */
+        .header {
+            position: sticky;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            z-index: 100;
+            background: rgba(5, 5, 8, 0.95);
+            backdrop-filter: blur(20px);
+            padding: 0 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .header-title {
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        .header-action {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 18px;
+            border: none;
+            color: var(--light);
+            transition: all 0.3s ease;
+        }
+
+        .header-action:active {
+            transform: scale(0.95);
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        /* Withdraw Form Card */
+        .withdraw-card {
+            background: var(--card);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 24px;
+            padding: 24px;
+            margin: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .withdraw-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--gradient-primary);
+        }
+
+        .balance-display {
+            background: rgba(254, 44, 85, 0.1);
+            border-radius: 16px;
+            padding: 16px;
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .balance-icon {
+            width: 48px;
+            height: 48px;
+            background: var(--gradient-primary);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            color: white;
+        }
+
+        .balance-info {
+            flex: 1;
+        }
+
+        .balance-label {
+            font-size: 12px;
+            color: var(--gray);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .balance-value {
+            font-size: 28px;
+            font-weight: 800;
+            display: flex;
+            align-items: baseline;
+            gap: 4px;
+        }
+
+        .balance-currency {
+            font-size: 16px;
+            color: var(--success);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--gray-light);
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+        }
+
+        .form-select, .form-input {
+            width: 100%;
+            padding: 16px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            color: var(--light);
+            font-size: 15px;
+            font-family: 'Inter', sans-serif;
+            transition: all 0.3s ease;
+            appearance: none;
+        }
+
+        .form-select {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%238a8b91' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 16px center;
+            background-size: 16px;
+        }
+
+        .form-select:focus, .form-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: rgba(254, 44, 85, 0.05);
+        }
+
+        .form-select option {
+            background: var(--card);
+            color: var(--light);
+        }
+
+        .input-with-action {
+            position: relative;
+        }
+
+        .account-name-field {
+            margin-top: 8px;
+            padding: 12px 16px;
+            background: rgba(0, 208, 132, 0.05);
+            border-radius: 12px;
+            color: var(--success);
+            font-size: 15px;
+            font-weight: 500;
+            border-left: 3px solid var(--success);
+            display: none;
+        }
+
+        .account-name-field.show {
+            display: block;
+        }
+
+        .account-name-field i {
+            margin-right: 8px;
+        }
+
+        .withdraw-btn {
+            width: 100%;
+            background: var(--gradient-primary);
+            color: white;
+            border: none;
+            padding: 18px;
+            border-radius: 16px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 20px rgba(254, 44, 85, 0.3);
+            margin-top: 24px;
+        }
+
+        .withdraw-btn:active {
+            transform: scale(0.98);
+            box-shadow: 0 2px 10px rgba(254, 44, 85, 0.2);
+        }
+
+        .withdraw-btn:disabled {
+            background: var(--gray);
+            cursor: not-allowed;
+            box-shadow: none;
+            opacity: 0.5;
+        }
+
+        .history-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 16px;
+            color: var(--gray);
+            font-size: 14px;
+            text-decoration: none;
+            padding: 12px;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+        }
+
+        .history-link:active {
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--light);
+        }
+
+        .info-note {
+            background: rgba(255, 215, 0, 0.1);
+            border-left: 4px solid var(--warning);
+            padding: 14px;
+            border-radius: 12px;
+            font-size: 13px;
+            color: var(--gray-light);
+            margin: 20px 0 10px;
+            display: flex;
+            gap: 10px;
+        }
+
+        .info-note i {
+            color: var(--warning);
+            font-size: 16px;
+        }
+
+        /* Modal Styles */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(8px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            padding: 20px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .modal-overlay.show {
+            display: flex;
+            opacity: 1;
+        }
+
+        .modal-card {
+            background: var(--card);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 24px;
+            padding: 28px;
+            width: 100%;
+            max-width: 360px;
+            text-align: center;
+            transform: scale(0.9);
+            transition: transform 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .modal-overlay.show .modal-card {
+            transform: scale(1);
+        }
+
+        .modal-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--gradient-primary);
+        }
+
+        .modal-icon {
+            width: 64px;
+            height: 64px;
+            background: var(--gradient-primary);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 28px;
+            color: white;
+            box-shadow: var(--shadow-glow);
+        }
+
+        .modal-icon.processing {
+            background: var(--gradient-secondary);
+            animation: pulse 1.5s infinite;
+        }
+
+        .modal-title {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .modal-text {
+            font-size: 15px;
+            color: var(--gray-light);
+            margin-bottom: 24px;
+            line-height: 1.5;
+        }
+
+        .modal-amount {
+            font-size: 32px;
+            font-weight: 800;
+            color: var(--success);
+            margin: 16px 0;
+        }
+
+        .modal-buttons {
+            display: flex;
+            gap: 12px;
+        }
+
+        .modal-btn {
+            flex: 1;
+            padding: 16px;
+            border-radius: 14px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            transition: all 0.3s ease;
+        }
+
+        .modal-btn:active {
+            transform: scale(0.98);
+        }
+
+        .modal-btn.primary {
+            background: var(--gradient-primary);
+            color: white;
+        }
+
+        .modal-btn.secondary {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--light);
+        }
+
+        .loader {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255,255,255,0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 0.8s linear infinite;
+            margin-right: 8px;
+            vertical-align: middle;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.05); opacity: 0.8; }
+        }
+
+        /* Processing Modal Specific */
+        .processing-spinner {
+            width: 60px;
+            height: 60px;
+            border: 4px solid rgba(37, 244, 238, 0.2);
+            border-top-color: var(--secondary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+
+        .processing-text {
+            font-size: 16px;
+            color: var(--gray-light);
+            margin-top: 16px;
+        }
+
+        .processing-dots::after {
+            content: '';
+            animation: dots 1.5s infinite;
+        }
+
+        @keyframes dots {
+            0%, 20% { content: '.'; }
+            40% { content: '..'; }
+            60%, 100% { content: '...'; }
+        }
+
+        /* Bottom Nav */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 80px;
+            background: rgba(5, 5, 8, 0.95);
+            backdrop-filter: blur(30px);
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            z-index: 100;
+            padding-bottom: env(safe-area-inset-bottom);
+            max-width: 414px;
+            margin: 0 auto;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+            cursor: pointer;
+            color: var(--gray);
+            font-size: 11px;
+            font-weight: 500;
+            text-decoration: none;
+        }
+
+        .nav-item i {
+            font-size: 24px;
+        }
+
+        .nav-item.active {
+            color: var(--light);
+        }
+
+        .nav-item.add {
+            background: var(--gradient-primary);
+            width: 60px;
+            height: 48px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 26px;
+            margin-top: -20px;
+            border: 4px solid var(--dark);
+            box-shadow: var(--shadow-glow);
+        }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            top: 100px;
+            left: 50%;
+            transform: translateX(-50%) translateY(-100px);
+            background: var(--card);
+            color: var(--light);
+            padding: 14px 28px;
+            border-radius: 28px;
+            font-size: 14px;
+            font-weight: 600;
+            z-index: 3000;
+            opacity: 0;
+            transition: all 0.4s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: var(--shadow-card);
+        }
+
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+
+        .toast-icon {
+            color: var(--success);
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <div class="header">
+            <button class="header-action" onclick="goBack()">
+                <i class="fas fa-arrow-left"></i>
+            </button>
+            <div class="header-title">Withdraw Funds</div>
+            <button class="header-action" style="opacity:0; pointer-events:none;">
+                <i class="fas fa-cog"></i>
+            </button>
+        </div>
+
+        <!-- Withdraw Form Card -->
+        <div class="withdraw-card">
+            <div class="balance-display">
+                <div class="balance-icon">
+                    <i class="fas fa-wallet"></i>
+                </div>
+                <div class="balance-info">
+                    <div class="balance-label">Available Balance</div>
+                    <div class="balance-value">
+                        <span class="balance-currency">₦</span>
+                        <span id="balanceAmount">0.00</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bank Selection -->
+            <div class="form-group">
+                <label class="form-label">Select Bank</label>
+                <select class="form-select" id="bankSelect" onchange="onBankChange()">
+                    <option value="">-- Loading banks --</option>
+                </select>
+            </div>
+
+            <!-- Account Number -->
+            <div class="form-group">
+                <label class="form-label">Account Number</label>
+                <div class="input-with-action">
+                    <input type="text" class="form-input" id="accountNumber" placeholder="e.g. 0123456789" maxlength="10" oninput="onAccountInput()" onblur="resolveAccount()">
+                </div>
+                <div class="account-name-field" id="accountNameField">
+                    <i class="fas fa-check-circle"></i>
+                    <span id="accountNameText"></span>
+                </div>
+            </div>
+
+            <!-- Amount -->
+            <div class="form-group">
+                <label class="form-label">Amount (₦)</label>
+                <input type="number" class="form-input" id="amount" placeholder="0.00" min="1" step="0.01">
+            </div>
+
+            <!-- Withdraw Button -->
+            <button class="withdraw-btn" id="withdrawBtn" onclick="showConfirmModal()">
+                <i class="fas fa-money-bill-wave"></i> Withdraw Now
+            </button>
+
+            <a href="withdrawhistory.html" class="history-link">
+                <i class="fas fa-history"></i> View Withdrawal History
+            </a>
+
+            <div class="info-note">
+                <i class="fas fa-info-circle"></i>
+                <div>Withdrawals are processed instantly to the provided account. Minimum withdrawal: ₦2,000 for Basic plan.</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Confirmation Modal -->
+    <div class="modal-overlay" id="confirmModal">
+        <div class="modal-card">
+            <div class="modal-icon">
+                <i class="fas fa-question"></i>
+            </div>
+            <div class="modal-title">Confirm Withdrawal</div>
+            <div class="modal-text">Are you sure you want to withdraw</div>
+            <div class="modal-amount" id="confirmAmount">₦0.00</div>
+            <div class="modal-text">to your selected bank account?</div>
+            <div class="modal-buttons">
+                <button class="modal-btn secondary" onclick="closeConfirmModal()">No, Cancel</button>
+                <button class="modal-btn primary" onclick="confirmWithdraw()">Yes, Withdraw</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Processing Modal -->
+    <div class="modal-overlay" id="processingModal">
+        <div class="modal-card">
+            <div class="processing-spinner"></div>
+            <div class="modal-title">Processing Withdrawal</div>
+            <div class="processing-text">Please wait<span class="processing-dots"></span></div>
+        </div>
+    </div>
+
+    <!-- Bottom Nav -->
+    <div class="bottom-nav">
+        <div class="nav-item" onclick="goToHome()">
+            <i class="fas fa-home"></i>
+            <span>Home</span>
+        </div>
+        <div class="nav-item" onclick="goToDiscover()">
+            <i class="fas fa-compass"></i>
+            <span>Discover</span>
+        </div>
+        <div class="nav-item add" onclick="goToCreate()">
+            <i class="fas fa-plus"></i>
+        </div>
+        <div class="nav-item" onclick="goToInbox()">
+            <i class="fas fa-comment-dots"></i>
+            <span>Inbox</span>
+        </div>
+        <div class="nav-item active" onclick="goToProfile()">
+            <i class="fas fa-user"></i>
+            <span>Profile</span>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast" id="toast">
+        <i class="fas fa-check-circle toast-icon"></i>
+        <span id="toastMessage">Action completed!</span>
+    </div>
+
+    <script>
+        // ================= CONFIGURATION =================
+        const PAYSTACK_SECRET_KEY = 'sk_live_0346be28513a9e06eb411b0ee8f226256eb1cb39';
+        // =================================================
+
+        // State
+        let banks = [];
+        let currentEarnings = parseFloat(localStorage.getItem('scrollEarnings')) || 0;
+        let currentTier = localStorage.getItem('currentTier') || 'free';
+        let isActivated = localStorage.getItem('isActivated') === 'true';
+        let pendingAmount = 0;
+
+        // DOM Elements
+        const bankSelect = document.getElementById('bankSelect');
+        const accountNumberInput = document.getElementById('accountNumber');
+        const accountNameField = document.getElementById('accountNameField');
+        const accountNameText = document.getElementById('accountNameText');
+        const amountInput = document.getElementById('amount');
+        const withdrawBtn = document.getElementById('withdrawBtn');
+        const balanceSpan = document.getElementById('balanceAmount');
+        const confirmModal = document.getElementById('confirmModal');
+        const processingModal = document.getElementById('processingModal');
+        const confirmAmount = document.getElementById('confirmAmount');
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            updateBalance();
+            fetchBanks();
+            checkWithdrawEligibility();
+        });
+
+        function updateBalance() {
+            balanceSpan.textContent = currentEarnings.toLocaleString('en-NG', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        }
+
+        function checkWithdrawEligibility() {
+            if (!isActivated || currentTier === 'free') {
+                showToast('Upgrade your plan to withdraw', 'error');
+                withdrawBtn.disabled = true;
+            } else {
+                withdrawBtn.disabled = false;
+            }
+        }
+
+        // ========== MODAL FUNCTIONS ==========
+        function showConfirmModal() {
+            if (!isActivated || currentTier === 'free') {
+                showToast('Please upgrade your plan to withdraw', 'error');
+                return;
+            }
+
+            const bankCode = bankSelect.value;
+            const accountNumber = accountNumberInput.value.trim();
+            const amount = parseFloat(amountInput.value);
+
+            if (!bankCode) {
+                showToast('Select a bank', 'error');
+                return;
+            }
+            if (!accountNumber || accountNumber.length !== 10) {
+                showToast('Enter a valid 10-digit account number', 'error');
+                return;
+            }
+            if (!amount || amount <= 0) {
+                showToast('Enter a valid amount', 'error');
+                return;
+            }
+
+            // Check minimum withdrawal based on plan
+            const minWithdrawal = currentTier === 'basic' ? 2000 : (currentTier === 'premium' ? 5000 : 1000);
+            if (amount < minWithdrawal) {
+                showToast(`Minimum withdrawal is ₦${minWithdrawal}`, 'error');
+                return;
+            }
+            if (amount > currentEarnings) {
+                showToast('Insufficient balance', 'error');
+                return;
+            }
+
+            pendingAmount = amount;
+            confirmAmount.textContent = '₦' + amount.toLocaleString('en-NG', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+            confirmModal.classList.add('show');
+        }
+
+        function closeConfirmModal() {
+            confirmModal.classList.remove('show');
+            pendingAmount = 0;
+        }
+
+        function confirmWithdraw() {
+            confirmModal.classList.remove('show');
+            processingModal.classList.add('show');
+            
+            // Get withdrawal details
+            const bankName = bankSelect.options[bankSelect.selectedIndex].text;
+            const accountNumber = accountNumberInput.value;
+            const accountName = accountNameText.textContent || 'Account Holder';
+            const amount = pendingAmount;
+            
+            // Calculate fee (0.5% capped at ₦500)
+            const fee = Math.min(amount * 0.005, 500);
+            
+            // Generate transaction ID
+            const txnId = 'TXN' + Date.now().toString(36).toUpperCase() + Math.random().toString(36).substr(2, 4).toUpperCase();
+            
+            // Create withdrawal record
+            const withdrawalRecord = {
+                id: txnId,
+                amount: amount,
+                fee: fee,
+                status: 'completed', // or 'pending' if you want to simulate processing
+                method: 'Bank Transfer',
+                bankName: bankName,
+                accountNumber: accountNumber,
+                accountName: accountName,
+                timestamp: Date.now(),
+                timestampISO: new Date().toISOString()
+            };
+            
+            // Save to withdrawal history
+            let withdrawalHistory = JSON.parse(localStorage.getItem('withdrawalHistory') || '[]');
+            withdrawalHistory.unshift(withdrawalRecord); // Add to beginning
+            localStorage.setItem('withdrawalHistory', JSON.stringify(withdrawalHistory));
+            
+            // Also save to account-specific history if using allAccounts structure
+            const currentEmail = localStorage.getItem('currentEmail');
+            if (currentEmail) {
+                let allAccounts = JSON.parse(localStorage.getItem('allAccounts') || '[]');
+                const accountIndex = allAccounts.findIndex(a => a.email === currentEmail);
+                if (accountIndex !== -1) {
+                    if (!allAccounts[accountIndex].withdrawalHistory) {
+                        allAccounts[accountIndex].withdrawalHistory = [];
+                    }
+                    allAccounts[accountIndex].withdrawalHistory.unshift(withdrawalRecord);
+                    localStorage.setItem('allAccounts', JSON.stringify(allAccounts));
+                }
+            }
+            
+            // Deduct from balance
+            currentEarnings -= amount;
+            localStorage.setItem('scrollEarnings', currentEarnings.toString());
+            
+            // Store current withdrawal for success page
+            localStorage.setItem('lastWithdrawal', JSON.stringify(withdrawalRecord));
+            
+            // Simulate processing delay then redirect
+            setTimeout(() => {
+                window.location.href = 'withdraw-success.html';
+            }, 2500);
+        }
+
+        // ========== PAYSTACK API CALLS ==========
+        async function fetchBanks() {
+            try {
+                showToast('Loading banks...', 'info');
+                const response = await fetch('https://api.paystack.co/bank?country=nigeria&perPage=100', {
+                    headers: {
+                        'Authorization': `Bearer ${PAYSTACK_SECRET_KEY}`,
+                        'Content-Type': 'application/json'
+                    }
+                });
+
+                if (!response.ok) throw new Error(`HTTP ${response.status}`);
+
+                const data = await response.json();
+                if (data.status && data.data) {
+                    banks = data.data.sort((a, b) => a.name.localeCompare(b.name));
+                    populateBankDropdown();
+                } else {
+                    throw new Error('Invalid API response');
+                }
+            } catch (error) {
+                console.error('Bank fetch error:', error);
+                showToast('Failed to load banks. Using fallback list.', 'error');
+                useFallbackBanks();
+            }
+        }
+
+        function useFallbackBanks() {
+            const fallback = [
+                { name: 'Access Bank', code: '044' },
+                { name: 'Citibank Nigeria', code: '023' },
+                { name: 'Ecobank Nigeria', code: '050' },
+                { name: 'Fidelity Bank', code: '070' },
+                { name: 'First Bank of Nigeria', code: '011' },
+                { name: 'First City Monument Bank', code: '214' },
+                { name: 'Globus Bank', code: '001' },
+                { name: 'Guaranty Trust Bank', code: '058' },
+                { name: 'Heritage Bank', code: '030' },
+                { name: 'Jaiz Bank', code: '301' },
+                { name: 'Keystone Bank', code: '082' },
+                { name: 'Polaris Bank', code: '076' },
+                { name: 'Premium Trust Bank', code: '105' },
+                { name: 'Providus Bank', code: '101' },
+                { name: 'Stanbic IBTC Bank', code: '221' },
+                { name: 'Standard Chartered Bank', code: '068' },
+                { name: 'Sterling Bank', code: '232' },
+                { name: 'Suntrust Bank', code: '100' },
+                { name: 'Titan Bank', code: '102' },
+                { name: 'Union Bank of Nigeria', code: '032' },
+                { name: 'United Bank For Africa', code: '033' },
+                { name: 'Unity Bank', code: '215' },
+                { name: 'Wema Bank', code: '035' },
+                { name: 'Zenith Bank', code: '057' }
+            ];
+            banks = fallback;
+            populateBankDropdown();
+        }
+
+        function populateBankDropdown() {
+            bankSelect.innerHTML = '<option value="">-- Select your bank --</option>';
+            banks.forEach(bank => {
+                const option = document.createElement('option');
+                option.value = bank.code || bank.id;
+                option.textContent = bank.name;
+                bankSelect.appendChild(option);
+            });
+        }
+
+        async function resolveAccount() {
+            const accountNumber = accountNumberInput.value.trim();
+            const bankCode = bankSelect.value;
+
+            if (!accountNumber || accountNumber.length !== 10) {
+                accountNameField.classList.remove('show');
+                return;
+            }
+            if (!bankCode) {
+                showToast('Please select a bank first', 'warning');
+                return;
+            }
+
+            accountNameField.classList.add('show');
+            accountNameText.innerHTML = '<i class="fas fa-spinner fa-pulse"></i> Verifying...';
+
+            try {
+                const url = `https://api.paystack.co/bank/resolve?account_number=${accountNumber}&bank_code=${bankCode}`;
+                const response = await fetch(url, {
+                    headers: { 'Authorization': `Bearer ${PAYSTACK_SECRET_KEY}` }
+                });
+
+                if (!response.ok) throw new Error('Resolution failed');
+
+                const data = await response.json();
+                if (data.status && data.data) {
+                    accountNameText.textContent = data.data.account_name;
+                    accountNameField.style.color = 'var(--success)';
+                } else {
+                    throw new Error(data.message || 'Account not found');
+                }
+            } catch (error) {
+                console.error('Resolve error:', error);
+                accountNameText.textContent = 'Account verification failed';
+                accountNameField.style.color = '#ef4444';
+                showToast('Could not verify account', 'error');
+            }
+        }
+
+        // UI Helpers
+        function onBankChange() {
+            accountNameField.classList.remove('show');
+        }
+
+        function onAccountInput() {
+            if (accountNumberInput.value.length === 10) {
+                resolveAccount();
+            } else {
+                accountNameField.classList.remove('show');
+            }
+        }
+
+        // Toast
+        function showToast(message, type = 'success') {
+            const toast = document.getElementById('toast');
+            const toastIcon = toast.querySelector('.toast-icon');
+            const toastMessage = document.getElementById('toastMessage');
+            
+            toastMessage.textContent = message;
+            
+            if (type === 'error') {
+                toastIcon.className = 'fas fa-exclamation-circle toast-icon';
+                toastIcon.style.color = '#ef4444';
+            } else if (type === 'info') {
+                toastIcon.className = 'fas fa-info-circle toast-icon';
+                toastIcon.style.color = '#3b82f6';
+            } else if (type === 'warning') {
+                toastIcon.className = 'fas fa-exclamation-triangle toast-icon';
+                toastIcon.style.color = '#ffa500';
+            } else {
+                toastIcon.className = 'fas fa-check-circle toast-icon';
+                toastIcon.style.color = 'var(--success)';
+            }
+            
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        // Navigation
+        function goBack() {
+            window.history.back();
+        }
+
+        function goToHome() {
+            window.location.href = 'dashboard.html';
+        }
+
+        function goToDiscover() {
+            showToast('Discover coming soon!', 'info');
+        }
+
+        function goToCreate() {
+            window.location.href = 'dashboard.html#create';
+        }
+
+        function goToInbox() {
+            showToast('Inbox coming soon!', 'info');
+        }
+
+        function goToProfile() {
+            window.location.href = 'profile.html';
+        }
+
+        // Listen for balance updates from other tabs
+        window.addEventListener('storage', (e) => {
+            if (e.key === 'scrollEarnings') {
+                currentEarnings = parseFloat(e.newValue) || 0;
+                updateBalance();
+            }
+            if (e.key === 'isActivated' || e.key === 'currentTier') {
+                isActivated = localStorage.getItem('isActivated') === 'true';
+                currentTier = localStorage.getItem('currentTier') || 'free';
+                checkWithdrawEligibility();
+            }
+        });
+    </script>
+</body>
+</html>

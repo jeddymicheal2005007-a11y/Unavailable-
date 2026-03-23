@@ -1,0 +1,1213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pay with Bank App - Flutterwave</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: #f5f5f5;
+            min-height: 100vh;
+        }
+
+        /* Header - Black with Flutterwave logo */
+        .header {
+            background: #1a1a1a;
+            padding: 15px 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo-circle {
+            width: 36px;
+            height: 36px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .logo-circle img {
+            width: 28px;
+            height: 28px;
+            object-fit: contain;
+        }
+
+        .header-title {
+            color: white;
+            font-size: 18px;
+            font-weight: 500;
+            flex: 1;
+        }
+
+        .menu-dots {
+            color: white;
+            font-size: 20px;
+            letter-spacing: 2px;
+            cursor: pointer;
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 480px;
+            margin: 0 auto;
+            background: white;
+            min-height: calc(100vh - 66px);
+        }
+
+        /* Flutterwave Logo Section */
+        .logo-section {
+            padding: 30px 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: white;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .flutter-logo {
+            width: 100px;
+            height: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .flutter-logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        /* Payment Info Box - Cream/Beige */
+        .payment-box {
+            background: #fef9f0;
+            margin: 15px;
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .amount {
+            font-size: 24px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .email {
+            font-size: 13px;
+            color: #666;
+            margin-bottom: 15px;
+        }
+
+        .instruction-text {
+            font-size: 13px;
+            color: #666;
+            line-height: 1.5;
+            margin-bottom: 10px;
+        }
+
+        /* Account Details Box */
+        .account-box {
+            background: #f0f8ff;
+            border: 2px solid #e6a93c;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 15px;
+            text-align: center;
+        }
+
+        .account-label {
+            font-size: 12px;
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+
+        .account-number {
+            font-size: 22px;
+            font-weight: 700;
+            color: #1a1a1a;
+            letter-spacing: 2px;
+            margin-bottom: 5px;
+            font-family: monospace;
+        }
+
+        .account-name {
+            font-size: 14px;
+            color: #333;
+            font-weight: 600;
+            margin-bottom: 3px;
+        }
+
+        .account-bank {
+            font-size: 13px;
+            color: #e6a93c;
+            font-weight: 600;
+        }
+
+        .copy-btn {
+            background: #e6a93c;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 4px;
+            font-size: 12px;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: background 0.2s;
+        }
+
+        .copy-btn:hover {
+            background: #d99a2b;
+        }
+
+        .copy-btn.copied {
+            background: #28a745;
+        }
+
+        /* Search Bar */
+        .search-section {
+            padding: 15px;
+            background: white;
+            position: sticky;
+            top: 66px;
+            z-index: 99;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .search-container {
+            position: relative;
+            width: 100%;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 12px 40px 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 25px;
+            font-size: 14px;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .search-input:focus {
+            border-color: #e6a93c;
+        }
+
+        .search-icon {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #999;
+            font-size: 16px;
+        }
+
+        /* Banks List */
+        .banks-section {
+            padding: 0 15px 15px;
+        }
+
+        .section-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: #333;
+            margin: 15px 0 12px;
+            padding-left: 5px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .bank-count {
+            font-size: 12px;
+            color: #666;
+            font-weight: normal;
+        }
+
+        .bank-item {
+            background: #f8f8f8;
+            padding: 16px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            border-bottom: 1px solid #e0e0e0;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .bank-item:hover {
+            background: #fff8e6;
+            border-left: 4px solid #e6a93c;
+        }
+
+        .bank-item:active {
+            transform: scale(0.98);
+        }
+
+        .bank-item.hidden {
+            display: none;
+        }
+
+        /* Disabled/Unavailable Bank Items */
+        .bank-item.disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            background: #f0f0f0;
+        }
+
+        .bank-item.disabled:hover {
+            background: #f0f0f0;
+            border-left: none;
+        }
+
+        .bank-icon {
+            width: 40px;
+            height: 40px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 14px;
+            color: #e6a93c;
+            border: 2px solid #e6a93c;
+            flex-shrink: 0;
+        }
+
+        .bank-info {
+            flex: 1;
+        }
+
+        .bank-name {
+            font-size: 15px;
+            font-weight: 500;
+            color: #333;
+            margin-bottom: 3px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .bank-app-tag {
+            background: #e6a93c;
+            color: white;
+            padding: 2px 6px;
+            border-radius: 8px;
+            font-size: 9px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .bank-code {
+            font-size: 12px;
+            color: #666;
+            font-family: monospace;
+        }
+
+        .app-icon {
+            color: #e6a93c;
+            font-size: 20px;
+        }
+
+        /* Unavailable Tag */
+        .unavailable-tag {
+            background: #ff6b6b;
+            color: white;
+            padding: 3px 8px;
+            border-radius: 12px;
+            font-size: 10px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        /* No Results */
+        .no-results {
+            text-align: center;
+            padding: 40px 20px;
+            color: #666;
+            display: none;
+        }
+
+        .no-results.show {
+            display: block;
+        }
+
+        /* Footer */
+        .footer {
+            background: #1a1a1a;
+            padding: 15px;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 20px;
+        }
+
+        .lock-icon {
+            color: #e6a93c;
+            font-size: 14px;
+        }
+
+        .footer-text {
+            color: #e6a93c;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        /* Loading State */
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.9);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            flex-direction: column;
+        }
+
+        .loading-overlay.active {
+            display: flex;
+        }
+
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 3px solid #e6a93c;
+            border-radius: 50%;
+            border-top-color: transparent;
+            animation: spin 1s ease-in-out infinite;
+            margin-bottom: 15px;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .loading-text {
+            color: #333;
+            font-size: 14px;
+        }
+
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            bottom: 80px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: #333;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 25px;
+            font-size: 14px;
+            opacity: 0;
+            transition: all 0.3s;
+            z-index: 10000;
+        }
+
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+
+        /* Error Modal for Unavailable Services */
+        .error-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+        }
+
+        .error-modal.active {
+            display: flex;
+        }
+
+        .error-content {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            text-align: center;
+            max-width: 300px;
+            width: 90%;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .error-icon {
+            font-size: 48px;
+            margin-bottom: 15px;
+        }
+
+        .error-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .error-message {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+
+        .error-btn {
+            background: #e6a93c;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+        }
+
+        .error-btn:hover {
+            background: #d99a2b;
+        }
+
+        /* Action Modal - Choose between Open or Install */
+        .action-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+        }
+
+        .action-modal.active {
+            display: flex;
+        }
+
+        .action-content {
+            background: white;
+            padding: 25px;
+            border-radius: 16px;
+            text-align: center;
+            max-width: 340px;
+            width: 90%;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .action-icon {
+            font-size: 48px;
+            margin-bottom: 15px;
+        }
+
+        .action-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 8px;
+        }
+
+        .action-bank-name {
+            font-size: 18px;
+            color: #e6a93c;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .action-message {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+
+        .action-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .action-btn {
+            background: #e6a93c;
+            color: white;
+            border: none;
+            padding: 14px 24px;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .action-btn:hover {
+            background: #d99a2b;
+        }
+
+        .action-btn.secondary {
+            background: #f0f0f0;
+            color: #333;
+        }
+
+        .action-btn.secondary:hover {
+            background: #e0e0e0;
+        }
+
+        .action-btn.success {
+            background: #4caf50;
+        }
+
+        .action-btn.success:hover {
+            background: #45a049;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <div class="header">
+        <div class="logo-circle">
+            <img src="https://assets.flutterwave.com/images/logo/logo-mark.svg" alt="Flutterwave" onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/9/9e/Flutterwave_Logo.png'">
+        </div>
+        <div class="header-title">Flutterwave</div>
+        <div class="menu-dots">⋮</div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Flutterwave Logo Section -->
+        <div class="logo-section">
+            <div class="flutter-logo">
+                <img src="https://assets.flutterwave.com/images/logo/logo-mark.svg" alt="Flutterwave" onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/9/9e/Flutterwave_Logo.png'">
+            </div>
+        </div>
+
+        <!-- Payment Info -->
+        <div class="payment-box">
+            <div class="amount" id="amountDisplay">NGN 0.00</div>
+            <div class="email" id="emailDisplay">user@example.com</div>
+            <div class="instruction-text">Select your bank to open the app or install it.</div>
+        </div>
+
+        <!-- Account Details Section -->
+        <div class="account-box">
+            <div class="account-label">Transfer to Account</div>
+            <div class="account-number" id="accountNumber">0442885247</div>
+            <div class="account-name">Jeddy Michael</div>
+            <div class="account-bank">Wema Bank</div>
+            <button class="copy-btn" onclick="copyAccount()">Copy Account Number</button>
+        </div>
+
+        <!-- Search Bar -->
+        <div class="search-section">
+            <div class="search-container">
+                <input type="text" class="search-input" id="searchInput" placeholder="Search bank apps..." onkeyup="searchBanks()">
+                <span class="search-icon">🔍</span>
+            </div>
+        </div>
+
+        <!-- Banks List -->
+        <div class="banks-section">
+            <div class="section-title">
+                Bank Mobile Apps
+                <span class="bank-count" id="bankCount">Loading...</span>
+            </div>
+            
+            <div id="banksList">
+                <!-- Banks will be populated by JavaScript -->
+            </div>
+
+            <div class="no-results" id="noResults">
+                <div style="font-size: 40px; margin-bottom: 10px;">🏦</div>
+                <div>No banks found matching your search</div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <span class="lock-icon">🔒</span>
+            <span class="footer-text">SECURED BY FLUTTERWAVE</span>
+        </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="spinner"></div>
+        <div class="loading-text">Opening app...</div>
+    </div>
+
+    <!-- Error Modal for Unavailable Services -->
+    <div class="error-modal" id="errorModal">
+        <div class="error-content">
+            <div class="error-icon">⚠️</div>
+            <div class="error-title">Service Unavailable</div>
+            <div class="error-message">This service is temporarily unavailable. Please try another bank.</div>
+            <button class="error-btn" onclick="closeErrorModal()">OK</button>
+        </div>
+    </div>
+
+    <!-- Action Modal - Open or Install -->
+    <div class="action-modal" id="actionModal">
+        <div class="action-content">
+            <div class="action-icon">🏦</div>
+            <div class="action-title">Open Bank App</div>
+            <div class="action-bank-name" id="actionBankName">Bank Name</div>
+            <div class="action-message">Choose an option to continue with your payment of <strong id="actionAmount">NGN 0.00</strong></div>
+            <div class="action-buttons">
+                <button class="action-btn success" onclick="tryOpenApp()">
+                    <span>▶️</span> Open Bank App
+                </button>
+                <a href="#" class="action-btn" id="installBtn" target="_blank">
+                    <span>⬇️</span> Get from Play Store
+                </a>
+                <button class="action-btn secondary" onclick="closeActionModal()">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">Account number copied!</div>
+
+    <script>
+        // Current selected bank for modal
+        let currentBank = null;
+
+        // Nigerian Banks with VERIFIED working Play Store links provided by user
+        const NIGERIAN_BANK_APPS = [
+            {
+                name: 'GTWorld (GTBank)',
+                color: '#e04403',
+                playStore: 'https://play.google.com/store/apps/details?id=com.gtbank.gtworldv1',
+                appStore: 'https://apps.apple.com/ng/app/gtworld/id636474299',
+                openLink: 'https://www.gtbank.com/personal-banking/ways-to-bank/gtworld',
+                packageName: 'com.gtbank.gtworldv1'
+            },
+            {
+                name: 'FirstMonie (First Bank)',
+                color: '#002776',
+                playStore: 'https://play.google.com/store/apps/details?id=com.ceva.firstmoniewallet',
+                appStore: 'https://apps.apple.com/ng/app/firstmobile/id1030494691',
+                openLink: 'https://www.firstbanknigeria.com/digital-banking/firstmobile/',
+                packageName: 'com.ceva.firstmoniewallet'
+            },
+            {
+                name: 'UBA Mobile',
+                color: '#d40511',
+                playStore: 'https://play.google.com/store/apps/details?id=com.uba.vericash',
+                appStore: 'https://apps.apple.com/ng/app/ubamobile/id1030494692',
+                openLink: 'https://www.ubagroup.com/countries/nigeria/personal-banking/uba-mobile-app',
+                packageName: 'com.uba.vericash'
+            },
+            {
+                name: 'Zenith Bank (EazyMoney)',
+                color: '#e3000f',
+                playStore: 'https://play.google.com/store/apps/details?id=com.zenithBank.eazymoney',
+                appStore: 'https://apps.apple.com/ng/app/zenith-bank-mobile-app/id1030494693',
+                openLink: 'https://www.zenithbank.com/personal/internet-banking/mobile-banking/',
+                packageName: 'com.zenithBank.eazymoney'
+            },
+            {
+                name: 'FCMB Mobile',
+                color: '#5c068c',
+                playStore: 'https://play.google.com/store/apps/details?id=com.appzonegroup.fcmb',
+                appStore: 'https://apps.apple.com/ng/app/fcmb-mobile/id1030494694',
+                openLink: 'https://www.fcmb.com/mobile-banking',
+                packageName: 'com.appzonegroup.fcmb'
+            },
+            {
+                name: 'Fidelity Mobile',
+                color: '#009639',
+                playStore: 'https://play.google.com/store/apps/details?id=com.interswitchng.www',
+                appStore: 'https://apps.apple.com/ng/app/fidelity-mobile/id1030494695',
+                openLink: 'https://fidelitybank.ng/digital-banking/mobile-banking/',
+                packageName: 'com.interswitchng.www'
+            },
+            {
+                name: 'UnionMobile',
+                color: '#002f6c',
+                playStore: 'https://play.google.com/store/apps/details?id=com.ceva.ubmobile.stallion',
+                appStore: 'https://apps.apple.com/ng/app/unionmobile/id1030494696',
+                openLink: 'https://www.unionbankng.com/digital-banking/',
+                packageName: 'com.ceva.ubmobile.stallion'
+            },
+            {
+                name: 'Sterling Mobile',
+                color: '#d92525',
+                playStore: 'https://play.google.com/store/apps/details?id=com.sterlingng.sterlingmobile',
+                appStore: 'https://apps.apple.com/ng/app/sterling-mobile/id1030494697',
+                openLink: 'https://sterlingbankng.com/personal/digital-banking/',
+                packageName: 'com.sterlingng.sterlingmobile'
+            },
+            {
+                name: 'ALAT by Wema',
+                color: '#9b59b6',
+                playStore: 'https://play.google.com/store/apps/details?id=com.wemabank.alat.prod',
+                appStore: 'https://apps.apple.com/ng/app/alat-by-wema/id1030494698',
+                openLink: 'https://alat.ng',
+                packageName: 'com.wemabank.alat.prod'
+            },
+            {
+                name: 'Polaris Mobile (VULTe)',
+                color: '#800080',
+                playStore: 'https://play.google.com/store/apps/details?id=com.vulte.app',
+                appStore: 'https://apps.apple.com/ng/app/polaris-mobile/id1030494699',
+                openLink: 'https://www.polarisbanklimited.com/digital-banking/',
+                packageName: 'com.vulte.app'
+            },
+            {
+                name: 'Ecobank Mobile',
+                color: '#005eb8',
+                playStore: 'https://play.google.com/store/apps/details?id=com.ecobank.mobileapp5',
+                appStore: 'https://apps.apple.com/ng/app/ecobank-mobile/id1030494700',
+                openLink: 'https://ecobank.com/personal-banking/digital-banking/mobile-app',
+                packageName: 'com.ecobank.mobileapp5'
+            },
+            {
+                name: 'Stanbic IBTC Mobile',
+                color: '#003087',
+                playStore: 'https://play.google.com/store/apps/details?id=com.StanbicMobile',
+                appStore: 'https://apps.apple.com/ng/app/stanbic-ibtc-mobile/id1030494701',
+                openLink: 'https://www.stanbicibtc.com/personal/digital-banking/mobile-app',
+                packageName: 'com.StanbicMobile'
+            },
+            {
+                name: 'UnityMobile',
+                color: '#00a651',
+                playStore: 'https://play.google.com/store/apps/details?id=com.teamapt.unitymobile',
+                appStore: 'https://apps.apple.com/ng/app/unitymobile/id1030494702',
+                openLink: 'https://unitybankng.com/digital-banking/',
+                packageName: 'com.teamapt.unitymobile'
+            },
+            {
+                name: 'Keystone Mobile',
+                color: '#0072bc',
+                playStore: 'https://play.google.com/store/apps/details?id=com.qucoon.keystonemobilebankingapp',
+                appStore: 'https://apps.apple.com/ng/app/keystone-mobile/id1030494703',
+                openLink: 'https://keystonebankng.com/digital-banking/',
+                packageName: 'com.qucoon.keystonemobilebankingapp'
+            },
+            {
+                name: 'Heritage Mobile',
+                color: '#00843d',
+                playStore: 'https://www.heritage.com.au/ways-to-bank/internet-banking',
+                appStore: 'https://apps.apple.com/ng/app/heritage-mobile/id1030494704',
+                openLink: 'https://www.heritage.com.au/ways-to-bank/internet-banking',
+                packageName: 'com.heritagebank.mobile',
+                isWebLink: true
+            },
+            {
+                name: 'Jaiz Mobile',
+                color: '#006600',
+                playStore: 'https://play.google.com/store/apps/details?id=com.jaizbank.app',
+                appStore: 'https://apps.apple.com/ng/app/jaiz-mobile/id1030494705',
+                openLink: 'https://jaizbankplc.com/digital-banking/',
+                packageName: 'com.jaizbank.app'
+            },
+            {
+                name: 'Lotus Bank',
+                color: '#1a5f2a',
+                playStore: 'https://play.google.com/store/apps/details?id=com.lotusbank.ibank',
+                appStore: 'https://apps.apple.com/ng/app/lotus-mobile/id1030494706',
+                openLink: 'https://lotusbank.com/digital-banking/',
+                packageName: 'com.lotusbank.ibank'
+            },
+            {
+                name: 'Taj Bank',
+                color: '#006600',
+                playStore: 'https://play.google.com/store/apps/details?id=com.taj.taj_mobile',
+                appStore: 'https://apps.apple.com/ng/app/taj-mobile/id1030494707',
+                openLink: 'https://tajbank.com/digital-banking/',
+                packageName: 'com.taj.taj_mobile'
+            },
+            {
+                name: 'Globus Bank',
+                color: '#c8102e',
+                playStore: 'https://play.google.com/store/apps/details?id=com.nero.globus_mobile',
+                appStore: 'https://apps.apple.com/ng/app/globus-mobile/id1030494708',
+                openLink: 'https://globusbank.com/digital-banking/',
+                packageName: 'com.nero.globus_mobile'
+            },
+            {
+                name: 'Premium Trust Bank',
+                color: '#003366',
+                playStore: 'https://play.google.com/store/apps/details?id=com.ptb.mobile',
+                appStore: 'https://apps.apple.com/ng/app/premium-trust-mobile/id1030494709',
+                openLink: 'https://premiumtrustbank.com/digital-banking/',
+                packageName: 'com.ptb.mobile'
+            },
+            {
+                name: 'SunTrust Bank',
+                color: '#ff6b35',
+                playStore: 'https://play.google.com/store/apps/details?id=com.suntrustbank.retailbanking',
+                appStore: 'https://apps.apple.com/ng/app/suntrust-mobile/id1030494710',
+                openLink: 'https://suntrustng.com/digital-banking/',
+                packageName: 'com.suntrustbank.retailbanking'
+            },
+            {
+                name: 'Providus Bank',
+                color: '#ff6600',
+                playStore: 'https://play.google.com/store/apps/details?id=com.providus.providusbank',
+                appStore: 'https://apps.apple.com/ng/app/providus-mobile/id1030494711',
+                openLink: 'https://providusbank.com/digital-banking/',
+                packageName: 'com.providus.providusbank'
+            },
+            // Digital Banks - OPAY AND PALMPAY UNAVAILABLE
+            {
+                name: 'Moniepoint',
+                color: '#0052cc',
+                playStore: 'https://play.google.com/store/apps/details?id=com.moniepoint.business',
+                appStore: 'https://apps.apple.com/ng/app/moniepoint/id1586527997',
+                openLink: 'https://moniepoint.com',
+                packageName: 'com.moniepoint.business'
+            },
+            // OPAY - TEMPORARILY UNAVAILABLE
+            {
+                name: 'Opay',
+                color: '#00b876',
+                playStore: 'https://play.google.com/store/apps/details?id=com.opay.app',
+                appStore: 'https://apps.apple.com/ng/app/opay/id1479689594',
+                openLink: 'https://opay.ng',
+                packageName: 'com.opay.app',
+                disabled: true,
+                unavailableReason: 'Service temporarily down'
+            },
+            // PALMPAY - TEMPORARILY UNAVAILABLE
+            {
+                name: 'PalmPay',
+                color: '#8b5cf6',
+                playStore: 'https://play.google.com/store/apps/details?id=com.palmpay.app',
+                appStore: 'https://apps.apple.com/ng/app/palmpay/id1479689600',
+                openLink: 'https://palmpay.co',
+                packageName: 'com.palmpay.app',
+                disabled: true,
+                unavailableReason: 'Service temporarily down'
+            },
+            {
+                name: 'Carbon',
+                color: '#00a86b',
+                playStore: 'https://play.google.com/store/apps/details?id=com.lenddo.mobile.paylater',
+                appStore: 'https://apps.apple.com/ng/app/carbon/id1140145688',
+                openLink: 'https://getcarbon.co',
+                packageName: 'com.lenddo.mobile.paylater'
+            },
+            {
+                name: 'VFD Bank',
+                color: '#003366',
+                playStore: 'https://play.google.com/store/apps/details?id=com.vfd.app',
+                appStore: 'https://apps.apple.com/ng/app/vfd-mobile/id1526916337',
+                openLink: 'https://vfdgroup.com/digital-banking/',
+                packageName: 'com.vfd.app'
+            },
+            {
+                name: 'Sparkle',
+                color: '#ff6b6b',
+                playStore: 'https://play.google.com/store/apps/details?id=ng.sparkle.Sparkle_android.prod',
+                appStore: 'https://apps.apple.com/ng/app/sparkle/id1526916338',
+                openLink: 'https://sparkle.ng',
+                packageName: 'ng.sparkle.Sparkle_android.prod'
+            },
+            {
+                name: 'Mintyn',
+                color: '#00a86b',
+                playStore: 'https://play.google.com/store/apps/details?id=com.mintfintech.app',
+                appStore: 'https://apps.apple.com/ng/app/mintyn/id1526916339',
+                openLink: 'https://mintyn.com',
+                packageName: 'com.mintfintech.app'
+            },
+            {
+                name: 'Raven Bank',
+                color: '#1a1a1a',
+                playStore: 'https://play.google.com/store/apps/details?id=com.raven.raven',
+                appStore: 'https://apps.apple.com/ng/app/raven-bank/id1526916340',
+                openLink: 'https://ravenbank.com',
+                packageName: 'com.raven.raven'
+            },
+            {
+                name: 'Eyowo',
+                color: '#00b894',
+                playStore: 'https://www.eyowo.com/',
+                appStore: 'https://apps.apple.com/ng/app/eyowo/id1361168118',
+                openLink: 'https://www.eyowo.com/',
+                packageName: 'com.eyowo.app',
+                isWebLink: true
+            },
+            {
+                name: 'Paga',
+                color: '#ff6600',
+                playStore: 'https://play.google.com/store/apps/details?id=com.mypaga.customer',
+                appStore: 'https://apps.apple.com/ng/app/paga/id1361168119',
+                openLink: 'https://mypaga.com',
+                packageName: 'com.mypaga.customer'
+            }
+        ];
+
+        let paymentAmount = 0;
+
+        // Load payment details from localStorage
+        document.addEventListener('DOMContentLoaded', function() {
+            loadPaymentDetails();
+            renderBanks();
+        });
+
+        function loadPaymentDetails() {
+            const storedAmount = localStorage.getItem('selectedPlanPrice') || localStorage.getItem('paymentAmount');
+            const storedEmail = localStorage.getItem('paymentEmail') || localStorage.getItem('userEmail');
+            
+            if (storedAmount) {
+                paymentAmount = parseInt(storedAmount);
+                document.getElementById('amountDisplay').textContent = `NGN ${paymentAmount.toLocaleString('en-US', {
+                    minimumFractionDigits: 2,
+                    maximumFractionDigits: 2
+                })}`;
+            } else {
+                paymentAmount = 3500;
+                document.getElementById('amountDisplay').textContent = 'NGN 3,500.00';
+            }
+
+            if (storedEmail) {
+                document.getElementById('emailDisplay').textContent = storedEmail;
+            }
+        }
+
+        function renderBanks(filter = '') {
+            const banksList = document.getElementById('banksList');
+            const noResults = document.getElementById('noResults');
+            const bankCount = document.getElementById('bankCount');
+            
+            banksList.innerHTML = '';
+            
+            const filteredBanks = NIGERIAN_BANK_APPS.filter(bank => 
+                bank.name.toLowerCase().includes(filter.toLowerCase())
+            );
+
+            bankCount.textContent = `${filteredBanks.length} banks available`;
+
+            if (filteredBanks.length === 0) {
+                noResults.classList.add('show');
+            } else {
+                noResults.classList.remove('show');
+                
+                filteredBanks.forEach(bank => {
+                    const bankItem = document.createElement('div');
+                    
+                    if (bank.disabled) {
+                        bankItem.className = 'bank-item disabled';
+                        bankItem.onclick = function() {
+                            showUnavailableModal(bank.name, bank.unavailableReason);
+                        };
+                    } else {
+                        bankItem.className = 'bank-item';
+                        bankItem.onclick = function() {
+                            showActionModal(bank);
+                        };
+                    }
+
+                    let nameHtml = `<div class="bank-name">${highlightMatch(bank.name, filter)}`;
+                    if (bank.disabled) {
+                        nameHtml += `<span class="unavailable-tag">Unavailable</span>`;
+                    } else {
+                        nameHtml += `<span class="bank-app-tag">App</span>`;
+                    }
+                    nameHtml += `</div>`;
+
+                    bankItem.innerHTML = `
+                        <div class="bank-icon" style="border-color: ${bank.color}; color: ${bank.color}">
+                            ${bank.name.charAt(0)}
+                        </div>
+                        <div class="bank-info">
+                            ${nameHtml}
+                            <div class="bank-code">${bank.disabled ? 'Service temporarily down' : 'Tap to open or install'}</div>
+                        </div>
+                        <div class="app-icon">${bank.disabled ? '⚠️' : '📱'}</div>
+                    `;
+
+                    banksList.appendChild(bankItem);
+                });
+            }
+        }
+
+        function showActionModal(bank) {
+            currentBank = bank;
+            
+            const modal = document.getElementById('actionModal');
+            const bankNameEl = document.getElementById('actionBankName');
+            const amountEl = document.getElementById('actionAmount');
+            const installBtn = document.getElementById('installBtn');
+            
+            bankNameEl.textContent = bank.name;
+            amountEl.textContent = `NGN ${paymentAmount.toLocaleString()}`;
+            
+            // Set install button link based on device
+            const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
+            
+            // Check if it's a web-only link (like Heritage Bank or Eyowo)
+            if (bank.isWebLink) {
+                installBtn.href = bank.playStore;
+                installBtn.innerHTML = `<span>🌐</span> Visit Website`;
+            } else {
+                installBtn.href = isIOS ? bank.appStore : bank.playStore;
+                installBtn.innerHTML = `<span>⬇️</span> Get from ${isIOS ? 'App Store' : 'Play Store'}`;
+            }
+            
+            modal.classList.add('active');
+        }
+
+        function closeActionModal() {
+            document.getElementById('actionModal').classList.remove('active');
+            currentBank = null;
+        }
+
+        function tryOpenApp() {
+            if (!currentBank) return;
+            
+            closeActionModal();
+            
+            const loadingOverlay = document.getElementById('loadingOverlay');
+            loadingOverlay.classList.add('active');
+            
+            // Store attempt
+            localStorage.setItem('last_bank_attempt', currentBank.name);
+            
+            // Strategy: Try to open using the bank's universal link
+            // This will open the app if installed, or the website if not
+            window.location.href = currentBank.openLink;
+            
+            // Hide loading after delay
+            setTimeout(() => {
+                loadingOverlay.classList.remove('active');
+            }, 2000);
+        }
+
+        function showUnavailableModal(bankName, reason) {
+            const modal = document.getElementById('errorModal');
+            const title = modal.querySelector('.error-title');
+            const message = modal.querySelector('.error-message');
+            
+            title.textContent = 'Service Unavailable';
+            message.textContent = `${bankName} app service is temporarily down. ${reason || 'Please try another bank.'}`;
+            
+            modal.classList.add('active');
+        }
+
+        function closeErrorModal() {
+            document.getElementById('errorModal').classList.remove('active');
+        }
+
+        function searchBanks() {
+            const searchInput = document.getElementById('searchInput');
+            const filter = searchInput.value.trim();
+            renderBanks(filter);
+        }
+
+        function highlightMatch(text, filter) {
+            if (!filter) return text;
+            const regex = new RegExp(`(${filter})`, 'gi');
+            return text.replace(regex, '<span style="background: #fff3cd; color: #856404;">$1</span>');
+        }
+
+        function copyAccount() {
+            const accountNumber = document.getElementById('accountNumber').textContent;
+            
+            const tempInput = document.createElement('input');
+            tempInput.value = accountNumber;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+
+            const toast = document.getElementById('toast');
+            toast.classList.add('show');
+            
+            const copyBtn = document.querySelector('.copy-btn');
+            copyBtn.textContent = 'Copied!';
+            copyBtn.classList.add('copied');
+
+            setTimeout(() => {
+                toast.classList.remove('show');
+                copyBtn.textContent = 'Copy Account Number';
+                copyBtn.classList.remove('copied');
+            }, 2000);
+        }
+
+        // Close modals when clicking outside
+        document.getElementById('errorModal').addEventListener('click', function(e) {
+            if (e.target === this) closeErrorModal();
+        });
+        
+        document.getElementById('actionModal').addEventListener('click', function(e) {
+            if (e.target === this) closeActionModal();
+        });
+    </script>
+</body>
+</html>'''
+
+# Save to file
+with open('/mnt/kimi/output/bank_apps_payment.html', 'w', encoding='utf-8') as f:
+    f.write(html_content)
+
+print("File saved successfully!")
+print("\nKey updates made:")
+print("1. GTWorld: com.gtbank.gtworldv1")
+print("2. FirstMonie: com.ceva.firstmoniewallet")
+print("3. UBA: com.uba.vericash")
+print("4. Zenith: com.zenithBank.eazymoney")
+print("5. FCMB: com.appzonegroup.fcmb")
+print("6. Fidelity: com.interswitchng.www")
+print("7. UnionMobile: com.ceva.ubmobile.stallion")
+print("8. Sterling: com.sterlingng.sterlingmobile")
+print("9. ALAT: com.wemabank.alat.prod")
+print("10. Polaris (VULTe): com.vulte.app")
+print("11. Ecobank: com.ecobank.mobileapp5")
+print("12. Stanbic IBTC: com.StanbicMobile")
+print("13. UnityMobile: com.teamapt.unitymobile")
+print("14. Keystone: com.qucoon.keystonemobilebankingapp")
+print("15. Heritage: Web link (heritage.com.au)")
+print("16. Jaiz: com.jaizbank.app")
+print("17. Lotus: com.lotusbank.ibank")
+print("18. Taj: com.taj.taj_mobile")
+print("19. Globus: com.nero.globus_mobile")
+print("20. Premium Trust: com.ptb.mobile")
+print("21. SunTrust: com.suntrustbank.retailbanking")
+print("22. Providus: com.providus.providusbank")
+print("23. Moniepoint: com.moniepoint.business")
+print("24. Carbon: com.lenddo.mobile.paylater")
+print("25. VFD: com.vfd.app")
+print("26. Sparkle: ng.sparkle.Sparkle_android.prod")
+print("27. Mintyn: com.mintfintech.app")
+print("28. Raven: com.raven.raven")
+print("29. Eyowo: Web link (eyowo.com)")
+print("30. Paga: com.mypaga.customer")

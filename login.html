@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Login - ScrollEarn Pro</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        :root { --primary: #fe2c55; --secondary: #25f4ee; --dark: #0a0a0f; --darker: #050508; --card: #12121a; --gray: #8a8b91; --success: #00d084; --gradient-primary: linear-gradient(135deg, #fe2c55 0%, #ff6b6b 100%); --shadow-glow: 0 0 30px rgba(254, 44, 85, 0.3); }
+        body { font-family: 'Inter', sans-serif; background: var(--darker); color: white; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; }
+        .container { width: 100%; max-width: 414px; }
+        .logo-section { text-align: center; margin-bottom: 40px; animation: fadeIn 0.8s ease; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        .logo-icon { width: 100px; height: 100px; background: linear-gradient(135deg, var(--primary), var(--secondary)); border-radius: 30px; display: flex; align-items: center; justify-content: center; margin: 0 auto 24px; font-size: 48px; box-shadow: var(--shadow-glow); animation: pulse 2s infinite; }
+        @keyframes pulse { 0%, 100% { transform: scale(1); box-shadow: 0 0 30px rgba(254,44,85,0.3); } 50% { transform: scale(1.05); box-shadow: 0 0 50px rgba(254,44,85,0.5); } }
+        .logo-section h1 { font-size: 32px; font-weight: 800; margin-bottom: 8px; background: linear-gradient(135deg, #fff 0%, var(--secondary) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .logo-section p { color: var(--gray); font-size: 16px; }
+        .form-card { background: var(--card); border: 1px solid rgba(255,255,255,0.05); border-radius: 24px; padding: 32px 24px; animation: slideUp 0.6s ease; }
+        @keyframes slideUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+        .form-group { margin-bottom: 20px; }
+        .form-label { display: block; font-size: 12px; font-weight: 600; margin-bottom: 8px; color: var(--gray); text-transform: uppercase; letter-spacing: 0.5px; }
+        .input-wrapper { position: relative; }
+        .form-input { width: 100%; padding: 16px 16px 16px 48px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; color: white; font-size: 16px; transition: all 0.3s; }
+        .form-input:focus { outline: none; border-color: var(--primary); background: rgba(254,44,85,0.05); box-shadow: 0 0 20px rgba(254,44,85,0.1); }
+        .input-icon { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); color: var(--gray); font-size: 18px; }
+        .toggle-password { position: absolute; right: 16px; top: 50%; transform: translateY(-50%); color: var(--gray); cursor: pointer; font-size: 18px; }
+        .submit-btn { width: 100%; background: var(--gradient-primary); color: white; border: none; padding: 18px; border-radius: 16px; font-size: 16px; font-weight: 700; cursor: pointer; box-shadow: var(--shadow-glow); transition: all 0.3s; display: flex; align-items: center; justify-content: center; gap: 8px; }
+        .submit-btn:active { transform: scale(0.98); }
+        .divider { display: flex; align-items: center; gap: 16px; margin: 24px 0; color: var(--gray); font-size: 13px; }
+        .divider::before, .divider::after { content: ''; flex: 1; height: 1px; background: rgba(255,255,255,0.1); }
+        .signup-link { text-align: center; color: var(--gray); font-size: 14px; }
+        .signup-link a { color: var(--primary); text-decoration: none; font-weight: 600; }
+        .toast { position: fixed; top: 100px; left: 50%; transform: translateX(-50%) translateY(-100px); background: var(--card); color: white; padding: 16px 28px; border-radius: 28px; font-size: 14px; font-weight: 600; z-index: 3000; opacity: 0; transition: all 0.4s; display: flex; align-items: center; gap: 10px; border: 1px solid rgba(255,255,255,0.1); box-shadow: 0 10px 40px rgba(0,0,0,0.4); }
+        .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+        .toast.error { border-left: 4px solid #ef4444; }
+        .toast.success { border-left: 4px solid var(--success); }
+
+        .account-switcher { margin-bottom: 24px; }
+        .account-switcher-title { font-size: 12px; color: var(--gray); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 12px; text-align: center; }
+        .saved-account { display: flex; align-items: center; gap: 12px; padding: 16px; background: rgba(255,255,255,0.05); border-radius: 16px; margin-bottom: 12px; cursor: pointer; transition: all 0.3s; border: 2px solid transparent; }
+        .saved-account:hover { background: rgba(254,44,85,0.1); border-color: var(--primary); }
+        .saved-account-avatar { width: 48px; height: 48px; border-radius: 50%; background: var(--gradient-primary); display: flex; align-items: center; justify-content: center; font-size: 20px; }
+        .saved-account-info { flex: 1; }
+        .saved-account-name { font-size: 16px; font-weight: 700; margin-bottom: 2px; }
+        .saved-account-email { font-size: 13px; color: var(--gray); }
+        .account-status { font-size: 11px; padding: 4px 8px; border-radius: 6px; font-weight: 600; }
+        .status-activated { background: rgba(0, 208, 132, 0.2); color: var(--success); }
+        .status-free { background: rgba(255, 165, 0, 0.2); color: orange; }
+        .login-hint { text-align: center; color: var(--gray); font-size: 13px; margin-top: 8px; }
+
+        /* LOADER OVERLAY WITH BLUR BACKGROUND */
+        .loader-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(5, 5, 8, 0.7); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); display: flex; align-items: center; justify-content: center; z-index: 1000; opacity: 0; visibility: hidden; transition: opacity 0.3s ease, visibility 0.3s ease; cursor: pointer; }
+        .loader-overlay.active { opacity: 1; visibility: visible; }
+        .loader-container { position: relative; width: 340px; height: 200px; display: flex; align-items: center; justify-content: center; flex-direction: column; pointer-events: none; }
+        .infinity-pipe { position: relative; width: 280px; height: 140px; filter: drop-shadow(0 0 40px rgba(254, 44, 85, 0.3)); }
+        .infinity-svg { width: 100%; height: 100%; overflow: visible; }
+        .pipe-track { fill: none; stroke: rgba(255, 255, 255, 0.06); stroke-width: 28; stroke-linecap: round; stroke-linejoin: round; }
+        .pipe-track-inner { fill: none; stroke: rgba(255, 255, 255, 0.03); stroke-width: 20; stroke-linecap: round; stroke-linejoin: round; }
+        .pipe-fluid { fill: none; stroke: url(#fluidGradient); stroke-width: 18; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 100 480; stroke-dashoffset: 0; animation: fluidFlow 4s cubic-bezier(0.4, 0, 0.2, 1) infinite; filter: drop-shadow(0 0 12px rgba(254, 44, 85, 0.8)); }
+        .pipe-fluid-2 { fill: none; stroke: url(#fluidGradient2); stroke-width: 14; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 80 500; stroke-dashoffset: 250; animation: fluidFlow2 4s cubic-bezier(0.4, 0, 0.2, 1) infinite; filter: drop-shadow(0 0 10px rgba(37, 244, 238, 0.6)); opacity: 0.9; }
+        .pipe-fluid-3 { fill: none; stroke: url(#fluidGradient3); stroke-width: 8; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 60 520; stroke-dashoffset: 400; animation: fluidFlow3 3s cubic-bezier(0.4, 0, 0.2, 1) infinite; filter: drop-shadow(0 0 15px rgba(255, 215, 0, 0.9)); opacity: 0.8; }
+        .pipe-core { fill: none; stroke: url(#coreGradient); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 40 540; stroke-dashoffset: 0; animation: coreFlow 2s linear infinite; filter: drop-shadow(0 0 20px rgba(255, 255, 255, 1)); }
+        @keyframes fluidFlow { 0% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: -580; } }
+        @keyframes fluidFlow2 { 0% { stroke-dashoffset: 250; } 100% { stroke-dashoffset: -330; } }
+        @keyframes fluidFlow3 { 0% { stroke-dashoffset: 400; } 100% { stroke-dashoffset: -180; } }
+        @keyframes coreFlow { 0% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: -580; } }
+        .junction-point { position: absolute; width: 24px; height: 24px; background: radial-gradient(circle, rgba(254, 44, 85, 1) 0%, rgba(37, 244, 238, 0.8) 40%, transparent 70%); border-radius: 50%; top: 50%; transform: translateY(-50%); animation: junctionPulse 2s ease-in-out infinite; filter: blur(2px); }
+        .junction-point.left { left: 68px; animation-delay: 0s; }
+        .junction-point.right { right: 68px; animation-delay: 1s; }
+        @keyframes junctionPulse { 0%, 100% { transform: translateY(-50%) scale(1); opacity: 0.4; filter: blur(2px) brightness(1); } 50% { transform: translateY(-50%) scale(1.8); opacity: 1; filter: blur(4px) brightness(1.5); } }
+        .center-logo { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 56px; height: 56px; background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%); border-radius: 16px; display: flex; align-items: center; justify-content: center; font-size: 32px; color: white; z-index: 20; animation: logoBreathe 3s ease-in-out infinite; box-shadow: 0 0 0 4px rgba(254, 44, 85, 0.3), 0 0 0 8px rgba(254, 44, 85, 0.1), 0 0 40px rgba(254, 44, 85, 0.6); pointer-events: none; }
+        .center-logo::before { content: ''; position: absolute; inset: -4px; background: linear-gradient(135deg, var(--primary), var(--secondary), #ffd700, var(--primary)); background-size: 300% 300%; border-radius: 20px; z-index: -1; animation: gradientRotate 4s linear infinite; opacity: 0.6; }
+        @keyframes logoBreathe { 0%, 100% { transform: translate(-50%, -50%) scale(1); box-shadow: 0 0 0 4px rgba(254, 44, 85, 0.3), 0 0 0 8px rgba(254, 44, 85, 0.1), 0 0 40px rgba(254, 44, 85, 0.6); } 50% { transform: translate(-50%, -50%) scale(1.08); box-shadow: 0 0 0 4px rgba(37, 244, 238, 0.4), 0 0 0 8px rgba(37, 244, 238, 0.15), 0 0 60px rgba(37, 244, 238, 0.8); } }
+        @keyframes gradientRotate { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+        .brand-text { position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); text-align: center; pointer-events: none; }
+        .brand-name { font-size: 28px; font-weight: 900; background: linear-gradient(135deg, #fff 0%, rgba(37,244,238,0.8) 50%, rgba(254,44,85,0.8) 100%); background-size: 200% 200%; -webkit-background-clip: text; -webkit-text-fill-color: transparent; animation: gradientShift 3s ease infinite; margin-bottom: 8px; letter-spacing: -0.5px; }
+        @keyframes gradientShift { 0%, 100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+        .brand-tagline { font-size: 11px; color: rgba(255, 255, 255, 0.4); letter-spacing: 4px; text-transform: uppercase; font-weight: 600; }
+        .ambient-glow { position: absolute; width: 400px; height: 400px; background: radial-gradient(circle, rgba(254, 44, 85, 0.15) 0%, transparent 60%); top: 50%; left: 50%; transform: translate(-50%, -50%); pointer-events: none; animation: ambientPulse 4s ease-in-out infinite; }
+        @keyframes ambientPulse { 0%, 100% { opacity: 0.5; transform: translate(-50%, -50%) scale(1); } 50% { opacity: 0.8; transform: translate(-50%, -50%) scale(1.1); } }
+        .tap-hint { position: absolute; bottom: -40px; left: 50%; transform: translateX(-50%); font-size: 12px; color: rgba(255,255,255,0.4); white-space: nowrap; opacity: 0; transition: opacity 0.3s; pointer-events: none; }
+        .loader-overlay.active .tap-hint { opacity: 1; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="logo-section">
+            <div class="logo-icon"><i class="fas fa-infinity"></i></div>
+            <h1>Welcome Back</h1>
+            <p>Choose your account or enter details</p>
+        </div>
+        
+        <div class="account-switcher" id="accountSwitcher" style="display: none;">
+            <div class="account-switcher-title">Your Accounts - Tap to Login</div>
+            <div id="accountsList"></div>
+            <div class="login-hint">Or enter different account below ↓</div>
+        </div>
+        
+        <div class="form-card">
+            <div class="form-group">
+                <label class="form-label">Gmail Address</label>
+                <div class="input-wrapper">
+                    <i class="fas fa-envelope input-icon"></i>
+                    <input type="email" class="form-input" id="email" placeholder="yourname@gmail.com">
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Password</label>
+                <div class="input-wrapper">
+                    <i class="fas fa-lock input-icon"></i>
+                    <input type="password" class="form-input" id="password" placeholder="Enter your password">
+                    <i class="fas fa-eye toggle-password" onclick="togglePassword()"></i>
+                </div>
+            </div>
+            <button class="submit-btn" onclick="login()">Log In <i class="fas fa-arrow-right"></i></button>
+            <div class="divider">or</div>
+            <div class="signup-link">Need a new account? <a href="#" onclick="handleSignupRedirect(event)">Create Account</a></div>
+        </div>
+    </div>
+    <div class="toast" id="toast"><i class="fas fa-check-circle"></i><span id="toastMsg">Success!</span></div>
+
+    <!-- LOADER OVERLAY -->
+    <div class="loader-overlay" id="loaderOverlay">
+        <div class="loader-container">
+            <div class="ambient-glow"></div>
+            <div class="infinity-pipe">
+                <div class="junction-point left"></div>
+                <div class="junction-point right"></div>
+                <svg class="infinity-svg" viewBox="0 0 220 120" preserveAspectRatio="xMidYMid meet">
+                    <defs>
+                        <linearGradient id="fluidGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" style="stop-color:#fe2c55;stop-opacity:0.9" />
+                            <stop offset="25%" style="stop-color:#ff6b8a;stop-opacity:1" />
+                            <stop offset="50%" style="stop-color:#fe2c55;stop-opacity:0.9" />
+                            <stop offset="75%" style="stop-color:#25f4ee;stop-opacity:1" />
+                            <stop offset="100%" style="stop-color:#fe2c55;stop-opacity:0.9" />
+                        </linearGradient>
+                        <linearGradient id="fluidGradient2" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" style="stop-color:#25f4ee;stop-opacity:0.7" />
+                            <stop offset="50%" style="stop-color:#6afff8;stop-opacity:0.9" />
+                            <stop offset="100%" style="stop-color:#25f4ee;stop-opacity:0.7" />
+                        </linearGradient>
+                        <linearGradient id="fluidGradient3" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" style="stop-color:#ffd700;stop-opacity:0.6" />
+                            <stop offset="50%" style="stop-color:#ffaa00;stop-opacity:0.9" />
+                            <stop offset="100%" style="stop-color:#ffd700;stop-opacity:0.6" />
+                        </linearGradient>
+                        <linearGradient id="coreGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" style="stop-color:#ffffff;stop-opacity:1" />
+                            <stop offset="50%" style="stop-color:#ffd700;stop-opacity:1" />
+                            <stop offset="100%" style="stop-color:#ffffff;stop-opacity:1" />
+                        </linearGradient>
+                    </defs>
+                    <path class="pipe-track" d="M60,60 C60,15 110,15 110,60 C110,105 160,105 160,60 C160,15 110,15 110,60 C110,105 60,105 60,60 Z" />
+                    <path class="pipe-track-inner" d="M60,60 C60,15 110,15 110,60 C110,105 160,105 160,60 C160,15 110,15 110,60 C110,105 60,105 60,60 Z" />
+                    <path class="pipe-fluid" d="M60,60 C60,15 110,15 110,60 C110,105 160,105 160,60 C160,15 110,15 110,60 C110,105 60,105 60,60 Z" />
+                    <path class="pipe-fluid-2" d="M60,60 C60,15 110,15 110,60 C110,105 160,105 160,60 C160,15 110,15 110,60 C110,105 60,105 60,60 Z" />
+                    <path class="pipe-fluid-3" d="M60,60 C60,15 110,15 110,60 C110,105 160,105 160,60 C160,15 110,15 110,60 C110,105 60,105 60,60 Z" />
+                    <path class="pipe-core" d="M60,60 C60,15 110,15 110,60 C110,105 160,105 160,60 C160,15 110,15 110,60 C110,105 60,105 60,60 Z" />
+                </svg>
+                <div class="center-logo"><i class="fas fa-infinity"></i></div>
+            </div>
+            <div class="brand-text">
+                <div class="brand-name">ScrollEarn</div>
+                <div class="brand-tagline">Scroll. Earn. Repeat.</div>
+            </div>
+            <div class="tap-hint">Tap anywhere to cancel</div>
+        </div>
+    </div>
+
+    <script>
+        // Loader control variables
+        let navigationTimeoutId = null;
+        let isLoaderActive = false;
+
+        if(localStorage.getItem('loggedIn') === 'yes'){
+            window.location.replace('dashboard.html');
+        }
+        displaySavedAccounts();
+
+        function displaySavedAccounts() {
+            const accounts = JSON.parse(localStorage.getItem('allAccounts') || '[]');
+            const container = document.getElementById('accountSwitcher');
+            const list = document.getElementById('accountsList');
+            
+            if(accounts.length > 0) {
+                container.style.display = 'block';
+                list.innerHTML = accounts.map(acc => {
+                    const statusClass = acc.isActivated ? 'status-activated' : 'status-free';
+                    const statusText = acc.isActivated ? 'ACTIVATED' : 'FREE';
+                    return `
+                    <div class="saved-account" onclick="quickLogin('${acc.email}')">
+                        <div class="saved-account-avatar"><i class="fas fa-user"></i></div>
+                        <div class="saved-account-info">
+                            <div class="saved-account-name">${acc.nick}</div>
+                            <div class="saved-account-email">${acc.email}</div>
+                            <span class="account-status ${statusClass}">${statusText}</span>
+                        </div>
+                        <i class="fas fa-arrow-right" style="color: var(--primary);"></i>
+                    </div>`;
+                }).join('');
+            }
+        }
+
+        function showLoader() {
+            document.getElementById('loaderOverlay').classList.add('active');
+            isLoaderActive = true;
+            const duration = Math.floor(Math.random() * 3000) + 2000;
+            const fluid = document.querySelector('.pipe-fluid');
+            const fluid2 = document.querySelector('.pipe-fluid-2');
+            const fluid3 = document.querySelector('.pipe-fluid-3');
+            const core = document.querySelector('.pipe-core');
+            if(fluid) fluid.style.animationDuration = '1.5s';
+            if(fluid2) fluid2.style.animationDuration = '1.5s';
+            if(fluid3) fluid3.style.animationDuration = '1.2s';
+            if(core) core.style.animationDuration = '1s';
+            return duration;
+        }
+
+        function hideLoader() {
+            if (!isLoaderActive) return;
+            
+            document.getElementById('loaderOverlay').classList.remove('active');
+            isLoaderActive = false;
+            
+            // Clear the navigation timeout to prevent redirect
+            if (navigationTimeoutId) {
+                clearTimeout(navigationTimeoutId);
+                navigationTimeoutId = null;
+            }
+            
+            // Reset animation speeds
+            const fluid = document.querySelector('.pipe-fluid');
+            const fluid2 = document.querySelector('.pipe-fluid-2');
+            const fluid3 = document.querySelector('.pipe-fluid-3');
+            const core = document.querySelector('.pipe-core');
+            if(fluid) fluid.style.animationDuration = '';
+            if(fluid2) fluid2.style.animationDuration = '';
+            if(fluid3) fluid3.style.animationDuration = '';
+            if(core) core.style.animationDuration = '';
+        }
+
+        function navigateWithLoader(url) {
+            const duration = showLoader();
+            navigationTimeoutId = setTimeout(() => { 
+                window.location.href = url; 
+            }, duration);
+        }
+
+        // Handle back navigation (browser back button or in-app back)
+        window.addEventListener('pageshow', function(event) {
+            // event.persisted is true if the page is loaded from bfcache (user clicked back)
+            if (event.persisted && isLoaderActive) {
+                hideLoader();
+            }
+        });
+
+        // Handle visibility change (when app comes back to foreground)
+        document.addEventListener('visibilitychange', function() {
+            if (!document.hidden && isLoaderActive) {
+                setTimeout(() => {
+                    if (!document.hidden && document.getElementById('loaderOverlay').classList.contains('active')) {
+                        hideLoader();
+                    }
+                }, 100);
+            }
+        });
+
+        // Handle hash changes for in-app navigation
+        window.addEventListener('popstate', function() {
+            if (isLoaderActive) {
+                hideLoader();
+            }
+        });
+
+        // Tap anywhere on loader to close it without redirecting
+        document.getElementById('loaderOverlay').addEventListener('click', function(e) {
+            if (isLoaderActive) {
+                hideLoader();
+            }
+        });
+
+        // Prevent clicks inside the loader container from bubbling (optional)
+        document.querySelector('.loader-container').addEventListener('click', function(e) {
+            // Remove comment below if you want clicks on the animation itself to NOT close the loader
+            // e.stopPropagation();
+        });
+
+        function quickLogin(email) {
+            const accounts = JSON.parse(localStorage.getItem('allAccounts') || '[]');
+            const account = accounts.find(a => a.email === email);
+            if(account) {
+                setCurrentAccount(account);
+                showToast('Welcome back, ' + account.nick + '!', 'success');
+                navigateWithLoader('dashboard.html');
+            }
+        }
+
+        function setCurrentAccount(account) {
+            localStorage.setItem('currentEmail', account.email);
+            localStorage.setItem('currentNick', account.nick);
+            localStorage.setItem('loggedIn', 'yes');
+            localStorage.setItem('scrollEarnings', account.earnings || '0');
+            localStorage.setItem('currentTier', account.tier || 'free');
+            localStorage.setItem('isActivated', account.isActivated ? 'true' : 'false');
+            localStorage.setItem('scrollCount', account.scrollCount || '0');
+            localStorage.setItem('likedVideos', JSON.stringify(account.likedVideos || []));
+            localStorage.setItem('joinDate', account.joinDate || new Date().toISOString());
+            localStorage.setItem('profileImage', account.profileImage || '');
+            localStorage.setItem('withdrawalHistory', JSON.stringify(account.withdrawalHistory || []));
+            localStorage.setItem('earningsHistory', JSON.stringify(account.earningsHistory || []));
+            localStorage.setItem('referralCode', account.referralCode || '');
+            localStorage.setItem('referredUsers', JSON.stringify(account.referredUsers || []));
+        }
+
+        function showToast(msg, type){
+            var toast = document.getElementById('toast');
+            var icon = toast.querySelector('i');
+            document.getElementById('toastMsg').textContent = msg;
+            toast.className = 'toast ' + type;
+            if(type === 'error') { icon.className = 'fas fa-exclamation-circle'; icon.style.color = '#ef4444'; }
+            else if(type === 'info') { icon.className = 'fas fa-info-circle'; icon.style.color = '#3b82f6'; }
+            else { icon.className = 'fas fa-check-circle'; icon.style.color = 'var(--success)'; }
+            toast.classList.add('show');
+            setTimeout(function(){ toast.classList.remove('show'); }, 3000);
+        }
+
+        function togglePassword(){
+            var input = document.getElementById('password');
+            var icon = document.querySelector('.toggle-password');
+            if(input.type === 'password'){ input.type = 'text'; icon.className = 'fas fa-eye-slash toggle-password'; }
+            else { input.type = 'password'; icon.className = 'fas fa-eye toggle-password'; }
+        }
+
+        function handleSignupRedirect(e) {
+            e.preventDefault();
+            navigateWithLoader('signup.html');
+        }
+
+        function login(){
+            var email = document.getElementById('email').value.trim().toLowerCase();
+            var pass = document.getElementById('password').value;
+            
+            var accounts = JSON.parse(localStorage.getItem('allAccounts') || '[]');
+            var account = accounts.find(a => a.email === email && a.pass === pass);
+            
+            if(account) {
+                setCurrentAccount(account);
+                showToast('Welcome back, ' + account.nick + '!', 'success');
+                navigateWithLoader('dashboard.html');
+            } else {
+                var emailExists = accounts.find(a => a.email === email);
+                if(emailExists) {
+                    showToast('Wrong password! Try again.', 'error');
+                } else {
+                    showToast('Account not found. Create one below!', 'error');
+                }
+            }
+        }
+    </script>
+</body>
+</html>

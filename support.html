@@ -1,0 +1,1327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>ScrollEarn Pro - Support Center</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        :root {
+            --primary: #fe2c55;
+            --primary-dark: #e02648;
+            --secondary: #25f4ee;
+            --accent: #ffd700;
+            --dark: #0a0a0f;
+            --darker: #050508;
+            --card: #12121a;
+            --light: #ffffff;
+            --gray: #8a8b91;
+            --gray-light: #b0b1b5;
+            --success: #00d084;
+            --warning: #ffa500;
+            --gradient-primary: linear-gradient(135deg, #fe2c55 0%, #ff6b6b 100%);
+            --gradient-secondary: linear-gradient(135deg, #25f4ee 0%, #00d084 100%);
+            --gradient-gold: linear-gradient(135deg, #ffd700 0%, #ffaa00 100%);
+            --shadow-glow: 0 0 30px rgba(254, 44, 85, 0.3);
+            --shadow-card: 0 10px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--darker);
+            color: var(--light);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .app-container {
+            max-width: 414px;
+            margin: 0 auto;
+            min-height: 100vh;
+            position: relative;
+            padding-bottom: 100px;
+        }
+
+        /* Animated Background */
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .bg-animation::before {
+            content: '';
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            top: -50%;
+            left: -50%;
+            background: radial-gradient(circle, rgba(254, 44, 85, 0.08) 0%, transparent 50%),
+                        radial-gradient(circle, rgba(37, 244, 238, 0.05) 0%, transparent 50%);
+            animation: rotate 30s linear infinite;
+        }
+
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Floating Particles */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: var(--primary);
+            border-radius: 50%;
+            opacity: 0.3;
+            animation: float 15s infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(100vh) scale(0); opacity: 0; }
+            10% { opacity: 0.3; }
+            90% { opacity: 0.3; }
+            100% { transform: translateY(-10vh) scale(1); opacity: 0; }
+        }
+
+        /* Header */
+        .header {
+            position: sticky;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            z-index: 100;
+            background: rgba(5, 5, 8, 0.95);
+            backdrop-filter: blur(20px);
+            padding: 0 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .header-title {
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        .header-action {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 18px;
+            border: none;
+            color: var(--light);
+            transition: all 0.3s ease;
+        }
+
+        .header-action:active {
+            transform: scale(0.95);
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        /* Hero Section */
+        .hero-section {
+            padding: 40px 20px 30px;
+            text-align: center;
+            background: linear-gradient(180deg, rgba(254, 44, 85, 0.1) 0%, transparent 60%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(254, 44, 85, 0.15);
+            border: 1px solid rgba(254, 44, 85, 0.3);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--primary);
+            margin-bottom: 24px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(254, 44, 85, 0.4); }
+            50% { box-shadow: 0 0 20px 10px rgba(254, 44, 85, 0.1); }
+        }
+
+        .hero-title {
+            font-size: 32px;
+            font-weight: 900;
+            line-height: 1.2;
+            margin-bottom: 16px;
+            background: linear-gradient(135deg, #ffffff 0%, #b0b1b5 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-title span {
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-subtitle {
+            font-size: 16px;
+            color: var(--gray-light);
+            line-height: 1.6;
+            margin-bottom: 24px;
+            max-width: 340px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 28px;
+            font-weight: 800;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: var(--gray);
+            margin-top: 5px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* Quick Actions Grid */
+        .quick-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            padding: 0 20px 30px;
+        }
+
+        .action-card {
+            background: var(--card);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 24px;
+            padding: 24px;
+            text-align: left;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            text-decoration: none;
+            color: inherit;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .action-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            transition: width 0.3s ease;
+        }
+
+        .action-card.telegram::before {
+            background: #0088cc;
+        }
+
+        .action-card.email::before {
+            background: var(--gradient-primary);
+        }
+
+        .action-card.ai::before {
+            background: var(--gradient-secondary);
+        }
+
+        .action-card:hover::before {
+            width: 100%;
+            opacity: 0.1;
+        }
+
+        .action-card:active {
+            transform: scale(0.98);
+        }
+
+        .action-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            flex-shrink: 0;
+            position: relative;
+            z-index: 1;
+        }
+
+        .action-card.telegram .action-icon {
+            background: rgba(0, 136, 204, 0.15);
+            color: #0088cc;
+        }
+
+        .action-card.email .action-icon {
+            background: rgba(254, 44, 85, 0.15);
+            color: var(--primary);
+        }
+
+        .action-card.ai .action-icon {
+            background: rgba(37, 244, 238, 0.15);
+            color: var(--secondary);
+        }
+
+        .action-content {
+            flex: 1;
+            position: relative;
+            z-index: 1;
+        }
+
+        .action-card h3 {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .action-card p {
+            font-size: 14px;
+            color: var(--gray);
+            line-height: 1.5;
+        }
+
+        .action-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(0, 208, 132, 0.15);
+            color: var(--success);
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+            margin-top: 10px;
+        }
+
+        .action-arrow {
+            font-size: 20px;
+            color: var(--gray);
+            transition: transform 0.3s ease;
+        }
+
+        .action-card:hover .action-arrow {
+            transform: translateX(5px);
+            color: var(--light);
+        }
+
+        /* About Section */
+        .about-section {
+            background: var(--card);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 24px;
+            padding: 28px 24px;
+            margin: 0 20px 30px;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .section-header i {
+            font-size: 24px;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .section-header h2 {
+            font-size: 20px;
+            font-weight: 800;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
+
+        .about-item {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 16px;
+            padding: 20px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .about-item:active {
+            background: rgba(255, 255, 255, 0.06);
+            transform: scale(0.98);
+        }
+
+        .about-item i {
+            font-size: 24px;
+            margin-bottom: 12px;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .about-item:nth-child(2) i {
+            background: var(--gradient-gold);
+            -webkit-background-clip: text;
+        }
+
+        .about-item:nth-child(3) i {
+            background: var(--gradient-secondary);
+            -webkit-background-clip: text;
+        }
+
+        .about-item h4 {
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .about-item p {
+            font-size: 12px;
+            color: var(--gray);
+            line-height: 1.4;
+        }
+
+        /* AI Chat Section */
+        .ai-section {
+            background: linear-gradient(135deg, rgba(254, 44, 85, 0.08) 0%, rgba(37, 244, 238, 0.05) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 24px;
+            padding: 28px 24px;
+            margin: 0 20px 30px;
+        }
+
+        .ai-header {
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+        .ai-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: var(--gradient-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 16px;
+            font-size: 36px;
+            box-shadow: var(--shadow-glow);
+            animation: pulse 2s infinite;
+        }
+
+        .ai-header h2 {
+            font-size: 22px;
+            font-weight: 800;
+            margin-bottom: 6px;
+        }
+
+        .ai-header p {
+            color: var(--gray);
+            font-size: 14px;
+        }
+
+        .chat-container {
+            background: var(--darker);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            overflow: hidden;
+            max-height: 400px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .chat-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .message {
+            max-width: 85%;
+            padding: 14px 18px;
+            border-radius: 18px;
+            font-size: 14px;
+            line-height: 1.5;
+            animation: messageSlide 0.3s ease;
+        }
+
+        @keyframes messageSlide {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .message.ai {
+            background: var(--gradient-primary);
+            color: white;
+            align-self: flex-start;
+            border-bottom-left-radius: 4px;
+        }
+
+        .message.user {
+            background: rgba(255, 255, 255, 0.08);
+            color: var(--light);
+            align-self: flex-end;
+            border-bottom-right-radius: 4px;
+        }
+
+        .typing-indicator {
+            display: flex;
+            gap: 4px;
+            padding: 16px;
+            align-self: flex-start;
+        }
+
+        .typing-indicator span {
+            width: 8px;
+            height: 8px;
+            background: var(--primary);
+            border-radius: 50%;
+            animation: typing 1.4s infinite;
+        }
+
+        .typing-indicator span:nth-child(2) { animation-delay: 0.2s; }
+        .typing-indicator span:nth-child(3) { animation-delay: 0.4s; }
+
+        @keyframes typing {
+            0%, 60%, 100% { transform: translateY(0); }
+            30% { transform: translateY(-8px); }
+        }
+
+        .chat-input-container {
+            padding: 16px;
+            background: rgba(255, 255, 255, 0.03);
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            display: flex;
+            gap: 12px;
+        }
+
+        .chat-input {
+            flex: 1;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 14px;
+            padding: 12px 16px;
+            color: var(--light);
+            font-size: 14px;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .chat-input:focus {
+            border-color: var(--primary);
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .chat-input::placeholder {
+            color: var(--gray);
+        }
+
+        .send-btn {
+            width: 44px;
+            height: 44px;
+            border-radius: 14px;
+            background: var(--gradient-primary);
+            border: none;
+            color: white;
+            font-size: 18px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .send-btn:active {
+            transform: scale(0.95);
+        }
+
+        .quick-questions {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-top: 12px;
+            padding: 0 16px 16px;
+        }
+
+        .quick-q {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 8px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: var(--gray);
+        }
+
+        .quick-q:active {
+            background: rgba(254, 44, 85, 0.2);
+            border-color: var(--primary);
+            color: var(--light);
+        }
+
+        /* FAQ Section */
+        .faq-section {
+            padding: 0 20px 30px;
+        }
+
+        .faq-item {
+            background: var(--card);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 16px;
+            margin-bottom: 12px;
+            overflow: hidden;
+        }
+
+        .faq-question {
+            padding: 18px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 15px;
+        }
+
+        .faq-question i {
+            color: var(--gray);
+            transition: transform 0.3s ease;
+        }
+
+        .faq-item.active .faq-question i {
+            transform: rotate(180deg);
+            color: var(--primary);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease, padding 0.3s ease;
+            padding: 0 20px;
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 300px;
+            padding-bottom: 18px;
+        }
+
+        .faq-answer p {
+            color: var(--gray-light);
+            line-height: 1.6;
+            font-size: 14px;
+        }
+
+        /* Contact Cards */
+        .contact-section {
+            padding: 0 20px 30px;
+        }
+
+        .contact-card {
+            background: var(--card);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 24px;
+            margin-bottom: 16px;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+            transition: all 0.3s ease;
+        }
+
+        .contact-card:active {
+            transform: scale(0.98);
+            border-color: rgba(254, 44, 85, 0.3);
+        }
+
+        .contact-header {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 12px;
+        }
+
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+
+        .contact-icon.telegram {
+            background: rgba(0, 136, 204, 0.15);
+            color: #0088cc;
+        }
+
+        .contact-icon.email {
+            background: rgba(254, 44, 85, 0.15);
+            color: var(--primary);
+        }
+
+        .contact-title {
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        .contact-detail {
+            font-size: 14px;
+            color: var(--gray);
+            word-break: break-all;
+        }
+
+        .contact-action {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: 16px;
+            padding-top: 16px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .contact-label {
+            font-size: 13px;
+            color: var(--gray);
+        }
+
+        .contact-btn {
+            background: var(--gradient-primary);
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        /* Bottom Nav */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 80px;
+            background: rgba(5, 5, 8, 0.95);
+            backdrop-filter: blur(30px);
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            z-index: 100;
+            padding-bottom: env(safe-area-inset-bottom);
+            max-width: 414px;
+            margin: 0 auto;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+            cursor: pointer;
+            color: var(--gray);
+            font-size: 11px;
+            font-weight: 500;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .nav-item i {
+            font-size: 24px;
+        }
+
+        .nav-item.active {
+            color: var(--primary);
+        }
+
+        .nav-item.add {
+            background: var(--gradient-primary);
+            width: 56px;
+            height: 44px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+            margin-top: -20px;
+            border: 4px solid var(--dark);
+            box-shadow: var(--shadow-glow);
+        }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            top: 100px;
+            left: 50%;
+            transform: translateX(-50%) translateY(-100px);
+            background: var(--card);
+            color: var(--light);
+            padding: 14px 24px;
+            border-radius: 28px;
+            font-size: 14px;
+            font-weight: 600;
+            z-index: 3000;
+            opacity: 0;
+            transition: all 0.4s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: var(--shadow-card);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--darker);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 3px;
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-animation"></div>
+    <div class="particles" id="particles"></div>
+
+    <div class="app-container">
+        <!-- Header -->
+        <div class="header">
+            <button class="header-action" onclick="goBack()">
+                <i class="fas fa-arrow-left"></i>
+            </button>
+            <div class="header-title">Support Center</div>
+            <button class="header-action" onclick="showInfo()">
+                <i class="fas fa-info-circle"></i>
+            </button>
+        </div>
+
+        <!-- Hero Section -->
+        <div class="hero-section">
+            <div class="hero-badge">
+                <i class="fas fa-headset"></i>
+                24/7 Available
+            </div>
+            <h1 class="hero-title">
+                How Can We<br>
+                <span>Help You?</span>
+            </h1>
+            <p class="hero-subtitle">
+                Get instant support through our AI assistant, join the community, or contact our team directly.
+            </p>
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <div class="stat-number">50K+</div>
+                    <div class="stat-label">Users Helped</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">2min</div>
+                    <div class="stat-label">Avg Response</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">99%</div>
+                    <div class="stat-label">Satisfaction</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="quick-actions">
+            <a href="https://t.me/+oVCYZhXC57dhODFk" target="_blank" class="action-card telegram">
+                <div class="action-icon">
+                    <i class="fab fa-telegram-plane"></i>
+                </div>
+                <div class="action-content">
+                    <h3>Join Telegram Group</h3>
+                    <p>Connect with 50,000+ earners. Get real-time updates and community support.</p>
+                    <span class="action-badge">
+                        <i class="fas fa-users"></i> 50K+ Members
+                    </span>
+                </div>
+                <i class="fas fa-chevron-right action-arrow"></i>
+            </a>
+
+            <a href="mailto:scrollearncustomersupport@gmail.com" class="action-card email">
+                <div class="action-icon">
+                    <i class="fas fa-envelope"></i>
+                </div>
+                <div class="action-content">
+                    <h3>Email Support</h3>
+                    <p>Reach our team for account issues, payments, or technical assistance.</p>
+                    <span class="action-badge">
+                        <i class="fas fa-clock"></i> 24h Response
+                    </span>
+                </div>
+                <i class="fas fa-chevron-right action-arrow"></i>
+            </a>
+
+            <div class="action-card ai" onclick="scrollToChat()">
+                <div class="action-icon">
+                    <i class="fas fa-robot"></i>
+                </div>
+                <div class="action-content">
+                    <h3>AI Assistant</h3>
+                    <p>Get instant answers about earnings, withdrawals, subscriptions & more.</p>
+                    <span class="action-badge">
+                        <i class="fas fa-bolt"></i> Instant Reply
+                    </span>
+                </div>
+                <i class="fas fa-chevron-right action-arrow"></i>
+            </div>
+        </div>
+
+        <!-- About ScrollEarn -->
+        <div class="about-section">
+            <div class="section-header">
+                <i class="fas fa-info-circle"></i>
+                <h2>About ScrollEarn</h2>
+            </div>
+            <div class="about-grid">
+                <div class="about-item">
+                    <i class="fas fa-play-circle"></i>
+                    <h4>Watch & Earn</h4>
+                    <p>Earn money watching curated videos from TikTok & YouTube</p>
+                </div>
+                <div class="about-item">
+                    <i class="fas fa-wallet"></i>
+                    <h4>Instant Cashout</h4>
+                    <p>Withdraw earnings directly to your bank account instantly</p>
+                </div>
+                <div class="about-item">
+                    <i class="fas fa-crown"></i>
+                    <h4>Premium Plans</h4>
+                    <p>Unlock unlimited videos & higher earning rates</p>
+                </div>
+                <div class="about-item">
+                    <i class="fas fa-shield-alt"></i>
+                    <h4>Secure & Safe</h4>
+                    <p>Bank-grade security protecting your data & earnings</p>
+                </div>
+                <div class="about-item">
+                    <i class="fas fa-users"></i>
+                    <h4>Refer & Earn</h4>
+                    <p>Invite friends and earn ₦5,000 per referral</p>
+                </div>
+                <div class="about-item">
+                    <i class="fas fa-headset"></i>
+                    <h4>24/7 Support</h4>
+                    <p>AI assistant & team always ready to help you</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- AI Chat Section -->
+        <div class="ai-section" id="ai-section">
+            <div class="ai-header">
+                <div class="ai-avatar">
+                    <i class="fas fa-robot"></i>
+                </div>
+                <h2>ScrollEarn AI</h2>
+                <p>Ask me anything - I'm here 24/7</p>
+            </div>
+            
+            <div class="chat-container">
+                <div class="chat-messages" id="chat-messages">
+                    <div class="message ai">
+                        👋 Hi! I'm your ScrollEarn AI assistant. I can help with:<br><br>
+                        • How to start earning<br>
+                        • Subscription plans<br>
+                        • Withdrawal process<br>
+                        • Technical issues<br>
+                        • Referral program<br><br>
+                        What would you like to know?
+                    </div>
+                </div>
+                
+                <div class="quick-questions">
+                    <div class="quick-q" onclick="sendQuickMessage('How do I start earning?')">Start earning</div>
+                    <div class="quick-q" onclick="sendQuickMessage('Subscription plans')">Plans</div>
+                    <div class="quick-q" onclick="sendQuickMessage('How to withdraw?')">Withdraw</div>
+                    <div class="quick-q" onclick="sendQuickMessage('Is ScrollEarn legit?')">Is it legit?</div>
+                    <div class="quick-q" onclick="sendQuickMessage('Contact human support')">Human support</div>
+                </div>
+                
+                <div class="chat-input-container">
+                    <input type="text" class="chat-input" id="chat-input" placeholder="Type your question..." onkeypress="handleKeyPress(event)">
+                    <button class="send-btn" onclick="sendMessage()">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Direct Contact Section -->
+        <div class="contact-section">
+            <div class="section-header">
+                <i class="fas fa-address-book"></i>
+                <h2>Contact Directly</h2>
+            </div>
+            
+            <a href="https://t.me/+oVCYZhXC57dhODFk" target="_blank" class="contact-card">
+                <div class="contact-header">
+                    <div class="contact-icon telegram">
+                        <i class="fab fa-telegram-plane"></i>
+                    </div>
+                    <div>
+                        <div class="contact-title">Official Telegram Group</div>
+                        <div class="contact-detail">https://t.me/+oVCYZhXC57dhODFk</div>
+                    </div>
+                </div>
+                <div class="contact-action">
+                    <span class="contact-label">Join 50,000+ members</span>
+                    <button class="contact-btn">Join Now</button>
+                </div>
+            </a>
+
+            <a href="mailto:scrollearncustomersupport@gmail.com" class="contact-card">
+                <div class="contact-header">
+                    <div class="contact-icon email">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <div>
+                        <div class="contact-title">Email Support</div>
+                        <div class="contact-detail">scrollearncustomersupport@gmail.com</div>
+                    </div>
+                </div>
+                <div class="contact-action">
+                    <span class="contact-label">Response within 24 hours</span>
+                    <button class="contact-btn">Send Email</button>
+                </div>
+            </a>
+        </div>
+
+        <!-- FAQ Section -->
+        <div class="faq-section">
+            <div class="section-header">
+                <i class="fas fa-question-circle"></i>
+                <h2>FAQs</h2>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    How does ScrollEarn work?
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>ScrollEarn is a video engagement platform where you earn money by watching curated short-form videos. Sign up, choose a subscription plan, watch videos daily, and accumulate earnings that you can instantly withdraw to your bank account.</p>
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    What are the subscription plans?
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>We offer three tiers: Basic (₦3,000/month - 50 videos/day), Standard (₦5,000/month - 100 videos/day), and Premium (₦10,000/month - unlimited videos). Higher tiers mean higher daily earning potential!</p>
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    How do I withdraw my earnings?
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>Withdraw once you reach ₦2,000 minimum. Go to Wallet → Withdraw → Enter amount → Select bank → Confirm. Funds arrive in your account within minutes!</p>
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    Is ScrollEarn legitimate?
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>Absolutely! We're a registered platform with 50,000+ active users receiving daily payments. We use bank-grade encryption and have a transparent track record. Check our Telegram for real payment proofs and testimonials.</p>
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    How does the referral program work?
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>Share your unique referral code. Earn ₦5,000 for each friend who signs up AND activates their account. Get bonus rewards at 5, 10, and 25 referrals. There's no limit to how much you can earn!</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bottom Nav -->
+    <div class="bottom-nav">
+        <div class="nav-item" onclick="goToHome()">
+            <i class="fas fa-home"></i>
+            <span>Home</span>
+        </div>
+        <div class="nav-item" onclick="goToDiscover()">
+            <i class="fas fa-compass"></i>
+            <span>Discover</span>
+        </div>
+        <div class="nav-item add" onclick="goToCreate()">
+            <i class="fas fa-plus"></i>
+        </div>
+        <div class="nav-item" onclick="goToInbox()">
+            <i class="fas fa-comment-dots"></i>
+            <span>Inbox</span>
+        </div>
+        <div class="nav-item active" onclick="goToProfile()">
+            <i class="fas fa-user"></i>
+            <span>Profile</span>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast" id="toast">
+        <i class="fas fa-check-circle" style="color: var(--success);"></i>
+        <span id="toastMessage">Copied!</span>
+    </div>
+
+    <script>
+        // Create floating particles
+        function createParticles() {
+            const container = document.getElementById('particles');
+            for (let i = 0; i < 30; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 15 + 's';
+                particle.style.animationDuration = (Math.random() * 10 + 10) + 's';
+                container.appendChild(particle);
+            }
+        }
+        createParticles();
+
+        // FAQ Toggle
+        function toggleFaq(element) {
+            const item = element.parentElement;
+            const wasActive = item.classList.contains('active');
+            
+            document.querySelectorAll('.faq-item').forEach(faq => {
+                faq.classList.remove('active');
+            });
+            
+            if (!wasActive) {
+                item.classList.add('active');
+            }
+        }
+
+        // Scroll to chat
+        function scrollToChat() {
+            document.getElementById('ai-section').scrollIntoView({ behavior: 'smooth' });
+            setTimeout(() => {
+                document.getElementById('chat-input').focus();
+            }, 500);
+        }
+
+        // Chat functionality
+        const chatMessages = document.getElementById('chat-messages');
+        const chatInput = document.getElementById('chat-input');
+
+        const knowledgeBase = {
+            'how do i start earning': 'Getting started is easy! 👇\n\n1️⃣ Create your account\n2️⃣ Choose a subscription plan\n3️⃣ Start watching videos\n4️⃣ Withdraw at ₦2,000 minimum\n\nYour earnings accumulate automatically!',
+            
+            'subscription': 'We have three amazing plans:\n\n🔹 Basic - ₦3,000/month\n   (50 videos/day)\n\n🔹 Standard - ₦5,000/month\n   (100 videos/day)\n\n🔹 Premium - ₦10,000/month\n   (Unlimited videos)\n\nHigher plans = Higher earnings! 💰',
+            
+            'withdraw': 'Withdrawing is instant! ⚡\n\n1. Go to Wallet section\n2. Tap "Withdraw"\n3. Enter amount (min ₦2,000)\n4. Select your bank\n5. Confirm with OTP\n\nMoney arrives in minutes! 🚀',
+            
+            'legit': 'Yes! ScrollEarn is 100% legit ✅\n\n• 50,000+ active users\n• Daily payment proofs\n• Bank-grade security\n• Registered platform\n\nJoin our Telegram group to see real testimonials and payment screenshots!',
+            
+            'contact human': 'Need human support? 📞\n\n📧 Email: scrollearncustomersupport@gmail.com\n\n💬 Telegram: https://t.me/+oVCYZhXC57dhODFk\n\nWe typically respond within 24 hours!',
+            
+            'referral': 'Our referral program is amazing! 🎉\n\n• ₦5,000 per successful referral\n• Bonus at 5 referrals: +₦10,000\n• Bonus at 10 referrals: +₦25,000\n• Bonus at 25 referrals: +₦100,000\n\nShare your code and earn unlimited!',
+            
+            'payment': 'We support all major Nigerian banks:\n\n• Access Bank\n• GTBank\n• First Bank\n• UBA\n• Zenith Bank\n• And 20+ more!\n\nLink your account in Settings → Bank Details',
+            
+            'video': 'Videos refresh daily at midnight! 🌙\n\nEach video pays ₦10-₦50 depending on your plan. Watch time is tracked automatically - just watch and earn! No manual checking required.',
+            
+            'default': 'I can help you with these topics:\n\n• Getting started\n• Subscription plans\n• Withdrawals\n• Referral program\n• Technical issues\n\nOr email us at scrollearncustomersupport@gmail.com'
+        };
+
+        function findBestResponse(input) {
+            const lower = input.toLowerCase();
+            
+            for (const [key, value] of Object.entries(knowledgeBase)) {
+                if (key === 'default') continue;
+                if (lower.includes(key) || key.includes(lower.replace(/[^a-z]/g, ''))) {
+                    return value;
+                }
+            }
+            
+            if (lower.includes('earn') || lower.includes('money') || lower.includes('income')) {
+                return knowledgeBase['how do i start earning'];
+            }
+            if (lower.includes('plan') || lower.includes('price') || lower.includes('cost')) {
+                return knowledgeBase['subscription'];
+            }
+            if (lower.includes('bank') || lower.includes('account') || lower.includes('transfer')) {
+                return knowledgeBase['payment'];
+            }
+            if (lower.includes('scam') || lower.includes('fake') || lower.includes('real') || lower.includes('trust')) {
+                return knowledgeBase['legit'];
+            }
+            
+            return knowledgeBase['default'];
+        }
+
+        function addMessage(text, isUser = false) {
+            const div = document.createElement('div');
+            div.className = `message ${isUser ? 'user' : 'ai'}`;
+            div.innerHTML = text.replace(/\n/g, '<br>');
+            chatMessages.appendChild(div);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        function showTyping() {
+            const typing = document.createElement('div');
+            typing.className = 'typing-indicator';
+            typing.id = 'typing';
+            typing.innerHTML = '<span></span><span></span><span></span>';
+            chatMessages.appendChild(typing);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        function removeTyping() {
+            const typing = document.getElementById('typing');
+            if (typing) typing.remove();
+        }
+
+        function sendMessage() {
+            const text = chatInput.value.trim();
+            if (!text) return;
+            
+            addMessage(text, true);
+            chatInput.value = '';
+            
+            showTyping();
+            
+            setTimeout(() => {
+                removeTyping();
+                const response = findBestResponse(text);
+                addMessage(response);
+            }, 1000 + Math.random() * 1000);
+        }
+
+        function sendQuickMessage(text) {
+            chatInput.value = text;
+            sendMessage();
+        }
+
+        function handleKeyPress(e) {
+            if (e.key === 'Enter') sendMessage();
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMessage').textContent = message;
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 2500);
+        }
+
+        // Navigation functions
+        function goBack() {
+            window.history.back();
+        }
+
+        function goToHome() {
+            window.location.href = 'dashboard.html';
+        }
+
+        function goToDiscover() {
+            showToast('Discover coming soon!');
+        }
+
+        function goToCreate() {
+            window.location.href = 'dashboard.html#create';
+        }
+
+        function goToInbox() {
+            showToast('Inbox coming soon!');
+        }
+
+        function goToProfile() {
+            window.location.href = 'profile.html';
+        }
+
+        function showInfo() {
+            showToast('ScrollEarn Support v1.0');
+        }
+    </script>
+</body>
+</html>

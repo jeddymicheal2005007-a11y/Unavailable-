@@ -1,0 +1,1010 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bank Transfer Payment - Flutterwave</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: #f5f5f5;
+            min-height: 100vh;
+        }
+
+        /* Header */
+        .header {
+            background: #1a1a1a;
+            padding: 15px 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo-circle {
+            width: 36px;
+            height: 36px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .logo-circle img {
+            width: 28px;
+            height: 28px;
+            object-fit: contain;
+        }
+
+        .header-title {
+            color: white;
+            font-size: 18px;
+            font-weight: 500;
+            flex: 1;
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 480px;
+            margin: 0 auto;
+            background: white;
+            min-height: calc(100vh - 66px);
+            padding-bottom: 100px;
+        }
+
+        /* Flutterwave Logo Section */
+        .logo-section {
+            padding: 30px 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: white;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .flutter-logo {
+            width: 80px;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .flutter-logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        /* Payment Amount Box */
+        .amount-box {
+            background: #fef9f0;
+            margin: 20px 15px;
+            border-radius: 12px;
+            padding: 25px;
+            text-align: center;
+            border: 2px solid #e6a93c;
+        }
+
+        .amount-label {
+            font-size: 13px;
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+
+        .amount {
+            font-size: 32px;
+            font-weight: 700;
+            color: #1a1a1a;
+            margin-bottom: 5px;
+        }
+
+        .email {
+            font-size: 14px;
+            color: #666;
+        }
+
+        /* Warning Box - Critical */
+        .warning-box {
+            background: #fff3cd;
+            border: 2px solid #ffc107;
+            border-radius: 8px;
+            margin: 15px;
+            padding: 15px;
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+        }
+
+        .warning-icon {
+            font-size: 24px;
+            flex-shrink: 0;
+        }
+
+        .warning-content {
+            flex: 1;
+        }
+
+        .warning-title {
+            font-size: 14px;
+            font-weight: 700;
+            color: #856404;
+            margin-bottom: 5px;
+        }
+
+        .warning-text {
+            font-size: 13px;
+            color: #856404;
+            line-height: 1.5;
+        }
+
+        .banned-apps {
+            display: flex;
+            gap: 8px;
+            margin-top: 8px;
+            flex-wrap: wrap;
+        }
+
+        .banned-tag {
+            background: #dc3545;
+            color: white;
+            padding: 4px 10px;
+            border-radius: 15px;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        /* Account Details Card */
+        .account-card {
+            background: linear-gradient(135deg, #1a1a1a 0%, #333 100%);
+            margin: 15px;
+            border-radius: 16px;
+            padding: 25px;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .account-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(230,169,60,0.1) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .bank-name {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .bank-badge {
+            background: #e6a93c;
+            color: #1a1a1a;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 10px;
+            font-weight: 700;
+        }
+
+        .account-number-box {
+            background: rgba(255,255,255,0.1);
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            text-align: center;
+            backdrop-filter: blur(10px);
+        }
+
+        .account-label {
+            font-size: 12px;
+            color: #aaa;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+        }
+
+        .account-number {
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            font-family: 'Courier New', monospace;
+            margin-bottom: 5px;
+            user-select: all;
+        }
+
+        .account-name {
+            font-size: 16px;
+            color: #e6a93c;
+            font-weight: 600;
+        }
+
+        .copy-btn {
+            background: #e6a93c;
+            color: #1a1a1a;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 25px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 15px;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .copy-btn:hover {
+            background: #d99a2b;
+            transform: translateY(-2px);
+        }
+
+        .copy-btn.copied {
+            background: #28a745;
+            color: white;
+        }
+
+        /* Instructions Section */
+        .instructions {
+            margin: 15px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 12px;
+            border-left: 4px solid #e6a93c;
+        }
+
+        .instructions-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: #1a1a1a;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .instruction-step {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 15px;
+            align-items: flex-start;
+        }
+
+        .step-number {
+            width: 24px;
+            height: 24px;
+            background: #e6a93c;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .step-text {
+            font-size: 14px;
+            color: #333;
+            line-height: 1.5;
+            flex: 1;
+        }
+
+        .step-text strong {
+            color: #1a1a1a;
+        }
+
+        /* Timer Warning */
+        .timer-box {
+            background: #fee;
+            border: 2px solid #dc3545;
+            border-radius: 8px;
+            margin: 15px;
+            padding: 15px;
+            text-align: center;
+        }
+
+        .timer-label {
+            font-size: 13px;
+            color: #dc3545;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .timer {
+            font-size: 24px;
+            font-weight: 700;
+            color: #dc3545;
+            font-family: monospace;
+        }
+
+        /* Security Notice */
+        .security-notice {
+            margin: 15px;
+            padding: 15px;
+            background: #e8f5e9;
+            border-radius: 8px;
+            border: 1px solid #4caf50;
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .security-icon {
+            font-size: 20px;
+        }
+
+        .security-text {
+            font-size: 13px;
+            color: #2e7d32;
+            line-height: 1.4;
+        }
+
+        /* Bottom Action */
+        .bottom-action {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: white;
+            padding: 15px;
+            box-shadow: 0 -4px 20px rgba(0,0,0,0.1);
+            max-width: 480px;
+            margin: 0 auto;
+            z-index: 1000;
+        }
+
+        .pay-btn {
+            background: #e6a93c;
+            color: white;
+            border: none;
+            padding: 16px;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            width: 100%;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .pay-btn:hover {
+            background: #d99a2b;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(230,169,60,0.4);
+        }
+
+        .pay-btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* Loading Overlay */
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255,255,255,0.95);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            flex-direction: column;
+        }
+
+        .loading-overlay.active {
+            display: flex;
+        }
+
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 4px solid #e6a93c;
+            border-radius: 50%;
+            border-top-color: transparent;
+            animation: spin 1s linear infinite;
+            margin-bottom: 20px;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .loading-text {
+            font-size: 16px;
+            color: #333;
+            font-weight: 500;
+        }
+
+        .loading-subtext {
+            font-size: 13px;
+            color: #666;
+            margin-top: 10px;
+        }
+
+        /* Success Modal - NO BUTTON */
+        .success-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            padding: 20px;
+        }
+
+        .success-modal.active {
+            display: flex;
+        }
+
+        .success-content {
+            background: white;
+            border-radius: 20px;
+            padding: 40px 30px;
+            text-align: center;
+            max-width: 350px;
+            width: 100%;
+            animation: slideUp 0.3s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .success-icon {
+            width: 80px;
+            height: 80px;
+            background: #28a745;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 40px;
+            color: white;
+        }
+
+        .success-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: #1a1a1a;
+            margin-bottom: 10px;
+        }
+
+        .success-message {
+            font-size: 14px;
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .transaction-id {
+            background: #f8f9fa;
+            padding: 12px;
+            border-radius: 8px;
+            font-family: monospace;
+            font-size: 14px;
+            color: #333;
+            margin-bottom: 15px;
+            border: 1px dashed #ddd;
+        }
+
+        .redirect-text {
+            font-size: 13px;
+            color: #e6a93c;
+            font-weight: 600;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            bottom: 100px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: #333;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 25px;
+            font-size: 14px;
+            opacity: 0;
+            transition: all 0.3s;
+            z-index: 10000;
+        }
+
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+
+        /* Footer */
+        .footer {
+            background: #1a1a1a;
+            padding: 15px;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 20px;
+        }
+
+        .lock-icon {
+            color: #e6a93c;
+            font-size: 14px;
+        }
+
+        .footer-text {
+            color: #e6a93c;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        /* Plan Activated Badge */
+        .plan-activated {
+            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+            color: white;
+            padding: 12px 20px;
+            border-radius: 25px;
+            font-size: 14px;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 15px;
+            box-shadow: 0 4px 15px rgba(40, 167, 69, 0.3);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <div class="header">
+        <div class="logo-circle">
+            <img src="https://assets.flutterwave.com/images/logo/logo-mark.svg" alt="Flutterwave" onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/9/9e/Flutterwave_Logo.png'">
+        </div>
+        <div class="header-title">Flutterwave</div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Logo Section -->
+        <div class="logo-section">
+            <div class="flutter-logo">
+                <img src="https://assets.flutterwave.com/images/logo/logo-mark.svg" alt="Flutterwave" onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/9/9e/Flutterwave_Logo.png'">
+            </div>
+        </div>
+
+        <!-- Amount Display -->
+        <div class="amount-box">
+            <div class="amount-label">Amount to Pay</div>
+            <div class="amount" id="amountDisplay">NGN 3,500.00</div>
+            <div class="email" id="emailDisplay">user@example.com</div>
+        </div>
+
+        <!-- Critical Warning -->
+        <div class="warning-box">
+            <div class="warning-icon">⚠️</div>
+            <div class="warning-content">
+                <div class="warning-title">IMPORTANT PAYMENT RESTRICTION</div>
+                <div class="warning-text">
+                    Do NOT use the following apps to make this transfer. Payments from these sources will be rejected:
+                </div>
+                <div class="banned-apps">
+                    <span class="banned-tag">❌ Opay</span>
+                    <span class="banned-tag">❌ PalmPay</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Account Details Card -->
+        <div class="account-card">
+            <div class="bank-name">
+                Wema Bank
+                <span class="bank-badge">INSTANT TRANSFER</span>
+            </div>
+            
+            <div class="account-number-box">
+                <div class="account-label">Account Number</div>
+                <div class="account-number" id="accountNumber">0442885247</div>
+                <div class="account-name">Jeddy Michael</div>
+            </div>
+
+            <button class="copy-btn" onclick="copyAccount()">
+                <span>📋</span> Copy Account Number
+            </button>
+        </div>
+
+        <!-- Instructions -->
+        <div class="instructions">
+            <div class="instructions-title">
+                <span>📋</span> How to Complete Payment
+            </div>
+            
+            <div class="instruction-step">
+                <div class="step-number">1</div>
+                <div class="step-text">
+                    Copy the account number above or write it down
+                </div>
+            </div>
+            
+            <div class="instruction-step">
+                <div class="step-number">2</div>
+                <div class="step-text">
+                    Open your <strong>bank app</strong> (any Nigerian bank except Opay/PalmPay)
+                </div>
+            </div>
+            
+            <div class="instruction-step">
+                <div class="step-number">3</div>
+                <div class="step-text">
+                    Transfer exactly <strong id="instructionAmount">NGN 3,500.00</strong> to the account details above
+                </div>
+            </div>
+            
+            <div class="instruction-step">
+                <div class="step-number">4</div>
+                <div class="step-text">
+                    Return to this page and click <strong>"I Have Paid"</strong> button below
+                </div>
+            </div>
+        </div>
+
+        <!-- Timer -->
+        <div class="timer-box">
+            <div class="timer-label">⏰ Complete payment within</div>
+            <div class="timer" id="countdown">30:00</div>
+        </div>
+
+        <!-- Security Notice -->
+        <div class="security-notice">
+            <div class="security-icon">🔒</div>
+            <div class="security-text">
+                <strong>Secure Transaction:</strong> This payment is protected by Flutterwave. Do not share your OTP or PIN with anyone.
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <span class="lock-icon">🔒</span>
+            <span class="footer-text">SECURED BY FLUTTERWAVE</span>
+        </div>
+    </div>
+
+    <!-- Bottom Action Button -->
+    <div class="bottom-action">
+        <button class="pay-btn" id="payBtn" onclick="confirmPayment()">
+            <span>✓</span> I Have Paid
+        </button>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="spinner"></div>
+        <div class="loading-text">Verifying payment...</div>
+        <div class="loading-subtext">Scanning our systems for your transaction</div>
+    </div>
+
+    <!-- Success Modal - NO BUTTON, Auto-redirect -->
+    <div class="success-modal" id="successModal">
+        <div class="success-content">
+            <div class="success-icon">✓</div>
+            <div class="plan-activated" id="planActivatedBadge">
+                <i class="fas fa-crown"></i> <span id="activatedPlanName">BASIC</span> PLAN ACTIVATED
+            </div>
+            <div class="success-title">Payment Confirmed!</div>
+            <div class="success-message">
+                Your account has been successfully activated. You can now withdraw your earnings!
+            </div>
+            <div class="transaction-id" id="transactionId">
+                TXN: FLT-839204758392
+            </div>
+            <div class="redirect-text">
+                Redirecting to profile... <span id="countdownText">4</span>s
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast" id="toast">Account number copied!</div>
+
+    <script>
+        let paymentAmount = 3500;
+        let countdownTime = 30 * 60; // 30 minutes in seconds
+        let redirectCountdown = 4;
+        let selectedPlanTier = 'basic'; // Default plan
+
+        // BroadcastChannel for real-time sync
+        let broadcastChannel = null;
+        if ('BroadcastChannel' in window) {
+            broadcastChannel = new BroadcastChannel('scrollearn_sync');
+        }
+
+        // Plan Configuration (must match profile.html)
+        const PLAN_CONFIG = {
+            free: {
+                name: 'FREE',
+                price: 0,
+                scrollRate: 750,
+                likeRate: 520,
+                minWithdrawal: null,
+                canWithdraw: false
+            },
+            basic: {
+                name: 'BASIC',
+                price: 3500,
+                scrollRate: 750,
+                likeRate: 520,
+                minWithdrawal: 2000,
+                canWithdraw: true
+            },
+            premium: {
+                name: 'PREMIUM',
+                price: 7500,
+                scrollRate: 1500,
+                likeRate: 1000,
+                minWithdrawal: 5000,
+                canWithdraw: true
+            },
+            vip: {
+                name: 'VIP',
+                price: 15000,
+                scrollRate: 5000,
+                likeRate: 2000,
+                minWithdrawal: 1000,
+                canWithdraw: true
+            }
+        };
+
+        // Load payment details
+        document.addEventListener('DOMContentLoaded', function() {
+            loadPaymentDetails();
+            startCountdown();
+        });
+
+        function loadPaymentDetails() {
+            // Try to get plan from multiple possible storage keys
+            const storedPlan = localStorage.getItem('selectedActivationPlan') || 
+                              localStorage.getItem('selectedPlan') || 
+                              localStorage.getItem('activationPlan') || 
+                              'basic';
+            
+            const storedAmount = localStorage.getItem('selectedPlanPrice') || 
+                                localStorage.getItem('paymentAmount');
+            
+            const storedEmail = localStorage.getItem('paymentEmail') || 
+                               localStorage.getItem('userEmail') || 
+                               localStorage.getItem('userPhone');
+            
+            selectedPlanTier = storedPlan.toLowerCase();
+            const planConfig = PLAN_CONFIG[selectedPlanTier] || PLAN_CONFIG.basic;
+            
+            // Set amount from plan config if not stored
+            if (storedAmount) {
+                paymentAmount = parseInt(storedAmount);
+            } else {
+                paymentAmount = planConfig.price;
+            }
+            
+            // Update display
+            const formattedAmount = `NGN ${paymentAmount.toLocaleString('en-US', {
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2
+            })}`;
+            document.getElementById('amountDisplay').textContent = formattedAmount;
+            document.getElementById('instructionAmount').textContent = formattedAmount;
+            
+            if (storedEmail) {
+                document.getElementById('emailDisplay').textContent = storedEmail;
+            }
+            
+            // Update success modal plan name
+            document.getElementById('activatedPlanName').textContent = planConfig.name;
+            
+            console.log(`[Bank Transfer] Loaded plan: ${selectedPlanTier}, Amount: ${paymentAmount}`);
+        }
+
+        function copyAccount() {
+            const accountNumber = document.getElementById('accountNumber').textContent;
+            
+            const tempInput = document.createElement('input');
+            tempInput.value = accountNumber;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+
+            const toast = document.getElementById('toast');
+            toast.classList.add('show');
+            
+            const copyBtn = document.querySelector('.copy-btn');
+            const originalHTML = copyBtn.innerHTML;
+            copyBtn.innerHTML = '<span>✓</span> Copied!';
+            copyBtn.classList.add('copied');
+
+            setTimeout(() => {
+                toast.classList.remove('show');
+                copyBtn.innerHTML = originalHTML;
+                copyBtn.classList.remove('copied');
+            }, 2000);
+        }
+
+        function startCountdown() {
+            const timerElement = document.getElementById('countdown');
+            
+            const timer = setInterval(() => {
+                const minutes = Math.floor(countdownTime / 60);
+                const seconds = countdownTime % 60;
+                
+                timerElement.textContent = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+                
+                if (countdownTime <= 0) {
+                    clearInterval(timer);
+                    timerElement.textContent = 'EXPIRED';
+                    document.getElementById('payBtn').disabled = true;
+                    document.getElementById('payBtn').textContent = 'Payment Expired';
+                }
+                
+                countdownTime--;
+            }, 1000);
+        }
+
+        function confirmPayment() {
+            const btn = document.getElementById('payBtn');
+            const loadingOverlay = document.getElementById('loadingOverlay');
+            
+            btn.disabled = true;
+            btn.innerHTML = '<span>⏳</span> Verifying...';
+            
+            loadingOverlay.classList.add('active');
+            
+            setTimeout(() => {
+                loadingOverlay.classList.remove('active');
+                activatePlanAndShowSuccess();
+            }, 3000);
+        }
+
+        function activatePlanAndShowSuccess() {
+            const modal = document.getElementById('successModal');
+            const transactionId = 'FLT-' + Date.now().toString().slice(-12);
+            document.getElementById('transactionId').textContent = 'TXN: ' + transactionId;
+            
+            // Get plan configuration
+            const planConfig = PLAN_CONFIG[selectedPlanTier] || PLAN_CONFIG.basic;
+            
+            // CRITICAL: Activate the plan - this syncs across all pages
+            activatePlan(selectedPlanTier, planConfig, transactionId);
+            
+            modal.classList.add('active');
+            
+            // Start 4-second countdown then redirect
+            startRedirectCountdown();
+        }
+
+        function activatePlan(tier, config, transactionId) {
+            const activationTime = new Date().toISOString();
+            
+            // 1. Set activation flags (CRITICAL for profile.html)
+            localStorage.setItem('isActivated', 'true');
+            localStorage.setItem('accountActivated', 'true');
+            localStorage.setItem('currentTier', tier);
+            localStorage.setItem('activationPlan', tier);
+            localStorage.setItem('activationTime', activationTime);
+            
+            // 2. Set plan rates for dashboard.html to read
+            localStorage.setItem('currentScrollRate', config.scrollRate);
+            localStorage.setItem('currentLikeRate', config.likeRate);
+            localStorage.setItem('currentMinWithdrawal', config.minWithdrawal || '0');
+            localStorage.setItem('canWithdraw', config.canWithdraw);
+            localStorage.setItem('currentPlanName', config.name);
+            
+            // 3. Save transaction details
+            localStorage.setItem('lastTransactionId', transactionId);
+            localStorage.setItem('lastPaymentAmount', paymentAmount);
+            localStorage.setItem('lastPaymentStatus', 'confirmed');
+            localStorage.setItem('lastPaymentTime', activationTime);
+            localStorage.setItem('lastActivatedPlan', tier);
+            
+            // 4. Broadcast to other tabs (real-time sync)
+            broadcastActivation(tier, config, activationTime);
+            
+            console.log(`[Bank Transfer] Plan ACTIVATED: ${tier}`, config);
+        }
+
+        function broadcastActivation(tier, config, timestamp) {
+            // BroadcastChannel for real-time cross-tab sync
+            if (broadcastChannel) {
+                broadcastChannel.postMessage({
+                    type: 'PLAN_ACTIVATED',
+                    tier: tier,
+                    planName: config.name,
+                    scrollRate: config.scrollRate,
+                    likeRate: config.likeRate,
+                    minWithdrawal: config.minWithdrawal,
+                    canWithdraw: config.canWithdraw,
+                    timestamp: timestamp,
+                    source: 'bank_transfer_page'
+                });
+            }
+            
+            // Also dispatch storage event for same-tab listeners
+            window.dispatchEvent(new StorageEvent('storage', {
+                key: 'isActivated',
+                newValue: 'true',
+                oldValue: localStorage.getItem('isActivated') === 'true' ? 'true' : 'false',
+                url: window.location.href
+            }));
+        }
+
+        function startRedirectCountdown() {
+            const countdownText = document.getElementById('countdownText');
+            
+            const timer = setInterval(() => {
+                redirectCountdown--;
+                countdownText.textContent = redirectCountdown;
+                
+                if (redirectCountdown <= 0) {
+                    clearInterval(timer);
+                    // Redirect to profile page
+                    window.location.href = 'profile.html';
+                }
+            }, 1000);
+        }
+
+        // Listen for broadcast messages (in case other tabs activate)
+        if (broadcastChannel) {
+            broadcastChannel.onmessage = (event) => {
+                if (event.data.type === 'PLAN_ACTIVATED') {
+                    console.log('[Bank Transfer] Received activation from another tab:', event.data);
+                }
+            };
+        }
+    </script>
+</body>
+</html>

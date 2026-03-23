@@ -1,0 +1,1280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>ScrollEarn Pro - Plans</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        :root {
+            --primary: #fe2c55;
+            --primary-dark: #e02648;
+            --secondary: #25f4ee;
+            --accent: #ffd700;
+            --dark: #0a0a0f;
+            --darker: #050508;
+            --card: #12121a;
+            --light: #ffffff;
+            --gray: #8a8b91;
+            --gray-light: #b0b1b5;
+            --success: #00d084;
+            --success-dark: #00a859;
+            --warning: #ffa500;
+            --gradient-primary: linear-gradient(135deg, #fe2c55 0%, #ff6b6b 100%);
+            --gradient-secondary: linear-gradient(135deg, #25f4ee 0%, #00d084 100%);
+            --gradient-gold: linear-gradient(135deg, #ffd700 0%, #ffaa00 100%);
+            --shadow-glow: 0 0 30px rgba(254, 44, 85, 0.3);
+            --shadow-card: 0 10px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--darker);
+            color: var(--light);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .app-container {
+            max-width: 414px;
+            margin: 0 auto;
+            min-height: 100vh;
+            position: relative;
+            padding-bottom: 100px;
+        }
+
+        /* Header */
+        .header {
+            position: sticky;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            z-index: 100;
+            background: rgba(5, 5, 8, 0.95);
+            backdrop-filter: blur(20px);
+            padding: 0 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .header-title {
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        .header-action {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 18px;
+            border: none;
+            color: var(--light);
+            transition: all 0.3s ease;
+        }
+
+        .header-action:active {
+            transform: scale(0.95);
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        /* Hero Section */
+        .plans-hero {
+            padding: 30px 20px;
+            text-align: center;
+            background: linear-gradient(180deg, rgba(254, 44, 85, 0.1) 0%, transparent 60%);
+        }
+
+        .hero-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--gradient-primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px auto;
+            font-size: 36px;
+            box-shadow: 0 10px 40px rgba(254, 44, 85, 0.3);
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .hero-title {
+            font-size: 28px;
+            font-weight: 800;
+            margin-bottom: 12px;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-subtitle {
+            font-size: 14px;
+            color: var(--gray);
+            line-height: 1.6;
+            max-width: 300px;
+            margin: 0 auto;
+        }
+
+        /* Current Plan Badge */
+        .current-plan-section {
+            padding: 0 20px 20px 20px;
+        }
+
+        .current-plan-card {
+            background: var(--card);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .current-plan-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            background: rgba(138, 139, 145, 0.2);
+            color: var(--gray);
+        }
+
+        .current-plan-icon.active {
+            background: var(--gradient-secondary);
+            color: white;
+        }
+
+        .current-plan-info {
+            flex: 1;
+        }
+
+        .current-plan-label {
+            font-size: 12px;
+            color: var(--gray);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 4px;
+        }
+
+        .current-plan-name {
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        .current-plan-status {
+            font-size: 12px;
+            color: var(--success);
+            margin-top: 4px;
+        }
+
+        .current-plan-status.inactive {
+            color: var(--warning);
+        }
+
+        /* Plans Container */
+        .plans-container {
+            padding: 0 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .section-title {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            padding: 0 4px;
+        }
+
+        /* Plan Card */
+        .plan-card {
+            background: var(--card);
+            border: 2px solid rgba(255, 255, 255, 0.05);
+            border-radius: 24px;
+            padding: 24px;
+            position: relative;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .plan-card:active {
+            transform: scale(0.98);
+        }
+
+        .plan-card.selected {
+            border-color: var(--primary);
+            background: linear-gradient(135deg, rgba(254, 44, 85, 0.1), rgba(254, 44, 85, 0.02));
+        }
+
+        .plan-card.recommended {
+            border-color: var(--accent);
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.1), rgba(255, 170, 0, 0.05));
+        }
+
+        .recommended-badge {
+            position: absolute;
+            top: -10px;
+            right: 20px;
+            background: var(--gradient-gold);
+            color: var(--darker);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 10px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .plan-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 16px;
+        }
+
+        .plan-title-section {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .plan-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+        }
+
+        .plan-card.free .plan-icon { background: rgba(138, 139, 145, 0.2); color: var(--gray); }
+        .plan-card.basic .plan-icon { background: rgba(0, 208, 132, 0.2); color: var(--success); }
+        .plan-card.premium .plan-icon { background: rgba(255, 215, 0, 0.2); color: var(--accent); }
+        .plan-card.vip .plan-icon { background: rgba(254, 44, 85, 0.2); color: var(--primary); }
+
+        .plan-name {
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        .plan-price-section {
+            text-align: right;
+        }
+
+        .plan-price {
+            font-size: 28px;
+            font-weight: 800;
+            color: var(--success);
+        }
+
+        .plan-price.free {
+            color: var(--gray);
+        }
+
+        .plan-price-period {
+            font-size: 12px;
+            color: var(--gray);
+        }
+
+        /* Earnings Highlight */
+        .earnings-highlight {
+            background: rgba(0, 208, 132, 0.1);
+            border: 1px solid rgba(0, 208, 132, 0.2);
+            border-radius: 16px;
+            padding: 16px;
+            margin-bottom: 16px;
+            display: flex;
+            justify-content: space-around;
+            text-align: center;
+        }
+
+        .earnings-item {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .earnings-value {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--success);
+        }
+
+        .earnings-label {
+            font-size: 11px;
+            color: var(--gray);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* Features List */
+        .plan-features {
+            list-style: none;
+            margin-bottom: 20px;
+        }
+
+        .plan-features li {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+            font-size: 14px;
+            color: var(--gray-light);
+        }
+
+        .plan-features li:last-child {
+            border-bottom: none;
+        }
+
+        .plan-features li i {
+            font-size: 14px;
+            width: 20px;
+            text-align: center;
+        }
+
+        .plan-features li i.check {
+            color: var(--success);
+        }
+
+        .plan-features li i.times {
+            color: #ef4444;
+        }
+
+        /* Select Button */
+        .select-btn {
+            width: 100%;
+            background: transparent;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            color: var(--light);
+            padding: 16px;
+            border-radius: 16px;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .select-btn:active {
+            transform: scale(0.98);
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .select-btn.selected {
+            background: var(--gradient-primary);
+            border-color: transparent;
+            color: white;
+            box-shadow: 0 4px 20px rgba(254, 44, 85, 0.3);
+        }
+
+        .select-btn.current {
+            background: var(--success);
+            border-color: transparent;
+            color: white;
+            cursor: default;
+        }
+
+        .select-btn.current:active {
+            transform: none;
+        }
+
+        /* Bottom Action */
+        .bottom-action {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 20px;
+            background: rgba(5, 5, 8, 0.95);
+            backdrop-filter: blur(20px);
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            z-index: 100;
+            max-width: 414px;
+            margin: 0 auto;
+            display: flex;
+            gap: 12px;
+        }
+
+        .btn-primary {
+            flex: 1;
+            background: var(--gradient-primary);
+            color: white;
+            border: none;
+            padding: 18px;
+            border-radius: 16px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 20px rgba(254, 44, 85, 0.3);
+        }
+
+        .btn-primary:active {
+            transform: scale(0.98);
+        }
+
+        .btn-primary:disabled {
+            background: var(--gray);
+            cursor: not-allowed;
+            box-shadow: none;
+        }
+
+        .btn-secondary {
+            width: 50px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--light);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            cursor: pointer;
+        }
+
+        /* Comparison Section */
+        .comparison-section {
+            padding: 20px;
+            margin-top: 20px;
+        }
+
+        .comparison-title {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            text-align: center;
+            color: var(--gray);
+        }
+
+        .comparison-table {
+            background: var(--card);
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .comparison-row {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr 1fr 1fr;
+            padding: 14px 12px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+            font-size: 12px;
+            align-items: center;
+        }
+
+        .comparison-row.header {
+            background: rgba(255, 255, 255, 0.03);
+            font-weight: 700;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--gray);
+        }
+
+        .comparison-row.feature {
+            color: var(--gray-light);
+        }
+
+        .comparison-row .plan-name-cell {
+            font-weight: 600;
+            color: var(--light);
+        }
+
+        .comparison-row i {
+            font-size: 14px;
+        }
+
+        .comparison-row i.check { color: var(--success); }
+        .comparison-row i.times { color: #ef4444; }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            top: 100px;
+            left: 50%;
+            transform: translateX(-50%) translateY(-100px);
+            background: var(--card);
+            color: var(--light);
+            padding: 14px 28px;
+            border-radius: 28px;
+            font-size: 14px;
+            font-weight: 600;
+            z-index: 3000;
+            opacity: 0;
+            transition: all 0.4s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: var(--shadow-card);
+        }
+
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+
+        .toast-icon {
+            color: var(--success);
+        }
+
+        /* Modal Styles */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
+            z-index: 2000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .modal-overlay.show {
+            display: flex;
+            opacity: 1;
+        }
+
+        .modal-content {
+            background: var(--card);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 24px;
+            padding: 32px;
+            width: 100%;
+            max-width: 360px;
+            text-align: center;
+            transform: scale(0.9) translateY(20px);
+            transition: transform 0.3s ease;
+        }
+
+        .modal-overlay.show .modal-content {
+            transform: scale(1) translateY(0);
+        }
+
+        .modal-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--gradient-primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px auto;
+            font-size: 32px;
+            box-shadow: 0 10px 40px rgba(254, 44, 85, 0.3);
+        }
+
+        .modal-title {
+            font-size: 22px;
+            font-weight: 800;
+            margin-bottom: 12px;
+        }
+
+        .modal-plan-name {
+            color: var(--primary);
+            font-size: 24px;
+            font-weight: 900;
+            margin-bottom: 8px;
+        }
+
+        .modal-plan-price {
+            font-size: 32px;
+            font-weight: 800;
+            color: var(--success);
+            margin-bottom: 8px;
+        }
+
+        .modal-description {
+            font-size: 14px;
+            color: var(--gray);
+            margin-bottom: 24px;
+            line-height: 1.5;
+        }
+
+        .modal-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .modal-btn {
+            width: 100%;
+            padding: 16px;
+            border-radius: 16px;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+        }
+
+        .modal-btn-primary {
+            background: var(--gradient-primary);
+            color: white;
+            box-shadow: 0 4px 20px rgba(254, 44, 85, 0.3);
+        }
+
+        .modal-btn-primary:active {
+            transform: scale(0.98);
+        }
+
+        .modal-btn-secondary {
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--light);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .modal-btn-secondary:active {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        /* Loading Spinner Modal */
+        .loading-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(5, 5, 8, 0.95);
+            backdrop-filter: blur(20px);
+            z-index: 2500;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .loading-modal.show {
+            display: flex;
+        }
+
+        .spinner-container {
+            position: relative;
+            width: 100px;
+            height: 100px;
+        }
+
+        .spinner {
+            width: 100px;
+            height: 100px;
+            border: 4px solid rgba(254, 44, 85, 0.2);
+            border-top-color: var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .spinner-inner {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 40px;
+            color: var(--primary);
+        }
+
+        .loading-text {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--light);
+        }
+
+        .loading-subtext {
+            font-size: 14px;
+            color: var(--gray);
+        }
+
+        /* Responsive */
+        @media (min-width: 768px) {
+            .app-container {
+                border-left: 1px solid rgba(255, 255, 255, 0.05);
+                border-right: 1px solid rgba(255, 255, 255, 0.05);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <div class="header">
+            <button class="header-action" onclick="goBack()">
+                <i class="fas fa-arrow-left"></i>
+            </button>
+            <div class="header-title">Select Plan</div>
+            <button class="header-action" onclick="showInfo()">
+                <i class="fas fa-info-circle"></i>
+            </button>
+        </div>
+
+        <!-- Hero -->
+        <div class="plans-hero">
+            <div class="hero-icon">
+                <i class="fas fa-crown"></i>
+            </div>
+            <div class="hero-title">Upgrade Your Earnings</div>
+            <div class="hero-subtitle">
+                Choose a plan that fits your goals. Higher plans mean higher earnings per scroll and instant withdrawals.
+            </div>
+        </div>
+
+        <!-- Current Plan -->
+        <div class="current-plan-section">
+            <div class="current-plan-card" id="currentPlanCard">
+                <div class="current-plan-icon" id="currentPlanIcon">
+                    <i class="fas fa-seedling"></i>
+                </div>
+                <div class="current-plan-info">
+                    <div class="current-plan-label">Current Plan</div>
+                    <div class="current-plan-name" id="currentPlanName">Free Plan</div>
+                    <div class="current-plan-status inactive" id="currentPlanStatus">No Withdrawal Privileges</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Plans -->
+        <div class="plans-container">
+            <div class="section-title">Available Plans</div>
+
+            <!-- Free Plan -->
+            <div class="plan-card free selected" data-plan="free">
+                <div class="plan-header">
+                    <div class="plan-title-section">
+                        <div class="plan-icon">
+                            <i class="fas fa-seedling"></i>
+                        </div>
+                        <div class="plan-name">Free Plan</div>
+                    </div>
+                    <div class="plan-price-section">
+                        <div class="plan-price free">₦0</div>
+                        <div class="plan-price-period">Forever Free</div>
+                    </div>
+                </div>
+
+                <div class="earnings-highlight">
+                    <div class="earnings-item">
+                        <div class="earnings-value">₦0</div>
+                        <div class="earnings-label">Per Scroll</div>
+                    </div>
+                    <div class="earnings-item">
+                        <div class="earnings-value">₦0</div>
+                        <div class="earnings-label">Per Like</div>
+                    </div>
+                </div>
+
+                <ul class="plan-features">
+                    <li><i class="fas fa-check check"></i> Watch unlimited videos</li>
+                    <li><i class="fas fa-check check"></i> Earn while scrolling</li>
+                    <li><i class="fas fa-times times"></i> No withdrawal privileges</li>
+                    <li><i class="fas fa-times times"></i> Cannot withdraw earnings</li>
+                </ul>
+
+                <button class="select-btn current" id="btn-free" disabled>
+                    <i class="fas fa-check"></i> Current Plan
+                </button>
+            </div>
+
+            <!-- Basic Plan -->
+            <div class="plan-card basic recommended" data-plan="basic" onclick="selectPlan('basic')">
+                <span class="recommended-badge">Best Value</span>
+                <div class="plan-header">
+                    <div class="plan-title-section">
+                        <div class="plan-icon">
+                            <i class="fas fa-bolt"></i>
+                        </div>
+                        <div class="plan-name">Basic Plan</div>
+                    </div>
+                    <div class="plan-price-section">
+                        <div class="plan-price">₦5,500</div>
+                        <div class="plan-price-period">One-time Activation</div>
+                    </div>
+                </div>
+
+                <div class="earnings-highlight">
+                    <div class="earnings-item">
+                        <div class="earnings-value">₦850</div>
+                        <div class="earnings-label">Per Scroll</div>
+                    </div>
+                    <div class="earnings-item">
+                        <div class="earnings-value">₦600</div>
+                        <div class="earnings-label">Per Like</div>
+                    </div>
+                </div>
+
+                <ul class="plan-features">
+                    <li><i class="fas fa-check check"></i> <strong>₦850 per scroll</strong> (13% more!)</li>
+                    <li><i class="fas fa-check check"></i> <strong>₦600 per like</strong> (higher rewards!)</li>
+                    <li><i class="fas fa-check check"></i> Withdraw from ₦2,000 minimum</li>
+                    <li><i class="fas fa-check check"></i> Instant withdrawals</li>
+                    <li><i class="fas fa-check check"></i> Email support</li>
+                    <li><i class="fas fa-check check"></i> Keep all earnings</li>
+                    <li><i class="fas fa-check check"></i> Daily bonus rewards</li>
+                </ul>
+
+                <button class="select-btn" id="btn-basic">
+                    <i class="fas fa-arrow-right"></i> Select Basic
+                </button>
+            </div>
+
+            <!-- Premium Plan -->
+            <div class="plan-card premium" data-plan="premium" onclick="selectPlan('premium')">
+                <div class="plan-header">
+                    <div class="plan-title-section">
+                        <div class="plan-icon">
+                            <i class="fas fa-gem"></i>
+                        </div>
+                        <div class="plan-name">Premium Plan</div>
+                    </div>
+                    <div class="plan-price-section">
+                        <div class="plan-price">₦7,500</div>
+                        <div class="plan-price-period">One-time Activation</div>
+                    </div>
+                </div>
+
+                <div class="earnings-highlight">
+                    <div class="earnings-item">
+                        <div class="earnings-value">₦1,500</div>
+                        <div class="earnings-label">Per Scroll</div>
+                    </div>
+                    <div class="earnings-item">
+                        <div class="earnings-value">₦1,000</div>
+                        <div class="earnings-label">Per Like</div>
+                    </div>
+                </div>
+
+                <ul class="plan-features">
+                    <li><i class="fas fa-check check"></i> 2x earnings per scroll</li>
+                    <li><i class="fas fa-check check"></i> Min. withdrawal: ₦5,000</li>
+                    <li><i class="fas fa-check check"></i> Priority withdrawals</li>
+                    <li><i class="fas fa-check check"></i> 24/7 Priority support</li>
+                </ul>
+
+                <button class="select-btn" id="btn-premium">
+                    <i class="fas fa-arrow-right"></i> Select Premium
+                </button>
+            </div>
+
+            <!-- VIP Plan -->
+            <div class="plan-card vip" data-plan="vip" onclick="selectPlan('vip')">
+                <div class="plan-header">
+                    <div class="plan-title-section">
+                        <div class="plan-icon">
+                            <i class="fas fa-crown"></i>
+                        </div>
+                        <div class="plan-name">VIP Plan</div>
+                    </div>
+                    <div class="plan-price-section">
+                        <div class="plan-price">₦15,000</div>
+                        <div class="plan-price-period">One-time Activation</div>
+                    </div>
+                </div>
+
+                <div class="earnings-highlight">
+                    <div class="earnings-item">
+                        <div class="earnings-value">₦5,000</div>
+                        <div class="earnings-label">Per Scroll</div>
+                    </div>
+                    <div class="earnings-item">
+                        <div class="earnings-value">₦2,000</div>
+                        <div class="earnings-label">Per Like</div>
+                    </div>
+                </div>
+
+                <ul class="plan-features">
+                    <li><i class="fas fa-check check"></i> 6.6x earnings per scroll</li>
+                    <li><i class="fas fa-check check"></i> Unlimited withdrawals</li>
+                    <li><i class="fas fa-check check"></i> Instant processing</li>
+                    <li><i class="fas fa-check check"></i> Dedicated VIP manager</li>
+                </ul>
+
+                <button class="select-btn" id="btn-vip">
+                    <i class="fas fa-arrow-right"></i> Select VIP
+                </button>
+            </div>
+        </div>
+
+        <!-- Comparison -->
+        <div class="comparison-section">
+            <div class="comparison-title">Plan Comparison</div>
+            <div class="comparison-table">
+                <div class="comparison-row header">
+                    <div>Feature</div>
+                    <div>Free</div>
+                    <div>Basic</div>
+                    <div>Premium</div>
+                    <div>VIP</div>
+                </div>
+                <div class="comparison-row feature">
+                    <div class="plan-name-cell">Per Scroll</div>
+                    <div>₦0</div>
+                    <div>₦850</div>
+                    <div>₦1,500</div>
+                    <div>₦5,000</div>
+                </div>
+                <div class="comparison-row feature">
+                    <div class="plan-name-cell">Per Like</div>
+                    <div>₦0</div>
+                    <div>₦600</div>
+                    <div>₦1,000</div>
+                    <div>₦2,000</div>
+                </div>
+                <div class="comparison-row feature">
+                    <div class="plan-name-cell">Withdrawals</div>
+                    <div><i class="fas fa-times times"></i></div>
+                    <div><i class="fas fa-check check"></i></div>
+                    <div><i class="fas fa-check check"></i></div>
+                    <div><i class="fas fa-check check"></i></div>
+                </div>
+                <div class="comparison-row feature">
+                    <div class="plan-name-cell">Min. Withdraw</div>
+                    <div>-</div>
+                    <div>₦2,000</div>
+                    <div>₦5,000</div>
+                    <div>₦1,000</div>
+                </div>
+                <div class="comparison-row feature">
+                    <div class="plan-name-cell">Support</div>
+                    <div>-</div>
+                    <div>Email</div>
+                    <div>24/7 Priority</div>
+                    <div>VIP Manager</div>
+                </div>
+                <div class="comparison-row feature">
+                    <div class="plan-name-cell">Daily Bonus</div>
+                    <div><i class="fas fa-times times"></i></div>
+                    <div><i class="fas fa-check check"></i></div>
+                    <div><i class="fas fa-check check"></i></div>
+                    <div><i class="fas fa-check check"></i></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Spacer for bottom action -->
+        <div style="height: 100px;"></div>
+    </div>
+
+    <!-- Bottom Action -->
+    <div class="bottom-action" id="bottomAction" style="display: none;">
+        <button class="btn-secondary" onclick="goBack()">
+            <i class="fas fa-times"></i>
+        </button>
+        <button class="btn-primary" id="proceedBtn" onclick="showConfirmationModal()">
+            Proceed to Payment
+        </button>
+    </div>
+
+    <!-- Confirmation Modal -->
+    <div class="modal-overlay" id="confirmationModal">
+        <div class="modal-content">
+            <div class="modal-icon">
+                <i class="fas fa-shield-alt"></i>
+            </div>
+            <div class="modal-title">Confirm Payment</div>
+            <div class="modal-plan-name" id="modalPlanName">Basic Plan</div>
+            <div class="modal-plan-price" id="modalPlanPrice">₦5,500</div>
+            <div class="modal-description">
+                Are you sure you want to pay for this plan? This will unlock all premium features and allow you to withdraw your earnings instantly.
+            </div>
+            <div class="modal-buttons">
+                <button class="modal-btn modal-btn-primary" onclick="confirmAndProceed()">
+                    <i class="fas fa-lock"></i> Yes, Proceed to Pay
+                </button>
+                <button class="modal-btn modal-btn-secondary" onclick="closeConfirmationModal()">
+                    Cancel
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Spinner Modal -->
+    <div class="loading-modal" id="loadingModal">
+        <div class="spinner-container">
+            <div class="spinner"></div>
+            <div class="spinner-inner">
+                <i class="fas fa-fingerprint"></i>
+            </div>
+        </div>
+        <div class="loading-text">Processing Payment</div>
+        <div class="loading-subtext">Please wait while we prepare your activation...</div>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast" id="toast">
+        <i class="fas fa-check-circle toast-icon"></i>
+        <span id="toastMessage">Action completed!</span>
+    </div>
+
+    <script>
+        // Plan Configuration
+        const PLAN_CONFIG = {
+            free: {
+                name: 'Free Plan',
+                price: 0,
+                scrollRate: 0,
+                likeRate: 0,
+                minWithdrawal: null,
+                canWithdraw: false,
+                icon: 'fa-seedling',
+                color: 'gray'
+            },
+            basic: {
+                name: 'Basic Plan',
+                price: 5500,
+                scrollRate: 850,
+                likeRate: 600,
+                minWithdrawal: 2000,
+                canWithdraw: true,
+                icon: 'fa-bolt',
+                color: 'success'
+            },
+            premium: {
+                name: 'Premium Plan',
+                price: 7500,
+                scrollRate: 1500,
+                likeRate: 1000,
+                minWithdrawal: 5000,
+                canWithdraw: true,
+                icon: 'fa-gem',
+                color: 'accent'
+            },
+            vip: {
+                name: 'VIP Plan',
+                price: 15000,
+                scrollRate: 5000,
+                likeRate: 2000,
+                minWithdrawal: 1000,
+                canWithdraw: true,
+                icon: 'fa-crown',
+                color: 'primary'
+            }
+        };
+
+        // State
+        let currentTier = localStorage.getItem('currentTier') || 'free';
+        let isActivated = localStorage.getItem('isActivated') === 'true';
+        let selectedPlan = null;
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            if (!localStorage.getItem('currentTier')) {
+                currentTier = 'free';
+                localStorage.setItem('currentTier', 'free');
+                localStorage.setItem('isActivated', 'false');
+            }
+            
+            updateCurrentPlanDisplay();
+            updatePlanCards();
+            
+            const preSelected = localStorage.getItem('selectedActivationPlan');
+            if (preSelected && preSelected !== 'free') {
+                selectPlan(preSelected);
+                localStorage.removeItem('selectedActivationPlan');
+            }
+        });
+
+        function updateCurrentPlanDisplay() {
+            const config = PLAN_CONFIG[currentTier];
+            const iconEl = document.getElementById('currentPlanIcon');
+            const nameEl = document.getElementById('currentPlanName');
+            const statusEl = document.getElementById('currentPlanStatus');
+
+            iconEl.innerHTML = `<i class="fas ${config.icon}"></i>`;
+            iconEl.className = `current-plan-icon ${isActivated && config.canWithdraw ? 'active' : ''}`;
+            nameEl.textContent = config.name;
+
+            if (isActivated && config.canWithdraw) {
+                statusEl.textContent = 'Activated - Ready to Withdraw';
+                statusEl.className = 'current-plan-status';
+            } else if (currentTier === 'free') {
+                statusEl.textContent = 'No Withdrawal Privileges';
+                statusEl.className = 'current-plan-status inactive';
+            } else {
+                statusEl.textContent = 'Not Activated';
+                statusEl.className = 'current-plan-status inactive';
+            }
+        }
+
+        function updatePlanCards() {
+            Object.keys(PLAN_CONFIG).forEach(tier => {
+                const btn = document.getElementById(`btn-${tier}`);
+                const card = document.querySelector(`.plan-card[data-plan="${tier}"]`);
+                
+                if (tier === currentTier) {
+                    btn.innerHTML = '<i class="fas fa-check"></i> Current Plan';
+                    btn.classList.add('current');
+                    btn.disabled = true;
+                    card.classList.add('selected');
+                } else {
+                    btn.innerHTML = tier === 'free' ? '<i class="fas fa-lock"></i> Cannot Select' : `<i class="fas fa-arrow-right"></i> Select ${PLAN_CONFIG[tier].name.split(' ')[0]}`;
+                    btn.classList.remove('current', 'selected');
+                    btn.disabled = tier === 'free';
+                    card.classList.remove('selected');
+                }
+            });
+        }
+
+        function selectPlan(tier) {
+            if (tier === 'free') {
+                showToast('Free plan cannot be selected for activation', 'error');
+                return;
+            }
+
+            if (tier === currentTier && isActivated) {
+                showToast('You already have this plan!', 'info');
+                return;
+            }
+
+            selectedPlan = tier;
+            const config = PLAN_CONFIG[tier];
+
+            document.querySelectorAll('.plan-card').forEach(card => {
+                card.classList.remove('selected');
+            });
+            document.querySelectorAll('.select-btn').forEach(btn => {
+                btn.classList.remove('selected');
+            });
+
+            const selectedCard = document.querySelector(`.plan-card[data-plan="${tier}"]`);
+            const selectedBtn = document.getElementById(`btn-${tier}`);
+            
+            if (selectedCard) selectedCard.classList.add('selected');
+            if (selectedBtn) selectedBtn.classList.add('selected');
+
+            const bottomAction = document.getElementById('bottomAction');
+            const proceedBtn = document.getElementById('proceedBtn');
+            
+            bottomAction.style.display = 'flex';
+            proceedBtn.innerHTML = `Activate ${config.name} - ₦${config.price.toLocaleString()}`;
+
+            showToast(`${config.name} selected!`, 'success');
+        }
+
+        function showConfirmationModal() {
+            if (!selectedPlan) return;
+            
+            const config = PLAN_CONFIG[selectedPlan];
+            document.getElementById('modalPlanName').textContent = config.name;
+            document.getElementById('modalPlanPrice').textContent = `₦${config.price.toLocaleString()}`;
+            
+            const modal = document.getElementById('confirmationModal');
+            modal.classList.add('show');
+        }
+
+        function closeConfirmationModal() {
+            const modal = document.getElementById('confirmationModal');
+            modal.classList.remove('show');
+        }
+
+        function confirmAndProceed() {
+            closeConfirmationModal();
+            
+            // Show loading spinner
+            const loadingModal = document.getElementById('loadingModal');
+            loadingModal.classList.add('show');
+            
+            // Store plan details
+            const config = PLAN_CONFIG[selectedPlan];
+            localStorage.setItem('selectedActivationPlan', selectedPlan);
+            localStorage.setItem('selectedPlanPrice', config.price);
+            localStorage.setItem('selectedPlanName', config.name);
+            
+            // Random delay between 3-5 seconds
+            const delay = Math.floor(Math.random() * 2000) + 3000;
+            
+            setTimeout(() => {
+                window.location.href = 'activate.html';
+            }, delay);
+        }
+
+        function proceedToActivation() {
+            showConfirmationModal();
+        }
+
+        function goBack() {
+            const ref = document.referrer;
+            if (ref && ref.includes('profile.html')) {
+                window.location.href = 'profile.html';
+            } else {
+                window.history.back();
+            }
+        }
+
+        function showInfo() {
+            showToast('Select a paid plan to unlock withdrawals and start earning real money!', 'info');
+        }
+
+        function showToast(message, type = 'success') {
+            const toast = document.getElementById('toast');
+            const toastIcon = toast.querySelector('.toast-icon');
+            const toastMessage = document.getElementById('toastMessage');
+            
+            toastMessage.textContent = message;
+            
+            if (type === 'error') {
+                toastIcon.className = 'fas fa-exclamation-circle toast-icon';
+                toastIcon.style.color = '#ef4444';
+            } else if (type === 'info') {
+                toastIcon.className = 'fas fa-info-circle toast-icon';
+                toastIcon.style.color = '#3b82f6';
+            } else {
+                toastIcon.className = 'fas fa-check-circle toast-icon';
+                toastIcon.style.color = 'var(--success)';
+            }
+            
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 2500);
+        }
+
+        window.addEventListener('storage', (e) => {
+            if (e.key === 'currentTier') {
+                currentTier = e.newValue || 'free';
+                updateCurrentPlanDisplay();
+                updatePlanCards();
+            }
+            if (e.key === 'isActivated') {
+                isActivated = e.newValue === 'true';
+                updateCurrentPlanDisplay();
+            }
+        });
+    </script>
+</body>
+</html>

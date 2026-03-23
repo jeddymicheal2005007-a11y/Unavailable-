@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flutterwave Checkout</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: #f5f5f5;
+            min-height: 100vh;
+        }
+
+        /* Header - Black with Flutterwave logo */
+        .header {
+            background: #1a1a1a;
+            padding: 15px 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-circle {
+            width: 36px;
+            height: 36px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .logo-circle img {
+            width: 28px;
+            height: 28px;
+            object-fit: contain;
+        }
+
+        .header-title {
+            color: white;
+            font-size: 18px;
+            font-weight: 500;
+            flex: 1;
+        }
+
+        .menu-dots {
+            color: white;
+            font-size: 20px;
+            letter-spacing: 2px;
+            cursor: pointer;
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 480px;
+            margin: 0 auto;
+            background: white;
+            min-height: calc(100vh - 66px);
+        }
+
+        /* Flutterwave Logo Section */
+        .logo-section {
+            padding: 30px 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: white;
+        }
+
+        .flutter-logo {
+            width: 80px;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .flutter-logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        /* Payment Info Box - Cream/Beige */
+        .payment-box {
+            background: #fef9f0;
+            margin: 0 15px 15px;
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .amount {
+            font-size: 24px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .email {
+            font-size: 13px;
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        .redirect-text {
+            font-size: 13px;
+            color: #666;
+            line-height: 1.5;
+            margin-bottom: 20px;
+        }
+
+        .proceed-btn {
+            width: 100%;
+            background: #e6a93c;
+            color: white;
+            border: none;
+            padding: 16px;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: background 0.2s;
+        }
+
+        .proceed-btn:hover {
+            background: #d99a2b;
+        }
+
+        .proceed-btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+
+        .arrow {
+            font-size: 20px;
+            margin-left: 5px;
+        }
+
+        /* Payment Methods List */
+        .payment-methods {
+            background: #f0f0f0;
+        }
+
+        .method-item {
+            background: #f8f8f8;
+            padding: 18px 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            border-bottom: 1px solid #e0e0e0;
+            cursor: pointer;
+            transition: background 0.2s;
+            position: relative;
+        }
+
+        .method-item:hover {
+            background: #f0f0f0;
+        }
+
+        .method-item.selected {
+            background: #fff8e6;
+            border-left: 4px solid #e6a93c;
+        }
+
+        .method-item.disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .method-icon {
+            width: 28px;
+            height: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #1a1a1a;
+            flex-shrink: 0;
+        }
+
+        .method-icon svg {
+            width: 24px;
+            height: 24px;
+        }
+
+        .method-text {
+            flex: 1;
+            font-size: 15px;
+            color: #333;
+            font-weight: 400;
+        }
+
+        .checkmark {
+            width: 24px;
+            height: 24px;
+            background: #e6a93c;
+            border-radius: 50%;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .method-item.selected .checkmark {
+            display: flex;
+        }
+
+        .unavailable-tag {
+            background: #ff6b6b;
+            color: white;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 10px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .beta-tag {
+            background: #d0e3ff;
+            color: #2b6cb0;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 500;
+        }
+
+        /* Error Modal */
+        .error-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+        }
+
+        .error-modal.active {
+            display: flex;
+        }
+
+        .error-content {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            text-align: center;
+            max-width: 300px;
+            width: 90%;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .error-icon {
+            font-size: 48px;
+            margin-bottom: 15px;
+        }
+
+        .error-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .error-message {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+
+        .error-btn {
+            background: #e6a93c;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+        }
+
+        .error-btn:hover {
+            background: #d99a2b;
+        }
+
+        /* Footer - Black with Flutterwave */
+        .footer {
+            background: #1a1a1a;
+            padding: 15px;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .lock-icon {
+            color: #e6a93c;
+            font-size: 14px;
+        }
+
+        .footer-text {
+            color: #e6a93c;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        /* Loading spinner */
+        .spinner {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 2px solid #ffffff;
+            border-radius: 50%;
+            border-top-color: transparent;
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Flutterwave Loading Overlay Styles - ORANGE SPINNER */
+        .flutterwave-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(26, 26, 46, 0.95);
+            backdrop-filter: blur(8px);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .flutterwave-overlay.active {
+            display: flex;
+        }
+
+        /* Official Flutterwave Orange Spinner - No Center Dot */
+        .flutterwave-spinner {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            border: 4px solid rgba(251, 145, 41, 0.2);
+            border-top-color: #FB9129;
+            border-right-color: #FB9129;
+            animation: flutterwaveSpin 1s linear infinite;
+        }
+
+        @keyframes flutterwaveSpin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .flutterwave-loading-text {
+            color: #ffffff;
+            font-size: 16px;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            animation: textFade 2s ease-in-out infinite;
+        }
+
+        /* Orange Flutterwave Brand - Logo and Text Together */
+        .flutterwave-brand {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            margin-top: 0;
+        }
+
+        .flutterwave-brand img {
+            height: 20px;
+            width: auto;
+        }
+
+        .flutterwave-brand-text {
+            color: #FB9129;
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        @keyframes textFade {
+            0%, 100% { opacity: 0.6; }
+            50% { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <div class="header">
+        <div class="logo-circle">
+            <img src="https://assets.flutterwave.com/images/logo/logo-mark.svg" alt="Flutterwave" onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/9/9e/Flutterwave_Logo.png'">
+        </div>
+        <div class="header-title">Flutterwave</div>
+        <div class="menu-dots">⋮</div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Flutterwave Logo Section -->
+        <div class="logo-section">
+            <div class="flutter-logo">
+                <img src="https://assets.flutterwave.com/images/logo/logo-mark.svg" alt="Flutterwave" onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/9/9e/Flutterwave_Logo.png'">
+            </div>
+        </div>
+
+        <!-- Payment Info -->
+        <div class="payment-box">
+            <div class="amount" id="amountDisplay">NGN 0.00</div>
+            <div class="email" id="emailDisplay">user@example.com</div>
+            <div class="redirect-text">You will be redirected to complete this payment securely.</div>
+            <button class="proceed-btn" id="proceedBtn" onclick="processPayment()">
+                Proceed
+                <span class="arrow">›</span>
+            </button>
+        </div>
+
+        <!-- Payment Methods -->
+        <div class="payment-methods">
+            <!-- Card Payment - NOT WORKING -->
+            <div class="method-item disabled" onclick="selectUnavailable('card')" data-method="card">
+                <div class="method-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="2" y="5" width="20" height="14" rx="2"/>
+                        <line x1="2" y1="10" x2="22" y2="10"/>
+                        <line x1="6" y1="15" x2="10" y2="15"/>
+                    </svg>
+                </div>
+                <div class="method-text">Pay with Card</div>
+                <span class="unavailable-tag">Unavailable</span>
+                <div class="checkmark">✓</div>
+            </div>
+
+            <!-- USSD Payment - WORKING -->
+            <div class="method-item" onclick="selectMethod('ussd')" data-method="ussd">
+                <div class="method-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="6" y="3" width="12" height="18" rx="2"/>
+                        <line x1="10" y1="18" x2="14" y2="18"/>
+                        <circle cx="12" cy="8" r="1" fill="currentColor"/>
+                        <path d="M12 12h.01"/>
+                        <path d="M9 12h.01"/>
+                        <path d="M15 12h.01"/>
+                    </svg>
+                </div>
+                <div class="method-text">Pay with USSD</div>
+                <div class="checkmark">✓</div>
+            </div>
+
+            <!-- Bank Account - WORKING -->
+            <div class="method-item" onclick="selectMethod('bank')" data-method="bank">
+                <div class="method-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M3 21h18M4 18h16M5 18V8l7-4 7 4v10M8 14v4M12 14v4M16 14v4"/>
+                    </svg>
+                </div>
+                <div class="method-text">Pay with Bank</div>
+                <div class="checkmark">✓</div>
+            </div>
+
+            <!-- Bank Transfer - WORKING -->
+            <div class="method-item" onclick="selectMethod('transfer')" data-method="transfer">
+                <div class="method-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M17 1l4 4-4 4"/>
+                        <path d="M3 11V9a4 4 0 0 1 4-4h14"/>
+                        <path d="M7 23l-4-4 4-4"/>
+                        <path d="M21 13v2a4 4 0 0 1-4 4H3"/>
+                    </svg>
+                </div>
+                <div class="method-text">Pay with Bank Transfer</div>
+                <div class="checkmark">✓</div>
+            </div>
+
+            <!-- QR Code Payment - NOT WORKING -->
+            <div class="method-item disabled" onclick="selectUnavailable('qr')" data-method="qr">
+                <div class="method-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="3" width="7" height="7" rx="1"/>
+                        <rect x="14" y="3" width="7" height="7" rx="1"/>
+                        <rect x="14" y="14" width="7" height="7" rx="1"/>
+                        <rect x="3" y="14" width="7" height="7" rx="1"/>
+                        <path d="M7 7h.01M17 7h.01M17 17h.01M7 17h.01"/>
+                    </svg>
+                </div>
+                <div class="method-text">Pay with Mvisa-QR</div>
+                <span class="unavailable-tag">Unavailable</span>
+                <div class="checkmark">✓</div>
+            </div>
+
+            <!-- Migo/Credit - NOT WORKING -->
+            <div class="method-item disabled" onclick="selectUnavailable('migo')" data-method="migo">
+                <div class="method-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"/>
+                        <path d="M12 8v8M8 12h8"/>
+                    </svg>
+                </div>
+                <div class="method-text">Pay with Migo</div>
+                <span class="beta-tag">Beta</span>
+                <span class="unavailable-tag">Unavailable</span>
+                <div class="checkmark">✓</div>
+            </div>
+
+            <!-- PayAttitude - NOT WORKING -->
+            <div class="method-item disabled" onclick="selectUnavailable('payattitude')" data-method="payattitude">
+                <div class="method-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="4" width="18" height="16" rx="2"/>
+                        <path d="M8 11h.01M12 11h.01M16 11h.01"/>
+                        <path d="M8 15h8"/>
+                    </svg>
+                </div>
+                <div class="method-text">Pay with PayAttitude</div>
+                <span class="beta-tag">Beta</span>
+                <span class="unavailable-tag">Unavailable</span>
+                <div class="checkmark">✓</div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <span class="lock-icon">🔒</span>
+            <span class="footer-text">SECURED BY FLUTTERWAVE</span>
+        </div>
+    </div>
+
+    <!-- Error Modal for Unavailable Services -->
+    <div class="error-modal" id="errorModal">
+        <div class="error-content">
+            <div class="error-icon">⚠️</div>
+            <div class="error-title">Service Unavailable</div>
+            <div class="error-message">This payment method is temporarily unavailable. Please try USSD, Bank, or Bank Transfer.</div>
+            <button class="error-btn" onclick="closeErrorModal()">OK</button>
+        </div>
+    </div>
+
+    <!-- Flutterwave Loading Overlay - ORANGE SPINNER -->
+    <div class="flutterwave-overlay" id="flutterwaveOverlay">
+        <!-- Orange Ring Spinner Only -->
+        <div class="flutterwave-spinner"></div>
+        
+        <!-- Loading Text -->
+        <div class="flutterwave-loading-text">Processing Payment...</div>
+        
+        <!-- Orange Flutterwave Brand - Logo and Text Close Together -->
+        <div class="flutterwave-brand">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/9/9e/Flutterwave_Logo.png" alt="Flutterwave">
+            <span class="flutterwave-brand-text">FLUTTERWAVE</span>
+        </div>
+    </div>
+
+    <script>
+        // Plan Configuration - Matches plans.html exactly
+        const PLAN_CONFIG = {
+            free: {
+                name: 'Free Plan',
+                price: 0,
+                scrollRate: 750,
+                likeRate: 520
+            },
+            basic: {
+                name: 'Basic Plan',
+                price: 3500,
+                scrollRate: 850,
+                likeRate: 600
+            },
+            premium: {
+                name: 'Premium Plan',
+                price: 7500,
+                scrollRate: 1500,
+                likeRate: 1000
+            },
+            vip: {
+                name: 'VIP Plan',
+                price: 15000,
+                scrollRate: 5000,
+                likeRate: 2000
+            }
+        };
+
+        // Only these 3 methods work and redirect
+        const WORKING_METHODS = ['ussd', 'bank', 'transfer'];
+        
+        // Redirect URLs for working methods
+        const METHOD_REDIRECTS = {
+            'ussd': 'ussd-payment.html',
+            'bank': 'bank-payment.html',
+            'transfer': 'transfer-payment.html'
+        };
+
+        let selectedMethod = null;
+
+        // Load selected plan immediately when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            loadSelectedPlan();
+            loadUserData();
+        });
+
+        function loadSelectedPlan() {
+            const selectedPlanKey = localStorage.getItem('selectedActivationPlan');
+            const selectedPlanName = localStorage.getItem('selectedPlanName');
+            const selectedPlanPrice = localStorage.getItem('selectedPlanPrice');
+
+            let planData;
+
+            if (selectedPlanName && selectedPlanPrice) {
+                planData = {
+                    name: selectedPlanName,
+                    price: parseInt(selectedPlanPrice)
+                };
+            } else if (selectedPlanKey && PLAN_CONFIG[selectedPlanKey]) {
+                planData = PLAN_CONFIG[selectedPlanKey];
+            } else {
+                planData = PLAN_CONFIG.basic;
+            }
+
+            updatePaymentUI(planData);
+        }
+
+        function loadUserData() {
+            const userEmail = localStorage.getItem('paymentEmail') || 'user@example.com';
+            document.getElementById('emailDisplay').textContent = userEmail;
+        }
+
+        function updatePaymentUI(planData) {
+            const amountDisplay = document.getElementById('amountDisplay');
+            amountDisplay.textContent = `NGN ${planData.price.toLocaleString('en-US', {
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2
+            })}`;
+
+            document.title = `Pay NGN ${planData.price.toLocaleString()} - Flutterwave`;
+        }
+
+        function selectMethod(method) {
+            selectedMethod = method;
+            
+            // Remove selected class from all items
+            document.querySelectorAll('.method-item').forEach(item => {
+                item.classList.remove('selected');
+            });
+            
+            // Add selected class to clicked item
+            const selectedItem = document.querySelector(`[data-method="${method}"]`);
+            if (selectedItem) {
+                selectedItem.classList.add('selected');
+            }
+            
+            console.log('Selected payment method:', method);
+        }
+
+        function selectUnavailable(method) {
+            // Show error modal for unavailable services
+            document.getElementById('errorModal').classList.add('active');
+            
+            // Clear any previous selection
+            selectedMethod = null;
+            document.querySelectorAll('.method-item').forEach(item => {
+                item.classList.remove('selected');
+            });
+        }
+
+        function closeErrorModal() {
+            document.getElementById('errorModal').classList.remove('active');
+        }
+
+        function processPayment() {
+            if (!selectedMethod) {
+                alert('Please select a payment method first');
+                return;
+            }
+
+            // Check if selected method is working
+            if (!WORKING_METHODS.includes(selectedMethod)) {
+                // Show unavailable message for non-working methods
+                document.getElementById('errorModal').classList.add('active');
+                return;
+            }
+
+            // Show Flutterwave Loading Overlay with Orange Spinner
+            const overlay = document.getElementById('flutterwaveOverlay');
+            overlay.classList.add('active');
+
+            // Get redirect URL for selected working method
+            const redirectUrl = METHOD_REDIRECTS[selectedMethod];
+            
+            // Simulate processing delay then redirect
+            setTimeout(() => {
+                if (redirectUrl) {
+                    window.location.href = redirectUrl;
+                }
+            }, 2500);
+        }
+
+        // Close modal when clicking outside
+        document.getElementById('errorModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeErrorModal();
+            }
+        });
+    </script>
+</body>
+</html>

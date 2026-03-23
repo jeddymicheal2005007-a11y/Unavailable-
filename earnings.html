@@ -1,0 +1,1153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>ScrollEarn Pro - Earnings History</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        :root {
+            --primary: #fe2c55;
+            --primary-dark: #e02648;
+            --secondary: #25f4ee;
+            --accent: #ffd700;
+            --dark: #0a0a0f;
+            --darker: #050508;
+            --card: #12121a;
+            --light: #ffffff;
+            --gray: #8a8b91;
+            --gray-light: #b0b1b5;
+            --success: #00d084;
+            --success-dark: #00a859;
+            --warning: #ffa500;
+            --gradient-primary: linear-gradient(135deg, #fe2c55 0%, #ff6b6b 100%);
+            --gradient-secondary: linear-gradient(135deg, #25f4ee 0%, #00d084 100%);
+            --gradient-gold: linear-gradient(135deg, #ffd700 0%, #ffaa00 100%);
+            --shadow-glow: 0 0 30px rgba(254, 44, 85, 0.3);
+            --shadow-card: 0 10px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--darker);
+            color: var(--light);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .app-container {
+            max-width: 414px;
+            margin: 0 auto;
+            min-height: 100vh;
+            position: relative;
+            padding-bottom: 100px;
+        }
+
+        /* Header */
+        .header {
+            position: sticky;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            z-index: 100;
+            background: rgba(5, 5, 8, 0.95);
+            backdrop-filter: blur(20px);
+            padding: 0 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .header-title {
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        .header-action {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 18px;
+            border: none;
+            color: var(--light);
+            transition: all 0.3s ease;
+        }
+
+        .header-action:active {
+            transform: scale(0.95);
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        /* Summary Cards */
+        .summary-section {
+            padding: 20px;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+
+        .summary-card {
+            background: var(--card);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .summary-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+        }
+
+        .summary-card.earnings::before {
+            background: var(--gradient-primary);
+        }
+
+        .summary-card.views::before {
+            background: var(--gradient-secondary);
+        }
+
+        .summary-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            margin-bottom: 12px;
+        }
+
+        .summary-card.earnings .summary-icon {
+            background: rgba(254, 44, 85, 0.15);
+            color: var(--primary);
+        }
+
+        .summary-card.views .summary-icon {
+            background: rgba(37, 244, 238, 0.15);
+            color: var(--secondary);
+        }
+
+        .summary-label {
+            font-size: 12px;
+            color: var(--gray);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 4px;
+        }
+
+        .summary-value {
+            font-size: 24px;
+            font-weight: 800;
+        }
+
+        .summary-card.earnings .summary-value {
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .summary-card.views .summary-value {
+            color: var(--secondary);
+        }
+
+        /* Filter Tabs */
+        .filter-section {
+            padding: 0 20px 16px 20px;
+        }
+
+        .filter-tabs {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+            padding-bottom: 4px;
+        }
+
+        .filter-tabs::-webkit-scrollbar {
+            display: none;
+        }
+
+        .filter-tab {
+            padding: 10px 16px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--gray);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+        }
+
+        .filter-tab.active {
+            background: var(--gradient-primary);
+            color: white;
+            border-color: transparent;
+            box-shadow: 0 4px 15px rgba(254, 44, 85, 0.3);
+        }
+
+        .filter-tab:active {
+            transform: scale(0.95);
+        }
+
+        /* History List */
+        .history-section {
+            padding: 0 20px;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 16px;
+        }
+
+        .section-title {
+            font-size: 16px;
+            font-weight: 700;
+        }
+
+        .section-action {
+            font-size: 13px;
+            color: var(--primary);
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .history-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .history-item {
+            background: var(--card);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 16px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            transition: all 0.3s ease;
+            animation: slideIn 0.4s ease forwards;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        @keyframes slideIn {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .history-item:active {
+            transform: scale(0.98);
+            background: rgba(255, 255, 255, 0.03);
+        }
+
+        .history-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+
+        .history-icon.like {
+            background: linear-gradient(135deg, rgba(254, 44, 85, 0.2), rgba(254, 44, 85, 0.05));
+            color: var(--primary);
+        }
+
+        .history-icon.follow {
+            background: linear-gradient(135deg, rgba(37, 244, 238, 0.2), rgba(37, 244, 238, 0.05));
+            color: var(--secondary);
+        }
+
+        .history-icon.comment {
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.2), rgba(255, 215, 0, 0.05));
+            color: var(--accent);
+        }
+
+        .history-icon.video {
+            background: linear-gradient(135deg, rgba(0, 208, 132, 0.2), rgba(0, 208, 132, 0.05));
+            color: var(--success);
+        }
+
+        .history-icon.scroll {
+            background: linear-gradient(135deg, rgba(168, 85, 247, 0.2), rgba(168, 85, 247, 0.05));
+            color: #a855f7;
+        }
+
+        .history-content {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .history-title {
+            font-size: 15px;
+            font-weight: 700;
+            margin-bottom: 4px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .history-source {
+            font-size: 12px;
+            color: var(--gray);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .history-meta {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 4px;
+        }
+
+        .history-time {
+            font-size: 11px;
+            color: var(--gray);
+        }
+
+        .history-badge {
+            font-size: 10px;
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .history-badge.bonus {
+            background: rgba(255, 215, 0, 0.15);
+            color: var(--accent);
+        }
+
+        .history-badge.regular {
+            background: rgba(0, 208, 132, 0.15);
+            color: var(--success);
+        }
+
+        .history-amount {
+            text-align: right;
+        }
+
+        .history-earning {
+            font-size: 18px;
+            font-weight: 800;
+            color: var(--success);
+            margin-bottom: 2px;
+        }
+
+        .history-earning.negative {
+            color: #ef4444;
+        }
+
+        .history-rate {
+            font-size: 11px;
+            color: var(--gray);
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        .empty-icon {
+            width: 100px;
+            height: 100px;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 24px auto;
+            font-size: 40px;
+            color: var(--gray);
+        }
+
+        .empty-title {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .empty-subtitle {
+            font-size: 14px;
+            color: var(--gray);
+            line-height: 1.5;
+        }
+
+        /* Stats Breakdown */
+        .breakdown-section {
+            background: var(--card);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 24px;
+            padding: 24px;
+            margin: 0 20px 24px 20px;
+        }
+
+        .breakdown-title {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .breakdown-list {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .breakdown-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .breakdown-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+        }
+
+        .breakdown-icon.like {
+            background: rgba(254, 44, 85, 0.1);
+            color: var(--primary);
+        }
+
+        .breakdown-icon.follow {
+            background: rgba(37, 244, 238, 0.1);
+            color: var(--secondary);
+        }
+
+        .breakdown-icon.comment {
+            background: rgba(255, 215, 0, 0.1);
+            color: var(--accent);
+        }
+
+        .breakdown-icon.video {
+            background: rgba(0, 208, 132, 0.1);
+            color: var(--success);
+        }
+
+        .breakdown-info {
+            flex: 1;
+        }
+
+        .breakdown-label {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 2px;
+        }
+
+        .breakdown-count {
+            font-size: 12px;
+            color: var(--gray);
+        }
+
+        .breakdown-bar {
+            width: 100%;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 3px;
+            margin-top: 6px;
+            overflow: hidden;
+        }
+
+        .breakdown-fill {
+            height: 100%;
+            border-radius: 3px;
+            transition: width 0.6s ease;
+        }
+
+        .breakdown-fill.like {
+            background: var(--primary);
+        }
+
+        .breakdown-fill.follow {
+            background: var(--secondary);
+        }
+
+        .breakdown-fill.comment {
+            background: var(--accent);
+        }
+
+        .breakdown-fill.video {
+            background: var(--success);
+        }
+
+        .breakdown-amount {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--success);
+        }
+
+        /* Date Group */
+        .date-group {
+            margin-bottom: 20px;
+        }
+
+        .date-header {
+            font-size: 13px;
+            color: var(--gray);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 12px;
+            padding: 0 4px;
+        }
+
+        /* Bottom Nav */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 80px;
+            background: rgba(5, 5, 8, 0.95);
+            backdrop-filter: blur(30px);
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            z-index: 100;
+            padding-bottom: env(safe-area-inset-bottom);
+            max-width: 414px;
+            margin: 0 auto;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+            cursor: pointer;
+            color: var(--gray);
+            font-size: 11px;
+            font-weight: 500;
+            text-decoration: none;
+        }
+
+        .nav-item i {
+            font-size: 24px;
+        }
+
+        .nav-item.active {
+            color: var(--light);
+        }
+
+        .nav-item.add {
+            background: var(--gradient-primary);
+            width: 60px;
+            height: 48px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 26px;
+            margin-top: -20px;
+            border: 4px solid var(--dark);
+            box-shadow: var(--shadow-glow);
+        }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            top: 100px;
+            left: 50%;
+            transform: translateX(-50%) translateY(-100px);
+            background: var(--card);
+            color: var(--light);
+            padding: 14px 28px;
+            border-radius: 28px;
+            font-size: 14px;
+            font-weight: 600;
+            z-index: 3000;
+            opacity: 0;
+            transition: all 0.4s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: var(--shadow-card);
+        }
+
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+
+        /* Loading */
+        .loading-skeleton {
+            background: linear-gradient(90deg, rgba(255,255,255,0.03) 25%, rgba(255,255,255,0.06) 50%, rgba(255,255,255,0.03) 75%);
+            background-size: 200% 100%;
+            animation: shimmer 1.5s infinite;
+            border-radius: 20px;
+            height: 80px;
+            margin-bottom: 12px;
+        }
+
+        @keyframes shimmer {
+            0% {
+                background-position: 200% 0;
+            }
+            100% {
+                background-position: -200% 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <div class="header">
+            <button class="header-action" onclick="goBack()">
+                <i class="fas fa-arrow-left"></i>
+            </button>
+            <div class="header-title">Earnings History</div>
+            <button class="header-action" onclick="exportHistory()">
+                <i class="fas fa-download"></i>
+            </button>
+        </div>
+
+        <!-- Summary Cards -->
+        <div class="summary-section">
+            <div class="summary-card earnings">
+                <div class="summary-icon">
+                    <i class="fas fa-wallet"></i>
+                </div>
+                <div class="summary-label">Total Earned</div>
+                <div class="summary-value" id="totalEarned">₦0.00</div>
+            </div>
+            <div class="summary-card views">
+                <div class="summary-icon">
+                    <i class="fas fa-eye"></i>
+                </div>
+                <div class="summary-label">Total Views</div>
+                <div class="summary-value" id="totalViews">0</div>
+            </div>
+        </div>
+
+        <!-- Stats Breakdown -->
+        <div class="breakdown-section">
+            <div class="breakdown-title">
+                <i class="fas fa-chart-pie" style="color: var(--primary);"></i>
+                Earnings Breakdown
+            </div>
+            <div class="breakdown-list">
+                <div class="breakdown-item">
+                    <div class="breakdown-icon like">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <div class="breakdown-info">
+                        <div class="breakdown-label">Likes</div>
+                        <div class="breakdown-count" id="likeCount">0 interactions</div>
+                        <div class="breakdown-bar">
+                            <div class="breakdown-fill like" id="likeBar" style="width: 0%"></div>
+                        </div>
+                    </div>
+                    <div class="breakdown-amount" id="likeEarnings">₦0</div>
+                </div>
+                <div class="breakdown-item">
+                    <div class="breakdown-icon follow">
+                        <i class="fas fa-user-plus"></i>
+                    </div>
+                    <div class="breakdown-info">
+                        <div class="breakdown-label">Follows</div>
+                        <div class="breakdown-count" id="followCount">0 interactions</div>
+                        <div class="breakdown-bar">
+                            <div class="breakdown-fill follow" id="followBar" style="width: 0%"></div>
+                        </div>
+                    </div>
+                    <div class="breakdown-amount" id="followEarnings">₦0</div>
+                </div>
+                <div class="breakdown-item">
+                    <div class="breakdown-icon comment">
+                        <i class="fas fa-comment"></i>
+                    </div>
+                    <div class="breakdown-info">
+                        <div class="breakdown-label">Comments</div>
+                        <div class="breakdown-count" id="commentCount">0 interactions</div>
+                        <div class="breakdown-bar">
+                            <div class="breakdown-fill comment" id="commentBar" style="width: 0%"></div>
+                        </div>
+                    </div>
+                    <div class="breakdown-amount" id="commentEarnings">₦0</div>
+                </div>
+                <div class="breakdown-item">
+                    <div class="breakdown-icon video">
+                        <i class="fas fa-play-circle"></i>
+                    </div>
+                    <div class="breakdown-info">
+                        <div class="breakdown-label">Videos Completed</div>
+                        <div class="breakdown-count" id="videoCount">0 videos</div>
+                        <div class="breakdown-bar">
+                            <div class="breakdown-fill video" id="videoBar" style="width: 0%"></div>
+                        </div>
+                    </div>
+                    <div class="breakdown-amount" id="videoEarnings">₦0</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Filter Tabs -->
+        <div class="filter-section">
+            <div class="filter-tabs">
+                <div class="filter-tab active" onclick="filterHistory('all')">All</div>
+                <div class="filter-tab" onclick="filterHistory('like')">Likes</div>
+                <div class="filter-tab" onclick="filterHistory('follow')">Follows</div>
+                <div class="filter-tab" onclick="filterHistory('comment')">Comments</div>
+                <div class="filter-tab" onclick="filterHistory('video')">Videos</div>
+            </div>
+        </div>
+
+        <!-- History List -->
+        <div class="history-section">
+            <div class="section-header">
+                <div class="section-title">Recent Activity</div>
+                <div class="section-action" onclick="clearHistory()">Clear All</div>
+            </div>
+            <div class="history-list" id="historyList">
+                <!-- Items will be populated by JavaScript -->
+            </div>
+            <div class="empty-state" id="emptyState" style="display: none;">
+                <div class="empty-icon">
+                    <i class="fas fa-receipt"></i>
+                </div>
+                <div class="empty-title">No earnings yet</div>
+                <div class="empty-subtitle">Start scrolling videos to earn rewards!</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bottom Nav -->
+    <div class="bottom-nav">
+        <div class="nav-item" onclick="goToHome()">
+            <i class="fas fa-home"></i>
+            <span>Home</span>
+        </div>
+        <div class="nav-item" onclick="goToDiscover()">
+            <i class="fas fa-compass"></i>
+            <span>Discover</span>
+        </div>
+        <div class="nav-item add" onclick="goToCreate()">
+            <i class="fas fa-plus"></i>
+        </div>
+        <div class="nav-item" onclick="goToInbox()">
+            <i class="fas fa-comment-dots"></i>
+            <span>Inbox</span>
+        </div>
+        <div class="nav-item" onclick="goToProfile()">
+            <i class="fas fa-user"></i>
+            <span>Profile</span>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast" id="toast">
+        <i class="fas fa-check-circle" style="color: var(--success);"></i>
+        <span id="toastMessage">Action completed!</span>
+    </div>
+
+    <script>
+        // Prevent duplicate initialization
+        if (window.__earningsHistoryInitialized) {
+            throw new Error('Already initialized');
+        }
+        window.__earningsHistoryInitialized = true;
+
+        // State
+        let currentFilter = 'all';
+        let earningsData = [];
+        let currentTier = 'free';
+
+        // Rate configuration (must match dashboard)
+        const RATES = {
+            free: { like: 520, follow: 1000, comment: 750, video: 750 },
+            basic: { like: 520, follow: 1000, comment: 750, video: 750 },
+            premium: { like: 1000, follow: 2000, comment: 1500, video: 1500 },
+            vip: { like: 2000, follow: 5000, comment: 3000, video: 5000 }
+        };
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            checkAuth();
+            loadEarningsData();
+            renderHistory();
+            updateSummary();
+            updateBreakdown();
+        });
+
+        function checkAuth() {
+            const isLoggedIn = localStorage.getItem('loggedIn') === 'yes';
+            if (!isLoggedIn) {
+                window.location.href = 'login.html';
+            }
+        }
+
+        function loadEarningsData() {
+            // Load current tier
+            currentTier = localStorage.getItem('currentTier') || 'free';
+
+            // Try to load from dedicated earnings history first
+            let history = JSON.parse(localStorage.getItem('earningsHistory') || '[]');
+
+            // If no dedicated history, reconstruct from dashboard data
+            if (history.length === 0) {
+                history = reconstructEarningsFromDashboard();
+            }
+
+            earningsData = history;
+
+            // Sort by timestamp (newest first)
+            earningsData.sort((a, b) => b.timestamp - a.timestamp);
+        }
+
+        function reconstructEarningsFromDashboard() {
+            const history = [];
+            const rates = RATES[currentTier] || RATES.free;
+
+            // Get scroll count for video completions
+            const scrollCount = parseInt(localStorage.getItem('scrollCount')) || 0;
+            const likedVideos = new Set(JSON.parse(localStorage.getItem('likedVideos') || '[]'));
+            const followedVideos = new Set(JSON.parse(localStorage.getItem('followedVideos') || '[]'));
+            const commentedVideos = new Set(JSON.parse(localStorage.getItem('commentedVideos') || '[]'));
+
+            const now = Date.now();
+
+            // Add video completion earnings
+            for (let i = 0; i < scrollCount; i++) {
+                history.push({
+                    id: `video_${i}`,
+                    type: 'video',
+                    amount: rates.video,
+                    timestamp: now - (i * 60000), // Spread over time
+                    description: 'Video completed',
+                    source: 'Auto-scroll reward',
+                    isBonus: false
+                });
+            }
+
+            // Add like earnings
+            likedVideos.forEach((videoId, index) => {
+                history.push({
+                    id: `like_${videoId}`,
+                    type: 'like',
+                    amount: rates.like,
+                    timestamp: now - (index * 120000),
+                    description: 'Video liked',
+                    source: `Video ${videoId}`,
+                    isBonus: false
+                });
+            });
+
+            // Add follow earnings
+            followedVideos.forEach((videoId, index) => {
+                history.push({
+                    id: `follow_${videoId}`,
+                    type: 'follow',
+                    amount: rates.follow,
+                    timestamp: now - (index * 180000),
+                    description: 'Creator followed',
+                    source: `Creator from video ${videoId}`,
+                    isBonus: false
+                });
+            });
+
+            // Add comment earnings
+            commentedVideos.forEach((videoId, index) => {
+                history.push({
+                    id: `comment_${videoId}`,
+                    type: 'comment',
+                    amount: rates.comment,
+                    timestamp: now - (index * 150000),
+                    description: 'Comment posted',
+                    source: `Video ${videoId}`,
+                    isBonus: false
+                });
+            });
+
+            // Save reconstructed history
+            localStorage.setItem('earningsHistory', JSON.stringify(history));
+            return history;
+        }
+
+        function renderHistory() {
+            const list = document.getElementById('historyList');
+            const emptyState = document.getElementById('emptyState');
+
+            // Filter data
+            let filteredData = earningsData;
+            if (currentFilter !== 'all') {
+                filteredData = earningsData.filter(item => item.type === currentFilter);
+            }
+
+            if (filteredData.length === 0) {
+                list.innerHTML = '';
+                emptyState.style.display = 'block';
+                return;
+            }
+
+            emptyState.style.display = 'none';
+
+            // Group by date
+            const grouped = groupByDate(filteredData);
+
+            // Render
+            list.innerHTML = '';
+            Object.entries(grouped).forEach(([date, items]) => {
+                const dateGroup = document.createElement('div');
+                dateGroup.className = 'date-group';
+                dateGroup.innerHTML = `<div class="date-header">${date}</div>`;
+                
+                items.forEach((item, index) => {
+                    const historyItem = createHistoryItem(item, index);
+                    dateGroup.appendChild(historyItem);
+                });
+
+                list.appendChild(dateGroup);
+            });
+        }
+
+        function groupByDate(items) {
+            const groups = {};
+            const now = new Date();
+            const yesterday = new Date(now);
+            yesterday.setDate(yesterday.getDate() - 1);
+
+            items.forEach(item => {
+                const date = new Date(item.timestamp);
+                let dateKey;
+
+                if (date.toDateString() === now.toDateString()) {
+                    dateKey = 'Today';
+                } else if (date.toDateString() === yesterday.toDateString()) {
+                    dateKey = 'Yesterday';
+                } else {
+                    dateKey = date.toLocaleDateString('en-NG', { month: 'short', day: 'numeric', year: 'numeric' });
+                }
+
+                if (!groups[dateKey]) groups[dateKey] = [];
+                groups[dateKey].push(item);
+            });
+
+            return groups;
+        }
+
+        function createHistoryItem(item, index) {
+            const div = document.createElement('div');
+            div.className = 'history-item';
+            div.style.animationDelay = `${index * 0.05}s`;
+
+            const icons = {
+                like: 'fa-heart',
+                follow: 'fa-user-plus',
+                comment: 'fa-comment',
+                video: 'fa-play-circle',
+                scroll: 'fa-mouse'
+            };
+
+            const titles = {
+                like: 'Video Liked',
+                follow: 'Creator Followed',
+                comment: 'Comment Posted',
+                video: 'Video Completed',
+                scroll: 'Page Scrolled'
+            };
+
+            const icon = icons[item.type] || 'fa-coins';
+            const title = titles[item.type] || 'Earning';
+            const time = new Date(item.timestamp).toLocaleTimeString('en-NG', { hour: '2-digit', minute: '2-digit' });
+
+            div.innerHTML = `
+                <div class="history-icon ${item.type}">
+                    <i class="fas ${icon}"></i>
+                </div>
+                <div class="history-content">
+                    <div class="history-title">
+                        ${title}
+                        ${item.isBonus ? '<span class="history-badge bonus">Bonus</span>' : '<span class="history-badge regular">Regular</span>'}
+                    </div>
+                    <div class="history-source">${item.source || 'ScrollEarn Pro'}</div>
+                    <div class="history-meta">
+                        <span class="history-time">${time}</span>
+                    </div>
+                </div>
+                <div class="history-amount">
+                    <div class="history-earning">+₦${item.amount.toLocaleString()}</div>
+                    <div class="history-rate">${item.type}</div>
+                </div>
+            `;
+
+            return div;
+        }
+
+        function updateSummary() {
+            const totalEarned = earningsData.reduce((sum, item) => sum + item.amount, 0);
+            const totalViews = parseInt(localStorage.getItem('scrollCount')) || 0;
+
+            document.getElementById('totalEarned').textContent = '₦' + totalEarned.toLocaleString('en-NG', {
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2
+            });
+            document.getElementById('totalViews').textContent = totalViews.toLocaleString();
+        }
+
+        function updateBreakdown() {
+            const rates = RATES[currentTier] || RATES.free;
+            const stats = {
+                like: { count: 0, earnings: 0 },
+                follow: { count: 0, earnings: 0 },
+                comment: { count: 0, earnings: 0 },
+                video: { count: 0, earnings: 0 }
+            };
+
+            earningsData.forEach(item => {
+                if (stats[item.type]) {
+                    stats[item.type].count++;
+                    stats[item.type].earnings += item.amount;
+                }
+            });
+
+            // Update UI
+            document.getElementById('likeCount').textContent = `${stats.like.count} interactions`;
+            document.getElementById('likeEarnings').textContent = '₦' + stats.like.earnings.toLocaleString();
+            
+            document.getElementById('followCount').textContent = `${stats.follow.count} interactions`;
+            document.getElementById('followEarnings').textContent = '₦' + stats.follow.earnings.toLocaleString();
+            
+            document.getElementById('commentCount').textContent = `${stats.comment.count} interactions`;
+            document.getElementById('commentEarnings').textContent = '₦' + stats.comment.earnings.toLocaleString();
+            
+            document.getElementById('videoCount').textContent = `${stats.video.count} videos`;
+            document.getElementById('videoEarnings').textContent = '₦' + stats.video.earnings.toLocaleString();
+
+            // Update progress bars
+            const maxEarnings = Math.max(stats.like.earnings, stats.follow.earnings, stats.comment.earnings, stats.video.earnings, 1);
+            document.getElementById('likeBar').style.width = `${(stats.like.earnings / maxEarnings) * 100}%`;
+            document.getElementById('followBar').style.width = `${(stats.follow.earnings / maxEarnings) * 100}%`;
+            document.getElementById('commentBar').style.width = `${(stats.comment.earnings / maxEarnings) * 100}%`;
+            document.getElementById('videoBar').style.width = `${(stats.video.earnings / maxEarnings) * 100}%`;
+        }
+
+        function filterHistory(type) {
+            currentFilter = type;
+
+            // Update tabs
+            document.querySelectorAll('.filter-tab').forEach(tab => {
+                tab.classList.remove('active');
+                if (tab.textContent.toLowerCase().includes(type) || (type === 'all' && tab.textContent === 'All')) {
+                    tab.classList.add('active');
+                }
+            });
+
+            renderHistory();
+        }
+
+        function clearHistory() {
+            if (confirm('Clear all earnings history? This cannot be undone.')) {
+                localStorage.removeItem('earningsHistory');
+                earningsData = [];
+                renderHistory();
+                updateSummary();
+                updateBreakdown();
+                showToast('History cleared');
+            }
+        }
+
+        function exportHistory() {
+            const dataStr = JSON.stringify(earningsData, null, 2);
+            const blob = new Blob([dataStr], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `earnings-history-${new Date().toISOString().split('T')[0]}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast('History exported');
+        }
+
+        // Navigation
+        function goBack() {
+            window.history.back();
+        }
+
+        function goToHome() {
+            window.location.href = 'dashboard.html';
+        }
+
+        function goToDiscover() {
+            showToast('Discover coming soon!');
+        }
+
+        function goToCreate() {
+            window.location.href = 'dashboard.html#create';
+        }
+
+        function goToInbox() {
+            showToast('Inbox coming soon!');
+        }
+
+        function goToProfile() {
+            window.location.href = 'profile.html';
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMessage').textContent = message;
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 2500);
+        }
+
+        // Listen for new earnings from dashboard
+        window.addEventListener('storage', (e) => {
+            if (e.key === 'earningsHistory' || e.key === 'scrollCount' || e.key === 'likedVideos' || e.key === 'followedVideos' || e.key === 'commentedVideos') {
+                loadEarningsData();
+                renderHistory();
+                updateSummary();
+                updateBreakdown();
+            }
+        });
+    </script>
+</body>
+</html>

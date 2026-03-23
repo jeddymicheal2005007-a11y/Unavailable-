@@ -1,0 +1,1257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>ScrollEarn Pro - Withdrawal History</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        :root {
+            --primary: #fe2c55;
+            --primary-dark: #e02648;
+            --secondary: #25f4ee;
+            --accent: #ffd700;
+            --dark: #0a0a0f;
+            --darker: #050508;
+            --card: #12121a;
+            --light: #ffffff;
+            --gray: #8a8b91;
+            --gray-light: #b0b1b5;
+            --success: #00d084;
+            --success-dark: #00a859;
+            --warning: #ffa500;
+            --danger: #ef4444;
+            --gradient-primary: linear-gradient(135deg, #fe2c55 0%, #ff6b6b 100%);
+            --gradient-secondary: linear-gradient(135deg, #25f4ee 0%, #00d084 100%);
+            --gradient-gold: linear-gradient(135deg, #ffd700 0%, #ffaa00 100%);
+            --shadow-glow: 0 0 30px rgba(254, 44, 85, 0.3);
+            --shadow-card: 0 10px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--darker);
+            color: var(--light);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .app-container {
+            max-width: 414px;
+            margin: 0 auto;
+            min-height: 100vh;
+            position: relative;
+            padding-bottom: 100px;
+        }
+
+        /* Header */
+        .header {
+            position: sticky;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            z-index: 100;
+            background: rgba(5, 5, 8, 0.95);
+            backdrop-filter: blur(20px);
+            padding: 0 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .header-title {
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        .header-action {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 18px;
+            border: none;
+            color: var(--light);
+            transition: all 0.3s ease;
+        }
+
+        .header-action:active {
+            transform: scale(0.95);
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        /* Balance Card */
+        .balance-section {
+            padding: 20px;
+        }
+
+        .balance-card {
+            background: var(--card);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 24px;
+            padding: 24px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .balance-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--gradient-primary);
+        }
+
+        .balance-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 16px;
+        }
+
+        .balance-label {
+            font-size: 14px;
+            color: var(--gray);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .balance-icon {
+            width: 48px;
+            height: 48px;
+            background: var(--gradient-secondary);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            color: white;
+        }
+
+        .balance-amount {
+            font-size: 42px;
+            font-weight: 800;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: baseline;
+            gap: 4px;
+        }
+
+        .currency {
+            font-size: 24px;
+            font-weight: 600;
+            color: var(--success);
+        }
+
+        .amount {
+            color: var(--light);
+        }
+
+        .balance-actions {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+
+        .balance-btn {
+            padding: 14px;
+            border-radius: 14px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .balance-btn-primary {
+            background: var(--gradient-primary);
+            color: white;
+            box-shadow: 0 4px 20px rgba(254, 44, 85, 0.3);
+        }
+
+        .balance-btn-primary:active {
+            transform: scale(0.98);
+        }
+
+        .balance-btn-secondary {
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--light);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .balance-btn-secondary:active {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        /* Stats Grid */
+        .stats-section {
+            padding: 0 20px 20px 20px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+        }
+
+        .stat-card {
+            background: var(--card);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 16px;
+            padding: 16px;
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 20px;
+            font-weight: 800;
+            margin-bottom: 4px;
+        }
+
+        .stat-value.success {
+            color: var(--success);
+        }
+
+        .stat-value.warning {
+            color: var(--warning);
+        }
+
+        .stat-value.danger {
+            color: var(--danger);
+        }
+
+        .stat-label {
+            font-size: 11px;
+            color: var(--gray);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* Filter Tabs */
+        .filter-section {
+            padding: 0 20px 16px 20px;
+        }
+
+        .filter-tabs {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+            padding-bottom: 4px;
+        }
+
+        .filter-tabs::-webkit-scrollbar {
+            display: none;
+        }
+
+        .filter-tab {
+            padding: 10px 16px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--gray);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+        }
+
+        .filter-tab.active {
+            background: var(--gradient-primary);
+            color: white;
+            border-color: transparent;
+            box-shadow: 0 4px 15px rgba(254, 44, 85, 0.3);
+        }
+
+        .filter-tab:active {
+            transform: scale(0.95);
+        }
+
+        /* Withdrawal List */
+        .withdrawal-section {
+            padding: 0 20px;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 16px;
+        }
+
+        .section-title {
+            font-size: 16px;
+            font-weight: 700;
+        }
+
+        .withdrawal-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .withdrawal-item {
+            background: var(--card);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 16px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            transition: all 0.3s ease;
+            animation: slideIn 0.4s ease forwards;
+            opacity: 0;
+            transform: translateY(20px);
+            cursor: pointer;
+        }
+
+        @keyframes slideIn {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .withdrawal-item:active {
+            transform: scale(0.98);
+            background: rgba(255, 255, 255, 0.03);
+        }
+
+        .withdrawal-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+
+        .withdrawal-icon.pending {
+            background: linear-gradient(135deg, rgba(255, 165, 0, 0.2), rgba(255, 165, 0, 0.05));
+            color: var(--warning);
+        }
+
+        .withdrawal-icon.completed {
+            background: linear-gradient(135deg, rgba(0, 208, 132, 0.2), rgba(0, 208, 132, 0.05));
+            color: var(--success);
+        }
+
+        .withdrawal-icon.failed {
+            background: linear-gradient(135deg, rgba(239, 68, 68, 0.2), rgba(239, 68, 68, 0.05));
+            color: var(--danger);
+        }
+
+        .withdrawal-icon.processing {
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.2), rgba(59, 130, 246, 0.05));
+            color: #3b82f6;
+        }
+
+        .withdrawal-content {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .withdrawal-title {
+            font-size: 15px;
+            font-weight: 700;
+            margin-bottom: 4px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .withdrawal-method {
+            font-size: 12px;
+            color: var(--gray);
+        }
+
+        .withdrawal-meta {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 4px;
+        }
+
+        .withdrawal-date {
+            font-size: 11px;
+            color: var(--gray);
+        }
+
+        .withdrawal-id {
+            font-size: 10px;
+            color: var(--gray-light);
+            background: rgba(255, 255, 255, 0.05);
+            padding: 2px 8px;
+            border-radius: 10px;
+        }
+
+        .withdrawal-amount {
+            text-align: right;
+        }
+
+        .withdrawal-value {
+            font-size: 18px;
+            font-weight: 800;
+            margin-bottom: 2px;
+        }
+
+        .withdrawal-value.success {
+            color: var(--success);
+        }
+
+        .withdrawal-value.warning {
+            color: var(--warning);
+        }
+
+        .withdrawal-value.danger {
+            color: var(--danger);
+        }
+
+        .withdrawal-fee {
+            font-size: 11px;
+            color: var(--gray);
+        }
+
+        .status-badge {
+            font-size: 10px;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .status-badge.pending {
+            background: rgba(255, 165, 0, 0.15);
+            color: var(--warning);
+        }
+
+        .status-badge.completed {
+            background: rgba(0, 208, 132, 0.15);
+            color: var(--success);
+        }
+
+        .status-badge.failed {
+            background: rgba(239, 68, 68, 0.15);
+            color: var(--danger);
+        }
+
+        .status-badge.processing {
+            background: rgba(59, 130, 246, 0.15);
+            color: #3b82f6;
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        .empty-icon {
+            width: 100px;
+            height: 100px;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 24px auto;
+            font-size: 40px;
+            color: var(--gray);
+        }
+
+        .empty-title {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .empty-subtitle {
+            font-size: 14px;
+            color: var(--gray);
+            line-height: 1.5;
+            margin-bottom: 24px;
+        }
+
+        .empty-btn {
+            background: var(--gradient-primary);
+            color: white;
+            border: none;
+            padding: 14px 28px;
+            border-radius: 14px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 4px 20px rgba(254, 44, 85, 0.3);
+        }
+
+        .empty-btn:active {
+            transform: scale(0.98);
+        }
+
+        /* Date Group */
+        .date-group {
+            margin-bottom: 20px;
+        }
+
+        .date-header {
+            font-size: 13px;
+            color: var(--gray);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 12px;
+            padding: 0 4px;
+        }
+
+        /* Info Card */
+        .info-card {
+            background: linear-gradient(135deg, rgba(254, 44, 85, 0.1), rgba(37, 244, 238, 0.05));
+            border: 1px solid rgba(254, 44, 85, 0.2);
+            border-radius: 20px;
+            padding: 20px;
+            margin: 0 20px 20px 20px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .info-icon {
+            width: 48px;
+            height: 48px;
+            background: var(--gradient-primary);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            color: white;
+            flex-shrink: 0;
+        }
+
+        .info-content {
+            flex: 1;
+        }
+
+        .info-title {
+            font-size: 15px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .info-text {
+            font-size: 13px;
+            color: var(--gray-light);
+            line-height: 1.4;
+        }
+
+        /* Bottom Nav */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 80px;
+            background: rgba(5, 5, 8, 0.95);
+            backdrop-filter: blur(30px);
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            z-index: 100;
+            padding-bottom: env(safe-area-inset-bottom);
+            max-width: 414px;
+            margin: 0 auto;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+            cursor: pointer;
+            color: var(--gray);
+            font-size: 11px;
+            font-weight: 500;
+            text-decoration: none;
+        }
+
+        .nav-item i {
+            font-size: 24px;
+        }
+
+        .nav-item.active {
+            color: var(--light);
+        }
+
+        .nav-item.add {
+            background: var(--gradient-primary);
+            width: 60px;
+            height: 48px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 26px;
+            margin-top: -20px;
+            border: 4px solid var(--dark);
+            box-shadow: var(--shadow-glow);
+        }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            top: 100px;
+            left: 50%;
+            transform: translateX(-50%) translateY(-100px);
+            background: var(--card);
+            color: var(--light);
+            padding: 14px 28px;
+            border-radius: 28px;
+            font-size: 14px;
+            font-weight: 600;
+            z-index: 3000;
+            opacity: 0;
+            transition: all 0.4s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: var(--shadow-card);
+        }
+
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+
+        /* Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(15px);
+            z-index: 2500;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.4s ease;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+        }
+
+        .modal-overlay.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-content {
+            background: var(--card);
+            width: 100%;
+            max-width: 414px;
+            border-radius: 32px 32px 0 0;
+            padding: 28px 24px 40px 24px;
+            transform: translateY(100%);
+            transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-overlay.show .modal-content {
+            transform: translateY(0);
+        }
+
+        .modal-header {
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+        .modal-title {
+            font-size: 22px;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .modal-subtitle {
+            font-size: 14px;
+            color: var(--gray);
+        }
+
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .detail-row:last-child {
+            border-bottom: none;
+        }
+
+        .detail-label {
+            font-size: 14px;
+            color: var(--gray);
+        }
+
+        .detail-value {
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .detail-value.success {
+            color: var(--success);
+        }
+
+        .detail-value.warning {
+            color: var(--warning);
+        }
+
+        .detail-value.danger {
+            color: var(--danger);
+        }
+
+        .modal-close-btn {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 36px;
+            height: 36px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            border: none;
+            color: var(--light);
+            font-size: 16px;
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <div class="header">
+            <button class="header-action" onclick="goBack()">
+                <i class="fas fa-arrow-left"></i>
+            </button>
+            <div class="header-title">Withdrawal History</div>
+            <button class="header-action" onclick="showWithdrawalInfo()">
+                <i class="fas fa-info-circle"></i>
+            </button>
+        </div>
+
+        <!-- Balance Card -->
+        <div class="balance-section">
+            <div class="balance-card">
+                <div class="balance-header">
+                    <div class="balance-label">Available Balance</div>
+                    <div class="balance-icon">
+                        <i class="fas fa-wallet"></i>
+                    </div>
+                </div>
+                <div class="balance-amount">
+                    <span class="currency">₦</span>
+                    <span class="amount" id="balanceAmount">0.00</span>
+                </div>
+                <div class="balance-actions">
+                    <button class="balance-btn balance-btn-primary" onclick="goToWithdraw()">
+                        <i class="fas fa-money-bill-wave"></i> Withdraw
+                    </button>
+                    <button class="balance-btn balance-btn-secondary" onclick="showWithdrawalInfo()">
+                        <i class="fas fa-info-circle"></i> Limits
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Stats -->
+        <div class="stats-section">
+            <div class="stat-card">
+                <div class="stat-value success" id="totalWithdrawn">₦0</div>
+                <div class="stat-label">Total Withdrawn</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value warning" id="pendingCount">0</div>
+                <div class="stat-label">Pending</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="totalTransactions">0</div>
+                <div class="stat-label">Transactions</div>
+            </div>
+        </div>
+
+        <!-- Info Card -->
+        <div class="info-card" id="limitInfo">
+            <div class="info-icon">
+                <i class="fas fa-unlock-alt"></i>
+            </div>
+            <div class="info-content">
+                <div class="info-title">Withdrawal Limits</div>
+                <div class="info-text" id="limitText">Upgrade your plan to unlock higher withdrawal limits</div>
+            </div>
+        </div>
+
+        <!-- Filter Tabs -->
+        <div class="filter-section">
+            <div class="filter-tabs">
+                <div class="filter-tab active" onclick="filterWithdrawals('all')">All</div>
+                <div class="filter-tab" onclick="filterWithdrawals('completed')">Completed</div>
+                <div class="filter-tab" onclick="filterWithdrawals('pending')">Pending</div>
+                <div class="filter-tab" onclick="filterWithdrawals('failed')">Failed</div>
+            </div>
+        </div>
+
+        <!-- Withdrawal List -->
+        <div class="withdrawal-section">
+            <div class="section-header">
+                <div class="section-title">Recent Withdrawals</div>
+            </div>
+            <div class="withdrawal-list" id="withdrawalList">
+                <!-- Items populated by JavaScript -->
+            </div>
+            <div class="empty-state" id="emptyState" style="display: none;">
+                <div class="empty-icon">
+                    <i class="fas fa-history"></i>
+                </div>
+                <div class="empty-title">No withdrawals yet</div>
+                <div class="empty-subtitle">Your withdrawal history will appear here once you make your first withdrawal</div>
+                <button class="empty-btn" onclick="goToWithdraw()">Withdraw Now</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bottom Nav -->
+    <div class="bottom-nav">
+        <div class="nav-item" onclick="goToHome()">
+            <i class="fas fa-home"></i>
+            <span>Home</span>
+        </div>
+        <div class="nav-item" onclick="goToDiscover()">
+            <i class="fas fa-compass"></i>
+            <span>Discover</span>
+        </div>
+        <div class="nav-item add" onclick="goToCreate()">
+            <i class="fas fa-plus"></i>
+        </div>
+        <div class="nav-item" onclick="goToInbox()">
+            <i class="fas fa-comment-dots"></i>
+            <span>Inbox</span>
+        </div>
+        <div class="nav-item" onclick="goToProfile()">
+            <i class="fas fa-user"></i>
+            <span>Profile</span>
+        </div>
+    </div>
+
+    <!-- Detail Modal -->
+    <div class="modal-overlay" id="detailModal" onclick="closeDetailModal(event)">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <button class="modal-close-btn" onclick="closeDetailModal()">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="modal-header">
+                <div class="modal-title">Withdrawal Details</div>
+                <div class="modal-subtitle">Transaction information</div>
+            </div>
+            <div class="detail-list" id="detailContent">
+                <!-- Populated by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast" id="toast">
+        <i class="fas fa-check-circle" style="color: var(--success);"></i>
+        <span id="toastMessage">Action completed!</span>
+    </div>
+
+    <script>
+        // State
+        let currentFilter = 'all';
+        let withdrawalData = [];
+        let currentTier = 'free';
+        let isActivated = false;
+
+        // Plan configuration
+        const PLAN_LIMITS = {
+            free: { minWithdrawal: null, canWithdraw: false, label: 'No withdrawals on Free plan' },
+            basic: { minWithdrawal: 2000, canWithdraw: true, label: 'Min: ₦2,000 per withdrawal' },
+            premium: { minWithdrawal: 5000, canWithdraw: true, label: 'Min: ₦5,000 per withdrawal' },
+            vip: { minWithdrawal: 1000, canWithdraw: true, label: 'Min: ₦1,000 unlimited' }
+        };
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            loadUserData();
+            updateBalance();
+            updateStats();
+            updateLimitInfo();
+            renderWithdrawals();
+        });
+
+        function loadUserData() {
+            currentTier = localStorage.getItem('currentTier') || 'free';
+            isActivated = localStorage.getItem('isActivated') === 'true';
+            
+            // Load withdrawal history from localStorage
+            withdrawalData = JSON.parse(localStorage.getItem('withdrawalHistory') || '[]');
+            
+            // Also check for account-specific history
+            const currentEmail = localStorage.getItem('currentEmail');
+            if (currentEmail) {
+                const allAccounts = JSON.parse(localStorage.getItem('allAccounts') || '[]');
+                const account = allAccounts.find(a => a.email === currentEmail);
+                if (account && account.withdrawalHistory && account.withdrawalHistory.length > 0) {
+                    // Merge if different
+                    withdrawalData = [...account.withdrawalHistory, ...withdrawalData];
+                    // Remove duplicates based on ID
+                    withdrawalData = withdrawalData.filter((v, i, a) => a.findIndex(t => (t.id === v.id)) === i);
+                }
+            }
+            
+            // Sort by date (newest first)
+            withdrawalData.sort((a, b) => b.timestamp - a.timestamp);
+        }
+
+        function updateBalance() {
+            const balance = parseFloat(localStorage.getItem('scrollEarnings')) || 0;
+            document.getElementById('balanceAmount').textContent = balance.toLocaleString('en-NG', {
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2
+            });
+        }
+
+        function updateStats() {
+            const totalWithdrawn = withdrawalData
+                .filter(w => w.status === 'completed')
+                .reduce((sum, w) => sum + w.amount, 0);
+            
+            const pending = withdrawalData.filter(w => w.status === 'pending').length;
+
+            document.getElementById('totalWithdrawn').textContent = '₦' + totalWithdrawn.toLocaleString();
+            document.getElementById('pendingCount').textContent = pending;
+            document.getElementById('totalTransactions').textContent = withdrawalData.length;
+        }
+
+        function updateLimitInfo() {
+            const limit = PLAN_LIMITS[currentTier];
+            const infoCard = document.getElementById('limitInfo');
+            const limitText = document.getElementById('limitText');
+
+            if (!isActivated || !limit.canWithdraw) {
+                limitText.textContent = 'Activate your account to enable withdrawals';
+                infoCard.style.opacity = '0.7';
+            } else {
+                limitText.textContent = limit.label;
+                infoCard.style.opacity = '1';
+            }
+        }
+
+        function renderWithdrawals() {
+            const list = document.getElementById('withdrawalList');
+            const emptyState = document.getElementById('emptyState');
+
+            // Filter
+            let filtered = withdrawalData;
+            if (currentFilter !== 'all') {
+                filtered = withdrawalData.filter(w => w.status === currentFilter);
+            }
+
+            if (filtered.length === 0) {
+                list.innerHTML = '';
+                emptyState.style.display = 'block';
+                return;
+            }
+
+            emptyState.style.display = 'none';
+
+            // Group by date
+            const grouped = groupByDate(filtered);
+
+            list.innerHTML = '';
+            Object.entries(grouped).forEach(([date, items]) => {
+                const dateGroup = document.createElement('div');
+                dateGroup.className = 'date-group';
+                dateGroup.innerHTML = `<div class="date-header">${date}</div>`;
+                
+                items.forEach((item, index) => {
+                    const withdrawalItem = createWithdrawalItem(item, index);
+                    dateGroup.appendChild(withdrawalItem);
+                });
+
+                list.appendChild(dateGroup);
+            });
+        }
+
+        function groupByDate(items) {
+            const groups = {};
+            const now = new Date();
+            const yesterday = new Date(now);
+            yesterday.setDate(yesterday.getDate() - 1);
+
+            items.forEach(item => {
+                const date = new Date(item.timestamp);
+                let dateKey;
+
+                if (date.toDateString() === now.toDateString()) {
+                    dateKey = 'Today';
+                } else if (date.toDateString() === yesterday.toDateString()) {
+                    dateKey = 'Yesterday';
+                } else {
+                    dateKey = date.toLocaleDateString('en-NG', { month: 'short', day: 'numeric', year: 'numeric' });
+                }
+
+                if (!groups[dateKey]) groups[dateKey] = [];
+                groups[dateKey].push(item);
+            });
+
+            return groups;
+        }
+
+        function createWithdrawalItem(item, index) {
+            const div = document.createElement('div');
+            div.className = 'withdrawal-item';
+            div.style.animationDelay = `${index * 0.05}s`;
+            div.onclick = () => showWithdrawalDetails(item);
+
+            const icons = {
+                pending: 'fa-clock',
+                completed: 'fa-check',
+                failed: 'fa-times',
+                processing: 'fa-spinner'
+            };
+
+            const titles = {
+                pending: 'Pending Withdrawal',
+                completed: 'Withdrawal Completed',
+                failed: 'Withdrawal Failed',
+                processing: 'Processing'
+            };
+
+            const icon = icons[item.status] || 'fa-money-bill-wave';
+            const title = titles[item.status] || 'Withdrawal';
+            const time = new Date(item.timestamp).toLocaleTimeString('en-NG', { hour: '2-digit', minute: '2-digit' });
+            const amountClass = item.status === 'completed' ? 'success' : item.status === 'pending' ? 'warning' : 'danger';
+
+            // Format account display
+            const accountDisplay = item.accountNumber ? 
+                `• ${item.accountNumber.slice(-4).padStart(item.accountNumber.length, '*')}` : 
+                (item.bankName ? `• ${item.bankName}` : '• Bank Transfer');
+
+            div.innerHTML = `
+                <div class="withdrawal-icon ${item.status}">
+                    <i class="fas ${icon} ${item.status === 'processing' ? 'fa-spin' : ''}"></i>
+                </div>
+                <div class="withdrawal-content">
+                    <div class="withdrawal-title">
+                        ${title}
+                        <span class="status-badge ${item.status}">${item.status}</span>
+                    </div>
+                    <div class="withdrawal-method">${item.method || 'Bank Transfer'} ${accountDisplay}</div>
+                    <div class="withdrawal-meta">
+                        <span class="withdrawal-date">${time}</span>
+                        <span class="withdrawal-id">${item.id || 'TXN' + Math.random().toString(36).substr(2, 6).toUpperCase()}</span>
+                    </div>
+                </div>
+                <div class="withdrawal-amount">
+                    <div class="withdrawal-value ${amountClass}">-₦${item.amount.toLocaleString()}</div>
+                    <div class="withdrawal-fee">Fee: ₦${(item.fee || 0).toLocaleString()}</div>
+                </div>
+            `;
+
+            return div;
+        }
+
+        function showWithdrawalDetails(item) {
+            const modal = document.getElementById('detailModal');
+            const content = document.getElementById('detailContent');
+            
+            const statusColors = {
+                pending: 'warning',
+                completed: 'success',
+                failed: 'danger',
+                processing: 'warning'
+            };
+
+            content.innerHTML = `
+                <div class="detail-row">
+                    <span class="detail-label">Amount</span>
+                    <span class="detail-value">₦${item.amount.toLocaleString()}</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Fee</span>
+                    <span class="detail-value">₦${(item.fee || 0).toLocaleString()}</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Total</span>
+                    <span class="detail-value">₦${(item.amount + (item.fee || 0)).toLocaleString()}</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Status</span>
+                    <span class="detail-value ${statusColors[item.status]}">${item.status.toUpperCase()}</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Method</span>
+                    <span class="detail-value">${item.method || 'Bank Transfer'}</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Bank</span>
+                    <span class="detail-value">${item.bankName || 'N/A'}</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Account Number</span>
+                    <span class="detail-value">${item.accountNumber || '****'}</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Account Name</span>
+                    <span class="detail-value">${item.accountName || 'N/A'}</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Date</span>
+                    <span class="detail-value">${new Date(item.timestamp).toLocaleString('en-NG')}</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Reference ID</span>
+                    <span class="detail-value">${item.id || 'N/A'}</span>
+                </div>
+                ${item.reason ? `
+                <div class="detail-row">
+                    <span class="detail-label">Reason</span>
+                    <span class="detail-value danger">${item.reason}</span>
+                </div>
+                ` : ''}
+            `;
+
+            modal.classList.add('show');
+        }
+
+        function closeDetailModal(event) {
+            if (!event || event.target.id === 'detailModal') {
+                document.getElementById('detailModal').classList.remove('show');
+            }
+        }
+
+        function filterWithdrawals(status) {
+            currentFilter = status;
+            
+            document.querySelectorAll('.filter-tab').forEach(tab => {
+                tab.classList.remove('active');
+                if (tab.textContent.toLowerCase() === status || (status === 'all' && tab.textContent === 'All')) {
+                    tab.classList.add('active');
+                }
+            });
+
+            renderWithdrawals();
+        }
+
+        function showWithdrawalInfo() {
+            const limit = PLAN_LIMITS[currentTier];
+            showToast(limit.label);
+        }
+
+        // Navigation
+        function goBack() {
+            window.history.back();
+        }
+
+        function goToHome() {
+            window.location.href = 'dashboard.html';
+        }
+
+        function goToDiscover() {
+            showToast('Discover coming soon!');
+        }
+
+        function goToCreate() {
+            window.location.href = 'dashboard.html#create';
+        }
+
+        function goToInbox() {
+            showToast('Inbox coming soon!');
+        }
+
+        function goToProfile() {
+            window.location.href = 'profile.html';
+        }
+
+        function goToWithdraw() {
+            if (!isActivated) {
+                showToast('Activate your account first!', 'error');
+                setTimeout(() => {
+                    window.location.href = 'profile.html';
+                }, 1000);
+                return;
+            }
+            window.location.href = 'withdraw.html';
+        }
+
+        function showToast(message, type = 'success') {
+            const toast = document.getElementById('toast');
+            const toastIcon = toast.querySelector('i');
+            const toastMessage = document.getElementById('toastMessage');
+            
+            toastMessage.textContent = message;
+            
+            if (type === 'error') {
+                toastIcon.className = 'fas fa-exclamation-circle';
+                toastIcon.style.color = '#ef4444';
+            } else {
+                toastIcon.className = 'fas fa-check-circle';
+                toastIcon.style.color = 'var(--success)';
+            }
+            
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 2500);
+        }
+
+        // Listen for updates from other pages
+        window.addEventListener('storage', (e) => {
+            if (e.key === 'scrollEarnings') {
+                updateBalance();
+            }
+            if (e.key === 'withdrawalHistory') {
+                loadUserData();
+                updateStats();
+                renderWithdrawals();
+            }
+        });
+        
+        // Refresh when page becomes visible (returning from withdraw page)
+        document.addEventListener('visibilitychange', () => {
+            if (document.visibilityState === 'visible') {
+                loadUserData();
+                updateBalance();
+                updateStats();
+                renderWithdrawals();
+            }
+        });
+    </script>
+</body>
+</html>

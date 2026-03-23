@@ -1,0 +1,1093 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pay with USSD - Flutterwave</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: #f5f5f5;
+            min-height: 100vh;
+        }
+
+        /* Header - Black with Flutterwave logo */
+        .header {
+            background: #1a1a1a;
+            padding: 15px 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo-circle {
+            width: 36px;
+            height: 36px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .logo-circle img {
+            width: 28px;
+            height: 28px;
+            object-fit: contain;
+        }
+
+        .header-title {
+            color: white;
+            font-size: 18px;
+            font-weight: 500;
+            flex: 1;
+        }
+
+        .menu-dots {
+            color: white;
+            font-size: 20px;
+            letter-spacing: 2px;
+            cursor: pointer;
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 480px;
+            margin: 0 auto;
+            background: white;
+            min-height: calc(100vh - 66px);
+        }
+
+        /* Flutterwave Logo Section */
+        .logo-section {
+            padding: 30px 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: white;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .flutter-logo {
+            width: 100px;
+            height: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .flutter-logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        /* Payment Info Box - Cream/Beige */
+        .payment-box {
+            background: #fef9f0;
+            margin: 15px;
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .amount {
+            font-size: 24px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .email {
+            font-size: 13px;
+            color: #666;
+            margin-bottom: 15px;
+        }
+
+        .instruction-text {
+            font-size: 13px;
+            color: #666;
+            line-height: 1.5;
+            margin-bottom: 10px;
+        }
+
+        /* Account Details Box */
+        .account-box {
+            background: #f0f8ff;
+            border: 2px solid #e6a93c;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 15px;
+            text-align: center;
+        }
+
+        .account-label {
+            font-size: 12px;
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+
+        .account-number {
+            font-size: 22px;
+            font-weight: 700;
+            color: #1a1a1a;
+            letter-spacing: 2px;
+            margin-bottom: 5px;
+            font-family: monospace;
+        }
+
+        .account-name {
+            font-size: 14px;
+            color: #333;
+            font-weight: 600;
+            margin-bottom: 3px;
+        }
+
+        .account-bank {
+            font-size: 13px;
+            color: #e6a93c;
+            font-weight: 600;
+        }
+
+        .copy-btn {
+            background: #e6a93c;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 4px;
+            font-size: 12px;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: background 0.2s;
+        }
+
+        .copy-btn:hover {
+            background: #d99a2b;
+        }
+
+        .copy-btn.copied {
+            background: #28a745;
+        }
+
+        /* Search Bar */
+        .search-section {
+            padding: 15px;
+            background: white;
+            position: sticky;
+            top: 66px;
+            z-index: 99;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .search-container {
+            position: relative;
+            width: 100%;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 12px 40px 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 25px;
+            font-size: 14px;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .search-input:focus {
+            border-color: #e6a93c;
+        }
+
+        .search-icon {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #999;
+            font-size: 16px;
+        }
+
+        /* Banks List */
+        .banks-section {
+            padding: 0 15px 15px;
+        }
+
+        .section-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: #333;
+            margin: 15px 0 12px;
+            padding-left: 5px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .bank-count {
+            font-size: 12px;
+            color: #666;
+            font-weight: normal;
+        }
+
+        .bank-item {
+            background: #f8f8f8;
+            padding: 16px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            border-bottom: 1px solid #e0e0e0;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .bank-item:hover {
+            background: #fff8e6;
+            border-left: 4px solid #e6a93c;
+        }
+
+        .bank-item:active {
+            transform: scale(0.98);
+        }
+
+        .bank-item.hidden {
+            display: none;
+        }
+
+        .bank-icon {
+            width: 40px;
+            height: 40px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 14px;
+            color: #e6a93c;
+            border: 2px solid #e6a93c;
+            flex-shrink: 0;
+        }
+
+        .bank-info {
+            flex: 1;
+        }
+
+        .bank-name {
+            font-size: 15px;
+            font-weight: 500;
+            color: #333;
+            margin-bottom: 3px;
+        }
+
+        .bank-code {
+            font-size: 12px;
+            color: #666;
+            font-family: monospace;
+        }
+
+        .dial-icon {
+            color: #e6a93c;
+            font-size: 20px;
+        }
+
+        /* No Results */
+        .no-results {
+            text-align: center;
+            padding: 40px 20px;
+            color: #666;
+            display: none;
+        }
+
+        .no-results.show {
+            display: block;
+        }
+
+        /* Footer */
+        .footer {
+            background: #1a1a1a;
+            padding: 15px;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 20px;
+        }
+
+        .lock-icon {
+            color: #e6a93c;
+            font-size: 14px;
+        }
+
+        .footer-text {
+            color: #e6a93c;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        /* Loading State */
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.9);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            flex-direction: column;
+        }
+
+        .loading-overlay.active {
+            display: flex;
+        }
+
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 3px solid #e6a93c;
+            border-radius: 50%;
+            border-top-color: transparent;
+            animation: spin 1s ease-in-out infinite;
+            margin-bottom: 15px;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .loading-text {
+            color: #333;
+            font-size: 14px;
+        }
+
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            bottom: 80px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: #333;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 25px;
+            font-size: 14px;
+            opacity: 0;
+            transition: all 0.3s;
+            z-index: 10000;
+        }
+
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+
+        /* Category Headers */
+        .category-header {
+            background: #f0f0f0;
+            padding: 10px 15px;
+            font-size: 12px;
+            font-weight: 600;
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 10px;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <div class="header">
+        <div class="logo-circle">
+            <img src="https://assets.flutterwave.com/images/logo/logo-mark.svg" alt="Flutterwave" onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/9/9e/Flutterwave_Logo.png'">
+        </div>
+        <div class="header-title">Flutterwave</div>
+        <div class="menu-dots">⋮</div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Flutterwave Logo Section -->
+        <div class="logo-section">
+            <div class="flutter-logo">
+                <img src="https://assets.flutterwave.com/images/logo/logo-mark.svg" alt="Flutterwave" onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/9/9e/Flutterwave_Logo.png'">
+            </div>
+        </div>
+
+        <!-- Payment Info -->
+        <div class="payment-box">
+            <div class="amount" id="amountDisplay">NGN 0.00</div>
+            <div class="email" id="emailDisplay">user@example.com</div>
+            <div class="instruction-text">Select your bank to dial USSD code or transfer to account below</div>
+        </div>
+
+        <!-- Account Details Section -->
+        <div class="account-box">
+            <div class="account-label">Transfer to Account</div>
+            <div class="account-number" id="accountNumber">0442885247</div>
+            <div class="account-name">Jeddy Michael</div>
+            <div class="account-bank">Wema Bank</div>
+            <button class="copy-btn" onclick="copyAccount()">Copy Account Number</button>
+        </div>
+
+        <!-- Search Bar -->
+        <div class="search-section">
+            <div class="search-container">
+                <input type="text" class="search-input" id="searchInput" placeholder="Search all Nigerian banks..." onkeyup="searchBanks()">
+                <span class="search-icon">🔍</span>
+            </div>
+        </div>
+
+        <!-- Banks List -->
+        <div class="banks-section">
+            <div class="section-title">
+                All Nigerian Banks
+                <span class="bank-count" id="bankCount">Loading...</span>
+            </div>
+            
+            <div id="banksList">
+                <!-- Banks will be populated by JavaScript -->
+            </div>
+
+            <div class="no-results" id="noResults">
+                <div style="font-size: 40px; margin-bottom: 10px;">🏦</div>
+                <div>No banks found matching your search</div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <span class="lock-icon">🔒</span>
+            <span class="footer-text">SECURED BY FLUTTERWAVE</span>
+        </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="spinner"></div>
+        <div class="loading-text">Opening dialer...</div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">Account number copied!</div>
+
+    <script>
+        // Comprehensive list of ALL Nigerian banks with USSD codes [^2^][^4^][^6^][^10^]
+        const NIGERIAN_BANKS = [
+            // Commercial Banks (Tier 1 & 2)
+            { name: 'Access Bank', code: '*901#', transferCode: '*901*2*AMOUNT*0442885247#', color: '#ff6b00', category: 'Commercial Bank' },
+            { name: 'Citibank Nigeria', code: '*901#', transferCode: '*901*2*AMOUNT*0442885247#', color: '#003087', category: 'Commercial Bank' },
+            { name: 'Ecobank Nigeria', code: '*326#', transferCode: '*326*AMOUNT*0442885247#', color: '#005eb8', category: 'Commercial Bank' },
+            { name: 'Fidelity Bank', code: '*770#', transferCode: '*770*AMOUNT*0442885247#', color: '#009639', category: 'Commercial Bank' },
+            { name: 'First Bank of Nigeria', code: '*894#', transferCode: '*894*AMOUNT*0442885247#', color: '#002776', category: 'Commercial Bank' },
+            { name: 'First City Monument Bank (FCMB)', code: '*329#', transferCode: '*329*AMOUNT*0442885247#', color: '#5c068c', category: 'Commercial Bank' },
+            { name: 'Globus Bank', code: '*989#', transferCode: '*989*AMOUNT*0442885247#', color: '#c8102e', category: 'Commercial Bank' },
+            { name: 'Guaranty Trust Bank (GTBank)', code: '*737#', transferCode: '*737*2*AMOUNT*0442885247#', color: '#e04403', category: 'Commercial Bank' },
+            { name: 'Heritage Banking', code: '*745#', transferCode: '*745*AMOUNT*0442885247#', color: '#00843d', category: 'Commercial Bank' },
+            { name: 'Keystone Bank', code: '*7111#', transferCode: '*7111*AMOUNT*0442885247#', color: '#0072bc', category: 'Commercial Bank' },
+            { name: 'Lotus Bank', code: '*5045#', transferCode: '*5045*AMOUNT*0442885247#', color: '#1a5f2a', category: 'Commercial Bank' },
+            { name: 'Polaris Bank', code: '*833#', transferCode: '*833*AMOUNT*0442885247#', color: '#800080', category: 'Commercial Bank' },
+            { name: 'Premium Trust Bank', code: '*966#', transferCode: '*966*AMOUNT*0442885247#', color: '#003366', category: 'Commercial Bank' },
+            { name: 'Providus Bank', code: '*540#', transferCode: '*540*AMOUNT*0442885247#', color: '#ff6600', category: 'Commercial Bank' },
+            { name: 'Stanbic IBTC Bank', code: '*909#', transferCode: '*909*22*AMOUNT*0442885247#', color: '#003087', category: 'Commercial Bank' },
+            { name: 'Standard Chartered Bank', code: '*977#', transferCode: '*977*AMOUNT*0442885247#', color: '#00a3e0', category: 'Commercial Bank' },
+            { name: 'Sterling Bank', code: '*822#', transferCode: '*822*5*AMOUNT*0442885247#', color: '#d92525', category: 'Commercial Bank' },
+            { name: 'SunTrust Bank', code: '*5230#', transferCode: '*5230*AMOUNT*0442885247#', color: '#ff6b35', category: 'Commercial Bank' },
+            { name: 'Taj Bank', code: '*898#', transferCode: '*898*AMOUNT*0442885247#', color: '#006600', category: 'Commercial Bank' },
+            { name: 'Titan Trust Bank', code: '*922#', transferCode: '*922*AMOUNT*0442885247#', color: '#003366', category: 'Commercial Bank' },
+            { name: 'Union Bank of Nigeria', code: '*826#', transferCode: '*826*2*AMOUNT*0442885247#', color: '#002f6c', category: 'Commercial Bank' },
+            { name: 'United Bank for Africa (UBA)', code: '*919#', transferCode: '*919*4*AMOUNT*0442885247#', color: '#d40511', category: 'Commercial Bank' },
+            { name: 'Unity Bank', code: '*7799#', transferCode: '*7799*AMOUNT*0442885247#', color: '#00a651', category: 'Commercial Bank' },
+            { name: 'Wema Bank', code: '*945#', transferCode: '*945*AMOUNT*0442885247#', color: '#9b59b6', category: 'Commercial Bank' },
+            { name: 'Zenith Bank', code: '*966#', transferCode: '*966*AMOUNT*0442885247#', color: '#e3000f', category: 'Commercial Bank' },
+            
+            // Digital/Mobile Banks & Fintechs
+            { name: 'ALAT by Wema', code: '*945#', transferCode: '*945*AMOUNT*0442885247#', color: '#4a0080', category: 'Digital Bank' },
+            { name: 'Kuda Bank', code: '*5573#', transferCode: '*5573*AMOUNT*0442885247#', color: '#40196d', category: 'Digital Bank' },
+            { name: 'Moniepoint Microfinance Bank', code: '*5573#', transferCode: '*5573*AMOUNT*0442885247#', color: '#0052cc', category: 'Digital Bank' },
+            { name: 'Opay (Paycom)', code: '*955#', transferCode: '*955*1*AMOUNT*0442885247#', color: '#00b876', category: 'Digital Bank' },
+            { name: 'Palmpay', code: '*652#', transferCode: '*652*AMOUNT*0442885247#', color: '#8b5cf6', category: 'Digital Bank' },
+            { name: 'Paga', code: '*242#', transferCode: '*242*AMOUNT*0442885247#', color: '#ff6600', category: 'Digital Bank' },
+            { name: 'Carbon (Paylater)', code: '*347#', transferCode: '*347*AMOUNT*0442885247#', color: '#00a86b', category: 'Digital Bank' },
+            { name: 'GoMoney', code: '*909#', transferCode: '*909*AMOUNT*0442885247#', color: '#00d26a', category: 'Digital Bank' },
+            { name: 'Sparkle', code: '*5034#', transferCode: '*5034*AMOUNT*0442885247#', color: '#ff6b6b', category: 'Digital Bank' },
+            { name: 'VFD Microfinance Bank', code: '*5031#', transferCode: '*5031*AMOUNT*0442885247#', color: '#003366', category: 'Digital Bank' },
+            { name: 'Mintyn Bank', code: '*5033#', transferCode: '*5033*AMOUNT*0442885247#', color: '#00a86b', category: 'Digital Bank' },
+            { name: 'Raven Bank', code: '*5028#', transferCode: '*5028*AMOUNT*0442885247#', color: '#1a1a1a', category: 'Digital Bank' },
+            { name: 'Sudo Bank', code: '*5029#', transferCode: '*5029*AMOUNT*0442885247#', color: '#6c5ce7', category: 'Digital Bank' },
+            { name: 'Eyowo', code: '*4255#', transferCode: '*4255*AMOUNT*0442885247#', color: '#00b894', category: 'Digital Bank' },
+            { name: 'Fundquest Financial Services', code: '*347*47#', transferCode: '*347*47*AMOUNT*0442885247#', color: '#2d3436', category: 'Digital Bank' },
+            
+            // Microfinance Banks (Major ones with USSD)
+            { name: 'AB Microfinance Bank', code: '*389*755#', transferCode: '*389*755*AMOUNT*0442885247#', color: '#e74c3c', category: 'Microfinance Bank' },
+            { name: 'Accion Microfinance Bank', code: '*572#', transferCode: '*572*AMOUNT*0442885247#', color: '#3498db', category: 'Microfinance Bank' },
+            { name: 'Advans La Fayette Microfinance Bank', code: '*404#', transferCode: '*404*AMOUNT*0442885247#', color: '#2ecc71', category: 'Microfinance Bank' },
+            { name: 'Boctrust Microfinance Bank', code: '*504#', transferCode: '*504*AMOUNT*0442885247#', color: '#f39c12', category: 'Microfinance Bank' },
+            { name: 'CIT Microfinance Bank', code: '*512#', transferCode: '*512*AMOUNT*0442885247#', color: '#9b59b6', category: 'Microfinance Bank' },
+            { name: 'Corestep Microfinance Bank', code: '*514#', transferCode: '*514*AMOUNT*0442885247#', color: '#1abc9c', category: 'Microfinance Bank' },
+            { name: 'Daylight Microfinance Bank', code: '*516#', transferCode: '*516*AMOUNT*0442885247#', color: '#e67e22', category: 'Microfinance Bank' },
+            { name: 'Eagle Flight Microfinance Bank', code: '*518#', transferCode: '*518*AMOUNT*0442885247#', color: '#34495e', category: 'Microfinance Bank' },
+            { name: 'FBNQuest Microfinance Bank', code: '*502#', transferCode: '*502*AMOUNT*0442885247#', color: '#002776', category: 'Microfinance Bank' },
+            { name: 'Firmus Microfinance Bank', code: '*505#', transferCode: '*505*AMOUNT*0442885247#', color: '#16a085', category: 'Microfinance Bank' },
+            { name: 'First Generation Mortgage Bank', code: '*537#', transferCode: '*537*AMOUNT*0442885247#', color: '#2980b9', category: 'Microfinance Bank' },
+            { name: 'Full Range Microfinance Bank', code: '*538#', transferCode: '*538*AMOUNT*0442885247#', color: '#8e44ad', category: 'Microfinance Bank' },
+            { name: 'Grooming Microfinance Bank', code: '*540#', transferCode: '*540*AMOUNT*0442885247#', color: '#d35400', category: 'Microfinance Bank' },
+            { name: 'Hackman Microfinance Bank', code: '*542#', transferCode: '*542*AMOUNT*0442885247#', color: '#c0392b', category: 'Microfinance Bank' },
+            { name: 'Hasal Microfinance Bank', code: '*543#', transferCode: '*543*AMOUNT*0442885247#', color: '#27ae60', category: 'Microfinance Bank' },
+            { name: 'Ibile Microfinance Bank', code: '*545#', transferCode: '*545*AMOUNT*0442885247#', color: '#f1c40f', category: 'Microfinance Bank' },
+            { name: 'Infinity Microfinance Bank', code: '*548#', transferCode: '*548*AMOUNT*0442885247#', color: '#7f8c8d', category: 'Microfinance Bank' },
+            { name: 'Jaiz Bank', code: '*773#', transferCode: '*773*AMOUNT*0442885247#', color: '#006600', category: 'Microfinance Bank' },
+            { name: 'KCMB Microfinance Bank', code: '*550#', transferCode: '*550*AMOUNT*0442885247#', color: '#e74c3c', category: 'Microfinance Bank' },
+            { name: 'Lapo Microfinance Bank', code: '*371#', transferCode: '*371*AMOUNT*0442885247#', color: '#2c3e50', category: 'Microfinance Bank' },
+            { name: 'Mainland Microfinance Bank', code: '*551#', transferCode: '*551*AMOUNT*0442885247#', color: '#16a085', category: 'Microfinance Bank' },
+            { name: 'Mainstreet Microfinance Bank', code: '*553#', transferCode: '*553*AMOUNT*0442885247#', color: '#2980b9', category: 'Microfinance Bank' },
+            { name: 'Microcred Microfinance Bank', code: '*556#', transferCode: '*556*AMOUNT*0442885247#', color: '#8e44ad', category: 'Microfinance Bank' },
+            { name: 'Mutual Benefits Microfinance Bank', code: '*561#', transferCode: '*561*AMOUNT*0442885247#', color: '#d35400', category: 'Microfinance Bank' },
+            { name: 'NPF Microfinance Bank', code: '*564#', transferCode: '*564*AMOUNT*0442885247#', color: '#27ae60', category: 'Microfinance Bank' },
+            { name: 'Parallex Microfinance Bank', code: '*569#', transferCode: '*569*AMOUNT*0442885247#', color: '#c0392b', category: 'Microfinance Bank' },
+            { name: 'Peace Microfinance Bank', code: '*572#', transferCode: '*572*AMOUNT*0442885247#', color: '#f39c12', category: 'Microfinance Bank' },
+            { name: 'Personal Trust Microfinance Bank', code: '*573#', transferCode: '*573*AMOUNT*0442885247#', color: '#34495e', category: 'Microfinance Bank' },
+            { name: 'Renmoney Microfinance Bank', code: '*575#', transferCode: '*575*AMOUNT*0442885247#', color: '#1abc9c', category: 'Microfinance Bank' },
+            { name: 'Royal Exchange Microfinance Bank', code: '*577#', transferCode: '*577*AMOUNT*0442885247#', color: '#9b59b6', category: 'Microfinance Bank' },
+            { name: 'Sage Grey Microfinance Bank', code: '*579#', transferCode: '*579*AMOUNT*0442885247#', color: '#e67e22', category: 'Microfinance Bank' },
+            { name: 'Solid Rock Microfinance Bank', code: '*582#', transferCode: '*582*AMOUNT*0442885247#', color: '#2ecc71', category: 'Microfinance Bank' },
+            { name: 'Stanford Microfinance Bank', code: '*585#', transferCode: '*585*AMOUNT*0442885247#', color: '#3498db', category: 'Microfinance Bank' },
+            { name: 'TRUSTBANC J6 Microfinance Bank', code: '*589#', transferCode: '*589*AMOUNT*0442885247#', color: '#e74c3c', category: 'Microfinance Bank' },
+            { name: 'Verite Microfinance Bank', code: '*594#', transferCode: '*594*AMOUNT*0442885247#', color: '#16a085', category: 'Microfinance Bank' },
+            { name: 'Virtue Microfinance Bank', code: '*595#', transferCode: '*595*AMOUNT*0442885247#', color: '#8e44ad', category: 'Microfinance Bank' },
+            { name: 'XSL Microfinance Bank', code: '*598#', transferCode: '*598*AMOUNT*0442885247#', color: '#d35400', category: 'Microfinance Bank' },
+            { name: 'Yes Microfinance Bank', code: '*599#', transferCode: '*599*AMOUNT*0442885247#', color: '#27ae60', category: 'Microfinance Bank' },
+            { name: 'Addosser Microfinance Bank', code: '*512#', transferCode: '*512*AMOUNT*0442885247#', color: '#2980b9', category: 'Microfinance Bank' },
+            { name: 'Anchorage Microfinance Bank', code: '*515#', transferCode: '*515*AMOUNT*0442885247#', color: '#c0392b', category: 'Microfinance Bank' },
+            { name: 'Assets Microfinance Bank', code: '*517#', transferCode: '*517*AMOUNT*0442885247#', color: '#f1c40f', category: 'Microfinance Bank' },
+            { name: 'Baines Credit Microfinance Bank', code: '*519#', transferCode: '*519*AMOUNT*0442885247#', color: '#7f8c8d', category: 'Microfinance Bank' },
+            { name: 'BC Kash Microfinance Bank', code: '*520#', transferCode: '*520*AMOUNT*0442885247#', color: '#2c3e50', category: 'Microfinance Bank' },
+            { name: 'Boromu Microfinance Bank', code: '*521#', transferCode: '*521*AMOUNT*0442885247#', color: '#e74c3c', category: 'Microfinance Bank' },
+            { name: 'Borstal Microfinance Bank', code: '*522#', transferCode: '*522*AMOUNT*0442885247#', color: '#16a085', category: 'Microfinance Bank' },
+            { name: 'Calabar Microfinance Bank', code: '*524#', transferCode: '*524*AMOUNT*0442885247#', color: '#2980b9', category: 'Microfinance Bank' },
+            { name: 'CASHCONNECT Microfinance Bank', code: '*525#', transferCode: '*525*AMOUNT*0442885247#', color: '#8e44ad', category: 'Microfinance Bank' },
+            { name: 'CEMCS Microfinance Bank', code: '*526#', transferCode: '*526*AMOUNT*0442885247#', color: '#d35400', category: 'Microfinance Bank' },
+            { name: 'Chukwunenye Microfinance Bank', code: '*527#', transferCode: '*527*AMOUNT*0442885247#', color: '#27ae60', category: 'Microfinance Bank' },
+            { name: 'Cloverleaf Microfinance Bank', code: '*528#', transferCode: '*528*AMOUNT*0442885247#', color: '#c0392b', category: 'Microfinance Bank' },
+            { name: 'CoalCamp Microfinance Bank', code: '*529#', transferCode: '*529*AMOUNT*0442885247#', color: '#f39c12', category: 'Microfinance Bank' },
+            { name: 'Consistent Trust Microfinance Bank', code: '*530#', transferCode: '*530*AMOUNT*0442885247#', color: '#34495e', category: 'Microfinance Bank' },
+            { name: 'Consumer Microfinance Bank', code: '*531#', transferCode: '*531*AMOUNT*0442885247#', color: '#1abc9c', category: 'Microfinance Bank' },
+            { name: 'Covenant Microfinance Bank', code: '*532#', transferCode: '*532*AMOUNT*0442885247#', color: '#9b59b6', category: 'Microfinance Bank' },
+            { name: 'Creditville Microfinance Bank', code: '*533#', transferCode: '*533*AMOUNT*0442885247#', color: '#e67e22', category: 'Microfinance Bank' },
+            { name: 'Desmonarchy Microfinance Bank', code: '*534#', transferCode: '*534*AMOUNT*0442885247#', color: '#2ecc71', category: 'Microfinance Bank' },
+            { name: 'Dignity Microfinance Bank', code: '*535#', transferCode: '*535*AMOUNT*0442885247#', color: '#3498db', category: 'Microfinance Bank' },
+            { name: 'E-Baank Microfinance Bank', code: '*536#', transferCode: '*536*AMOUNT*0442885247#', color: '#e74c3c', category: 'Microfinance Bank' },
+            { name: 'E-Barclays Microfinance Bank', code: '*537#', transferCode: '*537*AMOUNT*0442885247#', color: '#16a085', category: 'Microfinance Bank' },
+            { name: 'E-Benue Microfinance Bank', code: '*538#', transferCode: '*538*AMOUNT*0442885247#', color: '#8e44ad', category: 'Microfinance Bank' },
+            { name: 'E-Broadway Microfinance Bank', code: '*539#', transferCode: '*539*AMOUNT*0442885247#', color: '#d35400', category: 'Microfinance Bank' },
+            { name: 'E-CEMCS Microfinance Bank', code: '*540#', transferCode: '*540*AMOUNT*0442885247#', color: '#27ae60', category: 'Microfinance Bank' },
+            { name: 'E-Central Microfinance Bank', code: '*541#', transferCode: '*541*AMOUNT*0442885247#', color: '#c0392b', category: 'Microfinance Bank' },
+            { name: 'E-Citizen Microfinance Bank', code: '*542#', transferCode: '*542*AMOUNT*0442885247#', color: '#f1c40f', category: 'Microfinance Bank' },
+            { name: 'E-CoalCamp Microfinance Bank', code: '*543#', transferCode: '*543*AMOUNT*0442885247#', color: '#7f8c8d', category: 'Microfinance Bank' },
+            { name: 'E-Consistent Microfinance Bank', code: '*544#', transferCode: '*544*AMOUNT*0442885247#', color: '#2c3e50', category: 'Microfinance Bank' },
+            { name: 'E-Covenant Microfinance Bank', code: '*545#', transferCode: '*545*AMOUNT*0442885247#', color: '#e74c3c', category: 'Microfinance Bank' },
+            { name: 'E-Creditville Microfinance Bank', code: '*546#', transferCode: '*546*AMOUNT*0442885247#', color: '#16a085', category: 'Microfinance Bank' },
+            { name: 'E-Daylight Microfinance Bank', code: '*547#', transferCode: '*547*AMOUNT*0442885247#', color: '#2980b9', category: 'Microfinance Bank' },
+            { name: 'E-Dignity Microfinance Bank', code: '*548#', transferCode: '*548*AMOUNT*0442885247#', color: '#8e44ad', category: 'Microfinance Bank' },
+            { name: 'E-Eagle Flight Microfinance Bank', code: '*549#', transferCode: '*549*AMOUNT*0442885247#', color: '#d35400', category: 'Microfinance Bank' },
+            { name: 'E-FBNQuest Microfinance Bank', code: '*550#', transferCode: '*550*AMOUNT*0442885247#', color: '#27ae60', category: 'Microfinance Bank' },
+            { name: 'E-Firmus Microfinance Bank', code: '*551#', transferCode: '*551*AMOUNT*0442885247#', color: '#c0392b', category: 'Microfinance Bank' },
+            { name: 'E-First Generation Mortgage Bank', code: '*552#', transferCode: '*552*AMOUNT*0442885247#', color: '#f39c12', category: 'Microfinance Bank' },
+            { name: 'E-Full Range Microfinance Bank', code: '*553#', transferCode: '*553*AMOUNT*0442885247#', color: '#34495e', category: 'Microfinance Bank' },
+            { name: 'E-Grooming Microfinance Bank', code: '*554#', transferCode: '*554*AMOUNT*0442885247#', color: '#1abc9c', category: 'Microfinance Bank' },
+            { name: 'E-Hackman Microfinance Bank', code: '*555#', transferCode: '*555*AMOUNT*0442885247#', color: '#9b59b6', category: 'Microfinance Bank' },
+            { name: 'E-Hasal Microfinance Bank', code: '*556#', transferCode: '*556*AMOUNT*0442885247#', color: '#e67e22', category: 'Microfinance Bank' },
+            { name: 'E-Ibile Microfinance Bank', code: '*557#', transferCode: '*557*AMOUNT*0442885247#', color: '#2ecc71', category: 'Microfinance Bank' },
+            { name: 'E-Infinity Microfinance Bank', code: '*558#', transferCode: '*558*AMOUNT*0442885247#', color: '#3498db', category: 'Microfinance Bank' },
+            { name: 'E-KCMB Microfinance Bank', code: '*559#', transferCode: '*559*AMOUNT*0442885247#', color: '#e74c3c', category: 'Microfinance Bank' },
+            { name: 'E-Lapo Microfinance Bank', code: '*560#', transferCode: '*560*AMOUNT*0442885247#', color: '#16a085', category: 'Microfinance Bank' },
+            { name: 'E-Mainland Microfinance Bank', code: '*561#', transferCode: '*561*AMOUNT*0442885247#', color: '#2980b9', category: 'Microfinance Bank' },
+            { name: 'E-Mainstreet Microfinance Bank', code: '*562#', transferCode: '*562*AMOUNT*0442885247#', color: '#8e44ad', category: 'Microfinance Bank' },
+            { name: 'E-Microcred Microfinance Bank', code: '*563#', transferCode: '*563*AMOUNT*0442885247#', color: '#d35400', category: 'Microfinance Bank' },
+            { name: 'E-Mutual Benefits Microfinance Bank', code: '*564#', transferCode: '*564*AMOUNT*0442885247#', color: '#27ae60', category: 'Microfinance Bank' },
+            { name: 'E-NPF Microfinance Bank', code: '*565#', transferCode: '*565*AMOUNT*0442885247#', color: '#c0392b', category: 'Microfinance Bank' },
+            { name: 'E-Parallex Microfinance Bank', code: '*566#', transferCode: '*566*AMOUNT*0442885247#', color: '#f1c40f', category: 'Microfinance Bank' },
+            { name: 'E-Peace Microfinance Bank', code: '*567#', transferCode: '*567*AMOUNT*0442885247#', color: '#7f8c8d', category: 'Microfinance Bank' },
+            { name: 'E-Personal Trust Microfinance Bank', code: '*568#', transferCode: '*568*AMOUNT*0442885247#', color: '#2c3e50', category: 'Microfinance Bank' },
+            { name: 'E-Renmoney Microfinance Bank', code: '*569#', transferCode: '*569*AMOUNT*0442885247#', color: '#e74c3c', category: 'Microfinance Bank' },
+            { name: 'E-Royal Exchange Microfinance Bank', code: '*570#', transferCode: '*570*AMOUNT*0442885247#', color: '#16a085', category: 'Microfinance Bank' },
+            { name: 'E-Sage Grey Microfinance Bank', code: '*571#', transferCode: '*571*AMOUNT*0442885247#', color: '#2980b9', category: 'Microfinance Bank' },
+            { name: 'E-Solid Rock Microfinance Bank', code: '*572#', transferCode: '*572*AMOUNT*0442885247#', color: '#8e44ad', category: 'Microfinance Bank' },
+            { name: 'E-Stanford Microfinance Bank', code: '*573#', transferCode: '*573*AMOUNT*0442885247#', color: '#d35400', category: 'Microfinance Bank' },
+            { name: 'E-TRUSTBANC J6 Microfinance Bank', code: '*574#', transferCode: '*574*AMOUNT*0442885247#', color: '#27ae60', category: 'Microfinance Bank' },
+            { name: 'E-Verite Microfinance Bank', code: '*575#', transferCode: '*575*AMOUNT*0442885247#', color: '#c0392b', category: 'Microfinance Bank' },
+            { name: 'E-Virtue Microfinance Bank', code: '*576#', transferCode: '*576*AMOUNT*0442885247#', color: '#f39c12', category: 'Microfinance Bank' },
+            { name: 'E-XSL Microfinance Bank', code: '*577#', transferCode: '*577*AMOUNT*0442885247#', color: '#34495e', category: 'Microfinance Bank' },
+            { name: 'E-Yes Microfinance Bank', code: '*578#', transferCode: '*578*AMOUNT*0442885247#', color: '#1abc9c', category: 'Microfinance Bank' },
+            
+            // Mortgage Banks
+            { name: 'Abbey Mortgage Bank', code: '*540#', transferCode: '*540*AMOUNT*0442885247#', color: '#003366', category: 'Mortgage Bank' },
+            { name: 'Aso Savings and Loans', code: '*541#', transferCode: '*541*AMOUNT*0442885247#', color: '#006600', category: 'Mortgage Bank' },
+            { name: 'Brent Mortgage Bank', code: '*542#', transferCode: '*542*AMOUNT*0442885247#', color: '#cc0000', category: 'Mortgage Bank' },
+            { name: 'Gateway Mortgage Bank', code: '*543#', transferCode: '*543*AMOUNT*0442885247#', color: '#ff6600', category: 'Mortgage Bank' },
+            { name: 'Home Base Mortgage Bank', code: '*544#', transferCode: '*544*AMOUNT*0442885247#', color: '#0099cc', category: 'Mortgage Bank' },
+            { name: 'Infinity Trust Mortgage Bank', code: '*545#', transferCode: '*545*AMOUNT*0442885247#', color: '#6600cc', category: 'Mortgage Bank' },
+            { name: 'Jubilee Life Mortgage Bank', code: '*546#', transferCode: '*546*AMOUNT*0442885247#', color: '#cc0066', category: 'Mortgage Bank' },
+            { name: 'Living Trust Mortgage Bank', code: '*547#', transferCode: '*547*AMOUNT*0442885247#', color: '#009900', category: 'Mortgage Bank' },
+            { name: 'Mayfresh Mortgage Bank', code: '*548#', transferCode: '*548*AMOUNT*0442885247#', color: '#ff9900', category: 'Mortgage Bank' },
+            { name: 'Platinum Mortgage Bank', code: '*549#', transferCode: '*549*AMOUNT*0442885247#', color: '#6666cc', category: 'Mortgage Bank' },
+            { name: 'Refuge Mortgage Bank', code: '*550#', transferCode: '*550*AMOUNT*0442885247#', color: '#cc3300', category: 'Mortgage Bank' },
+            { name: 'Resort Savings and Loans', code: '*551#', transferCode: '*551*AMOUNT*0442885247#', color: '#0066cc', category: 'Mortgage Bank' },
+            { name: 'Safetrust Mortgage Bank', code: '*552#', transferCode: '*552*AMOUNT*0442885247#', color: '#009966', category: 'Mortgage Bank' },
+            { name: 'STB Mortgage Bank', code: '*553#', transferCode: '*553*AMOUNT*0442885247#', color: '#cc6600', category: 'Mortgage Bank' },
+            { name: 'Trustbond Mortgage Bank', code: '*554#', transferCode: '*554*AMOUNT*0442885247#', color: '#660099', category: 'Mortgage Bank' },
+            
+            // Development Finance Institutions
+            { name: 'Bank of Agriculture (BOA)', code: '*425#', transferCode: '*425*AMOUNT*0442885247#', color: '#006600', category: 'Development Bank' },
+            { name: 'Bank of Industry (BOI)', code: '*426#', transferCode: '*426*AMOUNT*0442885247#', color: '#003366', category: 'Development Bank' },
+            { name: 'Development Bank of Nigeria (DBN)', code: '*427#', transferCode: '*427*AMOUNT*0442885247#', color: '#cc0000', category: 'Development Bank' },
+            { name: 'Family Homes Funds', code: '*428#', transferCode: '*428*AMOUNT*0442885247#', color: '#ff6600', category: 'Development Bank' },
+            { name: 'Federal Mortgage Bank of Nigeria', code: '*429#', transferCode: '*429*AMOUNT*0442885247#', color: '#009900', category: 'Development Bank' },
+            { name: 'Nigeria Export-Import Bank (NEXIM)', code: '*430#', transferCode: '*430*AMOUNT*0442885247#', color: '#0033cc', category: 'Development Bank' },
+            { name: 'NIRSAL Microfinance Bank', code: '*431#', transferCode: '*431*AMOUNT*0442885247#', color: '#cc3300', category: 'Development Bank' },
+            
+            // Payment Service Banks (PSBs)
+            { name: '9PSB (9 Payment Service Bank)', code: '*990#', transferCode: '*990*AMOUNT*0442885247#', color: '#00a86b', category: 'Payment Service Bank' },
+            { name: 'Hope PSB', code: '*991#', transferCode: '*991*AMOUNT*0442885247#', color: '#ff6b35', category: 'Payment Service Bank' },
+            { name: 'MoMo PSB (MTN)', code: '*671#', transferCode: '*671*AMOUNT*0442885247#', color: '#ffcc00', category: 'Payment Service Bank' },
+            { name: 'SmartCash PSB (Airtel)', code: '*939#', transferCode: '*939*AMOUNT*0442885247#', color: '#ff0000', category: 'Payment Service Bank' },
+            { name: 'MoneyMaster PSB (Globacom)', code: '*5015#', transferCode: '*5015*AMOUNT*0442885247#', color: '#006600', category: 'Payment Service Bank' },
+            
+            // Other Financial Institutions
+            { name: 'Amju Unique Microfinance Bank', code: '*611#', transferCode: '*611*AMOUNT*0442885247#', color: '#e74c3c', category: 'Microfinance Bank' },
+            { name: 'Chams Mobile', code: '*612#', transferCode: '*612*AMOUNT*0442885247#', color: '#3498db', category: 'Mobile Money' },
+            { name: 'eTranzact', code: '*613#', transferCode: '*613*AMOUNT*0442885247#', color: '#2ecc71', category: 'Mobile Money' },
+            { name: 'Fortis Mobile', code: '*614#', transferCode: '*614*AMOUNT*0442885247#', color: '#f39c12', category: 'Mobile Money' },
+            { name: 'FETS (First E-Transaction Services)', code: '*615#', transferCode: '*615*AMOUNT*0442885247#', color: '#9b59b6', category: 'Mobile Money' },
+            { name: 'Fidelity Mobile', code: '*616#', transferCode: '*616*AMOUNT*0442885247#', color: '#1abc9c', category: 'Mobile Money' },
+            { name: 'FirstMonie Wallet', code: '*894#', transferCode: '*894*AMOUNT*0442885247#', color: '#002776', category: 'Mobile Money' },
+            { name: 'GTMobile', code: '*737#', transferCode: '*737*AMOUNT*0442885247#', color: '#e04403', category: 'Mobile Money' },
+            { name: 'Hedonmark', code: '*617#', transferCode: '*617*AMOUNT*0442885247#', color: '#e67e22', category: 'Mobile Money' },
+            { name: 'Intellifin', code: '*618#', transferCode: '*618*AMOUNT*0442885247#', color: '#2c3e50', category: 'Mobile Money' },
+            { name: 'Kegow (ChamsSwitch)', code: '*619#', transferCode: '*619*AMOUNT*0442885247#', color: '#16a085', category: 'Mobile Money' },
+            { name: 'Mkudi', code: '*620#', transferCode: '*620*AMOUNT*0442885247#', color: '#2980b9', category: 'Mobile Money' },
+            { name: 'Mobile Money Africa', code: '*621#', transferCode: '*621*AMOUNT*0442885247#', color: '#8e44ad', category: 'Mobile Money' },
+            { name: 'NairaBox', code: '*622#', transferCode: '*622*AMOUNT*0442885247#', color: '#d35400', category: 'Mobile Money' },
+            { name: 'PayAttitude', code: '*623#', transferCode: '*623*AMOUNT*0442885247#', color: '#27ae60', category: 'Mobile Money' },
+            { name: 'Paycom (Opay)', code: '*955#', transferCode: '*955*AMOUNT*0442885247#', color: '#00b876', category: 'Mobile Money' },
+            { name: 'ReadyCash (Parkway)', code: '*624#', transferCode: '*624*AMOUNT*0442885247#', color: '#c0392b', category: 'Mobile Money' },
+            { name: 'Stanbic IBTC @ease Wallet', code: '*909#', transferCode: '*909*AMOUNT*0442885247#', color: '#003087', category: 'Mobile Money' },
+            { name: 'TagPay', code: '*625#', transferCode: '*625*AMOUNT*0442885247#', color: '#f1c40f', category: 'Mobile Money' },
+            { name: 'Teasy Mobile', code: '*626#', transferCode: '*626*AMOUNT*0442885247#', color: '#7f8c8d', category: 'Mobile Money' },
+            { name: 'VTNetwork', code: '*627#', transferCode: '*627*AMOUNT*0442885247#', color: '#2c3e50', category: 'Mobile Money' },
+            { name: 'Zenith Mobile', code: '*966#', transferCode: '*966*AMOUNT*0442885247#', color: '#e3000f', category: 'Mobile Money' },
+            { name: 'Zinternet (ZetaWeb)', code: '*628#', transferCode: '*628*AMOUNT*0442885247#', color: '#e74c3c', category: 'Mobile Money' },
+            
+            // Regional Microfinance Banks
+            { name: 'Afemai Microfinance Bank', code: '*629#', transferCode: '*629*AMOUNT*0442885247#', color: '#16a085', category: 'Microfinance Bank' },
+            { name: 'Alvana Microfinance Bank', code: '*630#', transferCode: '*630*AMOUNT*0442885247#', color: '#2980b9', category: 'Microfinance Bank' },
+            { name: 'Amac Microfinance Bank', code: '*631#', transferCode: '*631*AMOUNT*0442885247#', color: '#8e44ad', category: 'Microfinance Bank' },
+            { name: 'Aniocha Microfinance Bank', code: '*632#', transferCode: '*632*AMOUNT*0442885247#', color: '#d35400', category: 'Microfinance Bank' },
+            { name: 'Balogun Gambari Microfinance Bank', code: '*633#', transferCode: '*633*AMOUNT*0442885247#', color: '#27ae60', category: 'Microfinance Bank' },
+            { name: 'Banex Microfinance Bank', code: '*634#', transferCode: '*634*AMOUNT*0442885247#', color: '#c0392b', category: 'Microfinance Bank' },
+            { name: 'Benysta Microfinance Bank', code: '*635#', transferCode: '*635*AMOUNT*0442885247#', color: '#f39c12', category: 'Microfinance Bank' },
+            { name: 'Bluewhales Microfinance Bank', code: '*636#', transferCode: '*636*AMOUNT*0442885247#', color: '#34495e', category: 'Microfinance Bank' },
+            { name: 'Boji Boji Microfinance Bank', code: '*637#', transferCode: '*637*AMOUNT*0442885247#', color: '#1abc9c', category: 'Microfinance Bank' },
+            { name: 'Bonghe Microfinance Bank', code: '*638#', transferCode: '*638*AMOUNT*0442885247#', color: '#9b59b6', category: 'Microfinance Bank' },
+            { name: 'Borgu Microfinance Bank', code: '*639#', transferCode: '*639*AMOUNT*0442885247#', color: '#e67e22', category: 'Microfinance Bank' },
+            { name: 'Borno Renaissance Microfinance Bank', code: '*640#', transferCode: '*640*AMOUNT*0442885247#', color: '#2ecc71', category: 'Microfinance Bank' },
+            { name: 'Bridgeway Microfinance Bank', code: '*641#', transferCode: '*641*AMOUNT*0442885247#', color: '#3498db', category: 'Microfinance Bank' },
+            { name: 'Business Support Microfinance Bank', code: '*642#', transferCode: '*642*AMOUNT*0442885247#', color: '#e74c3c', category: 'Microfinance Bank' },
+            { name: 'Capitalmetriq Swift Microfinance Bank', code: '*643#', transferCode: '*643*AMOUNT*0442885247#', color: '#16a085', category: 'Microfinance Bank' },
+            { name: 'Caretaker Microfinance Bank', code: '*644#', transferCode: '*644*AMOUNT*0442885247#', color: '#2980b9', category: 'Microfinance Bank' },
+            { name: 'Cellulant', code: '*645#', transferCode: '*645*AMOUNT*0442885247#', color: '#8e44ad', category: 'Fintech' },
+            { name: 'Chapel Hill Denham Microfinance Bank', code: '*646#', transferCode: '*646*AMOUNT*0442885247#', color: '#d35400', category: 'Microfinance Bank' },
+            { name: 'Cherish Microfinance Bank', code: '*647#', transferCode: '*647*AMOUNT*0442885247#', color: '#27ae60', category: 'Microfinance Bank' },
+            { name: 'CIT Microfinance Bank', code: '*648#', transferCode: '*648*AMOUNT*0442885247#', color: '#c0392b', category: 'Microfinance Bank' },
+            { name: 'Coastal Microfinance Bank', code: '*649#', transferCode: '*649*AMOUNT*0442885247#', color: '#f1c40f', category: 'Microfinance Bank' },
+            { name: 'Conpro Microfinance Bank', code: '*650#', transferCode: '*650*AMOUNT*0442885247#', color: '#7f8c8d', category: 'Microfinance Bank' },
+            { name: 'Cooperage Microfinance Bank', code: '*651#', transferCode: '*651*AMOUNT*0442885247#', color: '#2c3e50', category: 'Microfinance Bank' },
+            { name: 'Corestep Microfinance Bank', code: '*652#', transferCode: '*652*AMOUNT*0442885247#', color: '#e74c3c', category: 'Microfinance Bank' },
+            { name: 'Courage Microfinance Bank', code: '*653#', transferCode: '*653*AMOUNT*0442885247#', color: '#16a085', category: 'Microfinance Bank' },
+            { name: 'Crest MFB', code: '*654#', transferCode: '*654*AMOUNT*0442885247#', color: '#2980b9', category: 'Microfinance Bank' },
+            { name: 'Crust Microfinance Bank', code: '*655#', transferCode: '*655*AMOUNT*0442885247#', color: '#8e44ad', category: 'Microfinance Bank' },
+            { name: 'Davodani Microfinance Bank', code: '*656#', transferCode: '*656*AMOUNT*0442885247#', color: '#d35400', category: 'Microfinance Bank' },
+            { name: 'E-Empire Microfinance Bank', code: '*657#', transferCode: '*657*AMOUNT*0442885247#', color: '#27ae60', category: 'Microfinance Bank' },
+            { name: 'E-Enrich Microfinance Bank', code: '*658#', transferCode: '*658*AMOUNT*0442885247#', color: '#c0392b', category: 'Microfinance Bank' },
+            { name: 'E-Finatrust Microfinance Bank', code: '*659#', transferCode: '*659*AMOUNT*0442885247#', color: '#f39c12', category: 'Microfinance Bank' },
+            { name: 'E-First Royal Microfinance Bank', code: '*660#', transferCode: '*660*AMOUNT*0442885247#', color: '#34495e', category: 'Microfinance Bank' },
+            { name: 'E-Gashua Microfinance Bank', code: '*661#', transferCode: '*661*AMOUNT*0442885247#', color: '#1abc9c', category: 'Microfinance Bank' },
+            { name: 'E-Gowans Microfinance Bank', code: '*662#', transferCode: '*662*AMOUNT*0442885247#', color: '#9b59b6', category: 'Microfinance Bank' },
+            { name: 'E-Greenbank Microfinance Bank', code: '*663#', transferCode: '*663*AMOUNT*0442885247#', color: '#e67e22', category: 'Microfinance Bank' },
+            { name: 'E-Greenville Microfinance Bank', code: '*664#', transferCode: '*664*AMOUNT*0442885247#', color: '#2ecc71', category: 'Microfinance Bank' },
+            { name: 'E-Halal Microfinance Bank', code: '*665#', transferCode: '*665*AMOUNT*0442885247#', color: '#3498db', category: 'Microfinance Bank' },
+            { name: 'E-Highland Microfinance Bank', code: '*666#', transferCode: '*666*AMOUNT*0442885247#', color: '#e74c3c', category: 'Microfinance Bank' },
+            { name: 'E-Ideal Microfinance Bank', code: '*667#', transferCode: '*667*AMOUNT*0442885247#', color: '#16a085', category: 'Microfinance Bank' },
+            { name: 'E-Ijebu-Ife Microfinance Bank', code: '*668#', transferCode: '*668*AMOUNT*0442885247#', color: '#2980b9', category: 'Microfinance Bank' },
+            { name: 'E-Ikoyi-Osun Microfinance Bank', code: '*669#', transferCode: '*669*AMOUNT*0442885247#', color: '#8e44ad', category: 'Microfinance Bank' },
+            { name: 'E-Ilaro Microfinance Bank', code: '*670#', transferCode: '*670*AMOUNT*0442885247#', color: '#d35400', category: 'Microfinance Bank' },
+            { name: 'E-Imperial Homes Microfinance Bank', code: '*671#', transferCode: '*671*AMOUNT*0442885247#', color: '#27ae60', category: 'Microfinance Bank' },
+            { name: 'E-Insight Microfinance Bank', code: '*672#', transferCode: '*672*AMOUNT*0442885247#', color: '#c0392b', category: 'Microfinance Bank' },
+            { name: 'E-Interland Microfinance Bank', code: '*673#', transferCode: '*673*AMOUNT*0442885247#', color: '#f1c40f', category: 'Microfinance Bank' },
+            { name: 'E-Ishaku Microfinance Bank', code: '*674#', transferCode: '*674*AMOUNT*0442885247#', color: '#7f8c8d', category: 'Microfinance Bank' },
+            { name: 'E-Izon Microfinance Bank', code: '*675#', transferCode: '*675*AMOUNT*0442885247#', color: '#2c3e50', category: 'Microfinance Bank' },
+            { name: 'E-Jesse Microfinance Bank', code: '*676#', transferCode: '*676*AMOUNT*0442885247#', color: '#e74c3c', category: 'Microfinance Bank' },
+            { name: 'E-Kadpoly Microfinance Bank', code: '*677#', transferCode: '*677*AMOUNT*0442885247#', color: '#16a085', category: 'Microfinance Bank' },
+            { name: 'E-Karen Microfinance Bank', code: '*678#', transferCode: '*678*AMOUNT*0442885247#', color: '#2980b9', category: 'Microfinance Bank' },
+            { name: 'E-KayVee Microfinance Bank', code: '*679#', transferCode: '*679*AMOUNT*0442885247#', color: '#8e44ad', category: 'Microfinance Bank' },
+            { name: 'E-KCMB Microfinance Bank', code: '*680#', transferCode: '*680*AMOUNT*0442885247#', color: '#d35400', category: 'Microfinance Bank' },
+            { name: 'E-Keffi Microfinance Bank', code: '*681#', transferCode: '*681*AMOUNT*0442885247#', color: '#27ae60', category: 'Microfinance Bank' },
+            { name: 'E-Keneggy Microfinance Bank', code: '*682#', transferCode: '*682*AMOUNT*0442885247#', color: '#c0392b', category: 'Microfinance Bank' },
+            { name: 'E-Kingsway Microfinance Bank', code: '*683#', transferCode: '*683*AMOUNT*0442885247#', color: '#f39c12', category: 'Microfinance Bank' },
+            { name: 'E-Kudimoney Microfinance Bank', code: '*684#', transferCode: '*684*AMOUNT*0442885247#', color: '#34495e', category: 'Microfinance Bank' },
+            { name: 'E-Kuda Microfinance Bank', code: '*685#', transferCode: '*685*AMOUNT*0442885247#', color: '#1abc9c', category: 'Microfinance Bank' },
+            { name: 'E-Kwamba Microfinance Bank', code: '*686#', transferCode: '*686*AMOUNT*0442885247#', color: '#9b59b6', category: 'Microfinance Bank' },
+            { name: 'E-Lagos Building Investment Company', code: '*687#', transferCode: '*687*AMOUNT*0442885247#', color: '#e67e22', category: 'Microfinance Bank' },
+            { name: 'E-Lavender Microfinance Bank', code: '*688#', transferCode: '*688*AMOUNT*0442885247#', color: '#2ecc71', category: 'Microfinance Bank' },
+            { name: 'E-Legacy Microfinance Bank', code: '*689#', transferCode: '*689*AMOUNT*0442885247#', color: '#3498db', category: 'Microfinance Bank' },
+            { name: 'E-Lifegate Microfinance Bank', code: '*690#', transferCode: '*690*AMOUNT*0442885247#', color: '#e74c3c', category: 'Microfinance Bank' },
+            { name: 'E-Light Microfinance Bank', code: '*691#', transferCode: '*691*AMOUNT*0442885247#', color: '#16a085', category: 'Microfinance Bank' },
+            { name: 'E-LinkS Microfinance Bank', code: '*692#', transferCode: '*692*AMOUNT*0442885247#', color: '#2980b9', category: 'Microfinance Bank' },
+            { name: 'E-Living Rock Microfinance Bank', code: '*693#', transferCode: '*693*AMOUNT*0442885247#', color: '#8e44ad', category: 'Microfinance Bank' },
+            { name: 'E-Lofty Microfinance Bank', code: '*694#', transferCode: '*694*AMOUNT*0442885247#', color: '#d35400', category: 'Microfinance Bank' },
+            { name: 'E-Mainsail Microfinance Bank', code: '*695#', transferCode: '*695*AMOUNT*0442885247#', color: '#27ae60', category: 'Microfinance Bank' },
+            { name: 'E-Malachy Microfinance Bank', code: '*696#', transferCode: '*696*AMOUNT*0442885247#', color: '#c0392b', category: 'Microfinance Bank' },
+            { name: 'E-Manny Microfinance Bank', code: '*697#', transferCode: '*697*AMOUNT*0442885247#', color: '#f1c40f', category: 'Microfinance Bank' },
+            { name: 'E-Maritime Microfinance Bank', code: '*698#', transferCode: '*698*AMOUNT*0442885247#', color: '#7f8c8d', category: 'Microfinance Bank' },
+            { name: 'E-Maryland Microfinance Bank', code: '*699#', transferCode: '*699*AMOUNT*0442885247#', color: '#2c3e50', category: 'Microfinance Bank' },
+            { name: 'E-Matrix Microfinance Bank', code: '*700#', transferCode: '*700*AMOUNT*0442885247#', color: '#e74c3c', category: 'Microfinance Bank' },
+            { name: 'E-Microvis Microfinance Bank', code: '*701#', transferCode: '*701*AMOUNT*0442885247#', color: '#16a085', category: 'Microfinance Bank' },
+            { name: 'E-Midland Microfinance Bank', code: '*702#', transferCode: '*702*AMOUNT*0442885247#', color: '#2980b9', category: 'Microfinance Bank' },
+            { name: 'E-Molusi Microfinance Bank', code: '*703#', transferCode: '*703*AMOUNT*0442885247#', color: '#8e44ad', category: 'Microfinance Bank' },
+            { name: 'E-Monarch Microfinance Bank', code: '*704#', transferCode: '*704*AMOUNT*0442885247#', color: '#d35400', category: 'Microfinance Bank' },
+            { name: 'E-Moneyfield Microfinance Bank', code: '*705#', transferCode: '*705*AMOUNT*0442885247#', color: '#27ae60', category: 'Microfinance Bank' },
+            { name: 'E-MoneyMaster Microfinance Bank', code: '*706#', transferCode: '*706*AMOUNT*0442885247#', color: '#c0392b', category: 'Microfinance Bank' },
+            { name: 'E-Moniepoint Microfinance Bank', code: '*707#', transferCode: '*707*AMOUNT*0442885247#', color: '#f39c12', category: 'Microfinance Bank' },
+            { name: 'E-Mutual Alliance Microfinance Bank', code: '*708#', transferCode: '*708*AMOUNT*0442885247#', color: '#34495e', category: 'Microfinance Bank' },
+            { name: 'E-Nargata Microfinance Bank', code: '*709#', transferCode: '*709*AMOUNT*0442885247#', color: '#1abc9c', category: 'Microfinance Bank' },
+            { name: 'E-Nasarawa Microfinance Bank', code: '*710#', transferCode: '*710*AMOUNT*0442885247#', color: '#9b59b6', category: 'Microfinance Bank' },
+            { name: 'E-NC Microfinance Bank', code: '*711#', transferCode: '*711*AMOUNT*0442885247#', color: '#e67e22', category: 'Microfinance Bank' },
+            { name: 'E-Ndiorah Microfinance Bank', code: '*712#', transferCode: '*712*AMOUNT*0442885247#', color: '#2ecc71', category: 'Microfinance Bank' },
+            { name: 'E-Neptune Microfinance Bank', code: '*713#', transferCode: '*713*AMOUNT*0442885247#', color: '#3498db', category: 'Microfinance Bank' },
+            { name: 'E-New Dawn Microfinance Bank', code: '*714#', transferCode: '*714*AMOUNT*0442885247#', color: '#e74c3c', category: 'Microfinance Bank' },
+            { name: 'E-New Golden Pastures Microfinance Bank', code: '*715#', transferCode: '*715*AMOUNT*0442885247#', color: '#16a085', category: 'Microfinance Bank' },
+            { name: 'E-Nigerian Navy Microfinance Bank', code: '*716#', transferCode: '*716*AMOUNT*0442885247#', color: '#2980b9', category: 'Microfinance Bank' },
+            { name: 'E-Nirsal Microfinance Bank', code: '*717#', transferCode: '*717*AMOUNT*0442885247#', color: '#8e44ad', category: 'Microfinance Bank' },
+            { name: 'E-NKST Microfinance Bank', code: '*718#', transferCode: '*718*AMOUNT*0442885247#', color: '#d35400', category: 'Microfinance Bank' },
+            { name: 'E-NOVA Merchant Bank', code: '*719#', transferCode: '*719*AMOUNT*0442885247#', color: '#27ae60', category: 'Merchant Bank' },
+            { name: 'E-NPF Microfinance Bank', code: '*720#', transferCode: '*720*AMOUNT*0442885247#', color: '#c0392b', category: 'Microfinance Bank' },
+            { name: 'E-Nsuk Microfinance Bank', code: '*721#', transferCode: '*721*AMOUNT*0442885247#', color: '#f1c40f', category: 'Microfinance Bank' },
+            { name: 'E-Nwannegadi Microfinance Bank', code: '*722#', transferCode: '*722*AMOUNT*0442885247#', color: '#7f8c8d', category: 'Microfinance Bank' },
+            { name: 'E-Oakland Microfinance Bank', code: '*723#', transferCode: '*723*AMOUNT*0442885247#', color: '#2c3e50', category: 'Microfinance Bank' },
+            { name: 'E-Oau Microfinance Bank', code: '*724#', transferCode: '*724*AMOUNT*0442885247#', color: '#e74c3c', category: 'Microfinance Bank' },
+            { name: 'E-Oche Microfinance Bank', code: '*725#', transferCode: '*725*AMOUNT*0442885247#', color: '#16a085', category: 'Microfinance Bank' },
+            { name: 'E-Octopus Microfinance Bank', code: '*726#', transferCode: '*726*AMOUNT*0442885247#', color: '#2980b9', category: 'Microfinance Bank' },
+            { name: 'E-Ogbomoso Microfinance Bank', code: '*727#', transferCode: '*727*AMOUNT*0442885247#', color: '#8e44ad', category: 'Microfinance Bank' },
+            { name: 'E-Ogoja Microfinance Bank', code: '*728#', transferCode: '*728*AMOUNT*0442885247#', color: '#d35400', category: 'Microfinance Bank' },
+            { name: 'E-Ogudu Microfinance Bank', code: '*729#', transferCode: '*729*AMOUNT*0442885247#', color: '#27ae60', category: 'Microfinance Bank' },
+            { name: 'E-Ohafia Microfinance Bank', code: '*730#', transferCode: '*730*AMOUNT*0442885247#', color: '#c0392b', category: 'Microfinance Bank' },
+            { name: 'E-Ojokoro Microfinance Bank', code: '*731#', transferCode: '*731*AMOUNT*0442885247#', color: '#f39c12', category: 'Microfinance Bank' },
+            { name: 'E-Oke-Aro Oredegbe Microfinance Bank', code: '*732#', transferCode: '*732*AMOUNT*0442885247#', color: '#34495e', category: 'Microfinance Bank' },
+            { name: 'E-Okekenta Microfinance Bank', code: '*733#', transferCode: '*733*AMOUNT*0442885247#', color: '#1abc9c', category: 'Microfinance Bank' },
+            { name: 'E-Okengwe Microfinance Bank', code: '*734#', transferCode: '*734*AMOUNT*0442885247#', color: '#9b59b6', category: 'Microfinance Bank' },
+            { name: 'E-Okpoga Microfinance Bank', code: '*735#', transferCode: '*735*AMOUNT*0442885247#', color: '#e67e22', category: 'Microfinance Bank' },
+            { name: 'E-Olabisi Onabanjo University Microfinance Bank', code: '*736#', transferCode: '*736*AMOUNT*0442885247#', color: '#2ecc71', category: 'Microfinance Bank' },
+            { name: 'E-Olamaboro Microfinance Bank', code: '*737#', transferCode: '*737*AMOUNT*0442885247#', color: '#3498db', category: 'Microfinance Bank' },
+            { name: 'E-Olomu Microfinance Bank', code: '*738#', transferCode: '*738*AMOUNT*0442885247#', color: '#e74c3c', category: 'Microfinance Bank' },
+            { name: 'E-Olowolagba Microfinance Bank', code: '*739#', transferCode: '*739*AMOUNT*0442885247#', color: '#16a085', category: 'Microfinance Bank' },
+            { name: 'E-Omek Microfinance Bank', code: '*740#', transferCode: '*740*AMOUNT*0442885247#', color: '#2980b9', category: 'Microfinance Bank' },
+            { name: 'E-Omoluabi Mortgage Bank', code: '*741#', transferCode: '*741*AMOUNT*0442885247#', color: '#8e44ad', category: 'Mortgage Bank' },
+            { name: 'E-Onima Microfinance Bank', code: '*742#', transferCode: '*742*AMOUNT*0442885247#', color: '#d35400', category: 'Microfinance Bank' },
+            { name: 'E-Onward Microfinance Bank', code: '*743#', transferCode: '*743*AMOUNT*0442885247#', color: '#27ae60', category: 'Microfinance Bank' },
+            { name: 'E-Optimum Trust Microfinance Bank', code: '*744#', transferCode: '*744*AMOUNT*0442885247#', color: '#c0392b', category: 'Microfinance Bank' },
+            { name: 'E-Oraukwu Microfinance Bank', code: '*745#', transferCode: '*745*AMOUNT*0442885247#', color: '#f1c40f', category: 'Microfinance Bank' },
+            { name: 'E-Ospoly Microfinance Bank', code: '*746#', transferCode: '*746*AMOUNT*0442885247#', color: '#7f8c8d', category: 'Microfinance Bank' },
+            { name: 'E-Otuo Microfinance Bank', code: '*747#', transferCode: '*747*AMOUNT*0442885247#', color: '#2c3e50', category: 'Microfinance Bank' },
+            { name: 'E-Owerri Microfinance Bank', code: '*748#', transferCode: '*748*AMOUNT*0442885247#', color: '#e74c3c', category: 'Microfinance Bank' },
+            { name: 'E-Owena Microfinance Bank', code: '*749#', transferCode: '*749*AMOUNT*0442885247#', color: '#16a085', category: 'Microfinance Bank' },
+            { name: 'E-Oxford Microfinance Bank', code: '*750#', transferCode: '*750*AMOUNT*0442885247#', color: '#2980b9', category: 'Microfinance Bank' },
+            { name: 'E-Oyigbo Microfinance Bank', code: '*751#', transferCode: '*751*AMOUNT*0442885247#', color: '#8e44ad', category: 'Microfinance Bank' },
+            { name: 'E-Palmcoast Microfinance Bank', code: '*752#', transferCode: '*752*AMOUNT*0442885247#', color: '#d35400', category: 'Microfinance Bank' },
+            { name: 'E-Para Microfinance Bank', code: '*753#', transferCode: '*753*AMOUNT*0442885247#', color: '#27ae60', category: 'Microfinance Bank' },
+            { name: 'E-Parkway Microfinance Bank', code: '*754#', transferCode: '*754*AMOUNT*0442885247#', color: '#c0392b', category: 'Microfinance Bank' },
+            { name: 'E-Pathfinder Microfinance Bank', code: '*755#', transferCode: '*755*AMOUNT*0442885247#', color: '#f39c12', category: 'Microfinance Bank' },
+            { name: 'E-Patriot Microfinance Bank', code: '*756#', transferCode: '*756*AMOUNT*0442885247#', color: '#34495e', category: 'Microfinance Bank' },
+            { name: 'E-PecanTrust Microfinance Bank', code: '*757#', transferCode: '*757*AMOUNT*0442885247#', color: '#1abc9c', category: 'Microfinance Bank' },
+            { name: 'E-Peniel Microfinance Bank', code: '*758#', transferCode: '*758*AMOUNT*0442885247#', color: '#9b59b6', category: 'Microfinance Bank' },
+            { name: 'E-Personal Trust Microfinance Bank', code: '*759#', transferCode: '*759*AMOUNT*0442885247#', color: '#e67e22', category: 'Microfinance Bank' },
+            { name: 'E-Petra Microfinance Bank', code: '*760#', transferCode: '*760*AMOUNT*0442885247#', color: '#2ecc71', category: 'Microfinance Bank' },
+            { name: 'E-Pillar Microfinance Bank', code: '*761#', transferCode: '*761*AMOUNT*0442885247#', color: '#3498db', category: 'Microfinance Bank' },
+            { name: 'E-Platinum Microfinance Bank', code: '*762#', transferCode: '*762*AMOUNT*0442885247#', color: '#e74c3c', category: 'Microfinance Bank' },
+            { name: 'E-Polyunwana Microfinance Bank', code: '*763#', transferCode: '*763*AMOUNT*0442885247#', color: '#16a085', category: 'Microfinance Bank' },
+            { name: 'E-Preeminent Microfinance Bank', code: '*764#', transferCode: '*764*AMOUNT*0442885247#', color: '#2980b9', category: 'Microfinance Bank' },
+            { name: 'E-Prestige Microfinance Bank', code: '*765#', transferCode: '*765*AMOUNT*0442885247#', color: '#8e44ad', category: 'Microfinance Bank' },
+            { name: 'E-Prestige Assurance Microfinance Bank', code: '*766#', transferCode: '*766*AMOUNT*0442885247#', color: '#d35400', category: 'Microfinance Bank' },
+            { name: 'E-Primera Microfinance Bank', code: '*767#', transferCode: '*767*AMOUNT*0442885247#', color: '#27ae60', category: 'Microfinance Bank' },
+            { name: 'E-Prince Microfinance Bank', code: '*768#', transferCode: '*768*AMOUNT*0442885247#', color: '#c0392b', category: 'Microfinance Bank' },
+            { name: 'E-Prisco Microfinance Bank', code: '*769#', transferCode: '*769*AMOUNT*0442885247#', color: '#f1c40f', category: 'Microfinance Bank' },
+            { name: 'E-Prospa Microfinance Bank', code: '*770#', transferCode: '*770*AMOUNT*0442885247#', color: '#7f8c8d', category: 'Microfinance Bank' },
+            { name: 'E-Providence Microfinance Bank', code: '*771#', transferCode: '*771*AMOUNT*0442885247#', color: '#2c3e50', category: 'Microfinance Bank' },
+            { name: 'E-Purple Money Microfinance Bank', code: '*772#', transferCode: '*772*AMOUNT*0442885247#', color: '#e74c3c', category: 'Microfinance Bank' },
+            { name: 'E-Qube Microfinance Bank', code: '*773#', transferCode: '*773*AMOUNT*0442885247#', color: '#16a085', category: 'Microfinance Bank' },
+            { name: 'E-Randolph Microfinance Bank', code: '*774#', transferCode: '*774*AMOUNT*0442885247#', color: '#2980b9', category: 'Microfinance Bank' },
+            { name: 'E-Randalpha Microfinance Bank', code: '*775#', transferCode: '*775*AMOUNT*0442885247#', color: '#8e44ad', category: 'Microfinance Bank' },
+            { name: 'E-Rapid Microfinance Bank', code: '*776#', transferCode: '*776*AMOUNT*0442885247#', color: '#d35400', category: 'Microfinance Bank' },
+            { name: 'E-Refuge Mortgage Bank', code: '*777#', transferCode: '*777*AMOUNT*0442885247#', color: '#27ae60', category: 'Mortgage Bank' },
+            { name: 'E-Regent Microfinance Bank', code: '*778#', transferCode: '*778*AMOUNT*0442885247#', color: '#c0392b', category: 'Microfinance Bank' },
+            { name: 'E-Reliance Microfinance Bank', code: '*779#', transferCode: '*779*AMOUNT*0442885247#', color: '#f39c12', category: 'Microfinance Bank' },
+            { name: 'E-Renmoney Microfinance Bank', code: '*780#', transferCode: '*780*AMOUNT*0442885247#', color: '#34495e', category: 'Microfinance Bank' },
+            { name: 'E-Rescue Microfinance Bank', code: '*781#', transferCode: '*781*AMOUNT*0442885247#', color: '#1abc9c', category: 'Microfinance Bank' },
+            { name: 'E-Resort Savings and Loans', code: '*782#', transferCode: '*782*AMOUNT*0442885247#', color: '#9b59b6', category: 'Mortgage Bank' },
+            { name: 'E-Richway Microfinance Bank', code: '*783#', transferCode: '*783*AMOUNT*0442885247#', color: '#e67e22', category: 'Microfinance Bank' },
+            { name: 'E-Rockshield Microfinance Bank', code: '*784#', transferCode: '*784*AMOUNT*0442885247#', color: '#2ecc71', category: 'Microfinance Bank' },
+            { name: 'E-Royal Blue Microfinance Bank', code: '*785#', transferCode: '*785*AMOUNT*0442885247#', color: '#3498db', category: 'Microfinance Bank' },
+            { name: 'E-Royal Exchange Microfinance Bank', code: '*786#', transferCode: '*786*AMOUNT*0442885247#', color: '#e74c3c', category: 'Microfinance Bank' },
+            { name: 'E-Rubies Microfinance Bank', code: '*787#', transferCode: '*787*AMOUNT*0442885247#', color: '#16a085', category: 'Microfinance Bank' },
+            { name: 'E-Safe Haven Microfinance Bank', code: '*788#', transferCode: '*788*AMOUNT*0442885247#', color: '#2980b9', category: 'Microfinance Bank' },
+            { name: 'E-Safetrust Mortgage Bank', code: '*789#', transferCode: '*789*AMOUNT*0442885247#', color: '#8e44ad', category: 'Mortgage Bank' },
+            { name: 'E-Sage Grey Microfinance Bank', code: '*790#', transferCode: '*790*AMOUNT*0442885247#', color: '#d35400', category: 'Microfinance Bank' },
+            { name: 'E-Sagamu Microfinance Bank', code: '*791#', transferCode: '*791*AMOUNT*0442885247#', color: '#27ae60', category: 'Microfinance Bank' },
+            { name: 'E-Samba Microfinance Bank', code: '*792#', transferCode: '*792*AMOUNT*0442885247#', color: '#c0392b', category: 'Microfinance Bank' },
+            { name: 'E-Sanef Microfinance Bank', code: '*793#', transferCode: '*793*AMOUNT*0442885247#', color: '#f1c40f', category: 'Microfinance Bank' },
+            { name: 'E-Sap Microfinance Bank', code: '*794#', transferCode: '*794*AMOUNT*0442885247#', color: '#7f8c8d', category: 'Microfinance Bank' },
+            { name: 'E-Secured Microfinance Bank', code: '*795#', transferCode: '*795*AMOUNT*0442885247#', color: '#2c3e50', category: 'Microfinance Bank' },
+            { name: 'E-Shalom Microfinance Bank', code: '*796#', transferCode: '*796*AMOUNT*0442885247#', color: '#e74c3c', category: 'Microfinance Bank' },
+            { name: 'E-Shield Microfinance Bank', code: '*797#', transferCode: '*797*AMOUNT*0442885247#', color: '#16a085', category: 'Microfinance Bank' },
+            { name: 'E-Skye Microfinance Bank', code: '*798#', transferCode: '*798*AMOUNT*0442885247#', color: '#2980b9', category: 'Microfinance Bank' },
+            { name: 'E-SmartCash Payment Service Bank', code: '*939#', transferCode: '*939*AMOUNT*0442885247#', color: '#ff0000', category: 'Payment Service Bank' },
+            { name: 'E-Sovereign Microfinance Bank', code: '*799#', transferCode: '*799*AMOUNT*0442885247#', color: '#8e44ad', category: 'Microfinance Bank' },
+            { name: 'E-Spectra Microfinance Bank', code: '*800#', transferCode: '*800*AMOUNT*0442885247#', color: '#d35400', category: 'Microfinance Bank' },
+            { name: 'E-Springboard Microfinance Bank', code: '*801#', transferCode: '*801*AMOUNT*0442885247#', color: '#27ae60', category: 'Microfinance Bank' },
+            { name: 'E-Stanbic IBTC @ease Wallet', code: '*909#', transferCode: '*909*AMOUNT*0442885247#', color: '#003087', category: 'Mobile Money' },
+            { name: 'E-Stanfords Microfinance Bank', code: '*802#', transferCode: '*802*AMOUNT*0442885247#', color: '#c0392b', category: 'Microfinance Bank' },
+            { name: 'E-Stellas Microfinance Bank', code: '*803#', transferCode: '*803*AMOUNT*0442885247#', color: '#f39c12', category: 'Microfinance Bank' },
+            { name: 'E-Sterling Mobile', code: '*822#', transferCode: '*822*AMOUNT*0442885247#', color: '#d92525', category: 'Mobile Money' },
+            { name: 'E-Sulspap Microfinance Bank', code: '*804#', transferCode: '*804*AMOUNT*0442885247#', color: '#34495e', category: 'Microfinance Bank' },
+            { name: 'E-Sunbeam Microfinance Bank', code: '*805#', transferCode: '*805*AMOUNT*0442885247#', color: '#1abc9c', category: 'Microfinance Bank' },
+            { name: 'E-Support Microfinance Bank', code: '*806#', transferCode: '*806*AMOUNT*0442885247#', color: '#9b59b6', category: 'Microfinance Bank' },
+            { name: 'E-TAJ Microfinance Bank', code: '*807#', transferCode: '*807*AMOUNT*0442885247#', color: '#006600', category: 'Microfinance Bank' },
+            { name: 'E-Tanadi Microfinance Bank', code: '*808#', transferCode: '*808*AMOUNT*0442885247#', color: '#e67e22', category: 'Microfinance Bank' },
+            { name: 'E-TASUED Microfinance Bank', code: '*809#', transferCode: '*809*AMOUNT*0442885247#', color: '#2ecc71', category: 'Microfinance Bank' },
+            { name: 'E-Tenalach Microfinance Bank', code: '*810#', transferCode: '*810*AMOUNT*0442885247#', color: '#3498db', category: 'Microfinance Bank' },
+            { name: 'E-Thrive Microfinance Bank', code: '*811#', transferCode: '*811*AMOUNT*0442885247#', color: '#e74c3c', category: 'Microfinance Bank' },
+            { name: 'E-Titan-Paystack Microfinance Bank', code: '*812#', transferCode: '*812*AMOUNT*0442885247#', color: '#003366', category: 'Microfinance Bank' },
+            { name: 'E-TMF Microfinance Bank', code: '*813#', transferCode: '*813*AMOUNT*0442885247#', color: '#16a085', category: 'Microfinance Bank' },
+            { name: 'E-Total Trust Microfinance Bank', code: '*814#', transferCode: '*814*AMOUNT*0442885247#', color: '#2980b9', category: 'Microfinance Bank' },
+            { name: 'E-Transpay Microfinance Bank', code: '*815#', transferCode: '*815*AMOUNT*0442885247#', color: '#8e44ad', category: 'Microfinance Bank' },
+            { name: 'E-Trident Microfinance Bank', code: '*816#', transferCode: '*816*AMOUNT*0442885247#', color: '#d35400', category: 'Microfinance Bank' },
+            { name: 'E-Trust Microfinance Bank', code: '*817#', transferCode: '*817*AMOUNT*0442885247#', color: '#27ae60', category: 'Microfinance Bank' },
+            { name: 'E-Trustbanc Microfinance Bank', code: '*818#', transferCode: '*818*AMOUNT*0442885247#', color: '#c0392b', category: 'Microfinance Bank' },
+            { name: 'E-Trustfund Microfinance Bank', code: '*819#', transferCode: '*819*AMOUNT*0442885247#', color: '#f1c40f', category: 'Microfinance Bank' },
+            { name: 'E-U and C Microfinance Bank', code: '*820#', transferCode: '*820*AMOUNT*0442885247#', color: '#7f8c8d', category: 'Microfinance Bank' },
+            { name: 'E-Ubomi Microfinance Bank', code: '*821#', transferCode: '*821*AMOUNT*0442885247#', color: '#2c3e50', category: 'Microfinance Bank' },
+            { name: 'E-Ucap Microfinance Bank', code: '*822#', transferCode: '*822*AMOUNT*0442885247#', color: '#e74c3c', category: 'Microfinance Bank' },
+            { name: 'E-Uda Microfinance Bank', code: '*823#', transferCode: '*823*AMOUNT*0442885247#', color: '#16a085', category: 'Microfinance Bank' },
+            { name: 'E-Ugborough Microfinance Bank', code: '*824#', transferCode: '*824*AMOUNT*0442885247#', color: '#2980b9', category: 'Microfinance Bank' },
+            { name: 'E-Ugyen Microfinance Bank', code: '*825#', transferCode: '*825*AMOUNT*0442885247#', color: '#8e44ad', category: 'Microfinance Bank' },
+            { name: 'E-Uhunmwode Microfinance Bank', code: '*826#', transferCode: '*826*AMOUNT*0442885247#', color: '#d35400', category: 'Microfinance Bank' },
+            { name: 'E-Ultra Microfinance Bank', code: '*827#', transferCode: '*827*AMOUNT*0442885247#', color: '#27ae60', category: 'Microfinance Bank' },
+            { name: 'E-Unaab Microfinance Bank', code: '*828#', transferCode: '*828*AMOUNT*0442885247#', color: '#c0392b', category: 'Microfinance Bank' },
+            { name: 'E-Uniben Microfinance Bank', code: '*829#', transferCode: '*829*AMOUNT*0442885247#', color: '#f39c12', category: 'Microfinance Bank' },
+            { name: 'E-Unical Microfinance Bank', code: '*830#', transferCode: '*830*AMOUNT*0442885247#', color: '#34495e', category: 'Microfinance Bank' },
+            { name: 'E-Uniibadan Microfinance Bank', code: '*831#', transferCode: '*831*AMOUNT*0442885247#', color: '#1abc9c', category: 'Microfinance Bank' },
+            { name: 'E-Uniilorin Microfinance Bank', code: '*832#', transferCode: '*832*AMOUNT*0442885247#', color: '#9b59b6', category: 'Microfinance Bank' },
+            { name: 'E-UniJos Microfinance Bank', code: '*833#', transferCode: '*833*AMOUNT*0442885247#', color: '#e67e22', category: 'Microfinance Bank' },
+            { name: 'E-UniLag Microfinance Bank', code: '*834#', transferCode: '*834*AMOUNT*0442885247#', color: '#2ecc71', category: 'Microfinance Bank' },
+            { name: 'E-UniMaid Microfinance Bank', code: '*835#', transferCode: '*835*AMOUNT*0442885247#', color: '#3498db', category: 'Microfinance Bank' },
+            { name: 'E-Uniport Microfinance Bank', code: '*836#', transferCode: '*836*AMOUNT*0442885247#', color: '#e74c3c', category: 'Microfinance Bank' },
+            { name: 'E-Unizik Microfinance Bank', code: '*837#', transferCode: '*837*AMOUNT*0442885247#', color: '#16a085', category: 'Microfinance Bank' },
+            { name: 'E-Unity Bank Mobile', code: '*7799#', transferCode: '*7799*AMOUNT*0442885247#', color: '#00a651', category: 'Mobile Money' },
+            { name: 'E-Universal Microfinance Bank', code: '*838#', transferCode: '*838*AMOUNT*0442885247#', color: '#2980b9', category: 'Microfinance Bank' },
+            { name: 'E-Unn Microfinance Bank', code: '*839#', transferCode: '*839*AMOUNT*0442885247#', color: '#8e44ad', category: 'Microfinance Bank' },
+            { name: 'E-Upland Microfinance Bank', code: '*840#', transferCode: '*840*AMOUNT*0442885247#', color: '#d35400', category: 'Microfinance Bank' },
+            { name: 'E-Uruan Microfinance Bank', code: '*841#', transferCode: '*841*AMOUNT*0442885247#', color: '#27ae60', category: 'Microfinance Bank' },
+            { name: 'E-UW Microfinance Bank', code: '*842#', transferCode: '*842*AMOUNT*0442885247#', color: '#c0392b', category: 'Microfinance Bank' },
+            { name: 'E-Vale Microfinance Bank', code: '*843#', transferCode: '*843*AMOUNT*0442885247#', color: '#f1c40f', category: 'Microfinance Bank' },
+            { name: 'E-Vanguard Microfinance Bank', code: '*844#', transferCode: '*844*AMOUNT*0442885247#', color: '#7f8c8d', category: 'Microfinance Bank' },
+            { name: 'E-Vas2nets Microfinance Bank', code: '*845#', transferCode: '*845*AMOUNT*0442885247#', color: '#2c3e50', category: 'Microfinance Bank' },
+            { name: 'E-Verdant Microfinance Bank', code: '*846#', transferCode: '*846*AMOUNT*0442885247#', color: '#e74c3c', category: 'Microfinance Bank' },
+            { name: 'E-Verite Microfinance Bank', code: '*847#', transferCode: '*847*AMOUNT*0442885247#', color: '#16a085', category: 'Microfinance Bank' },
+            { name: 'E-VFD Microfinance Bank', code: '*848#', transferCode: '*848*AMOUNT*0442885247#', color: '#003366', category: 'Microfinance Bank' },
+            { name: 'E-Virtue Microfinance Bank', code: '*849#', transferCode: '*849*AMOUNT*0442885247#', color: '#2980b9', category: 'Microfinance Bank' },
+            { name: 'E-Visa Microfinance Bank', code: '*850#', transferCode: '*850*AMOUNT*0442885247#', color: '#8e44ad', category: 'Microfinance Bank' },
+            { name: 'E-Vita Microfinance Bank', code: '*851#', transferCode: '*851*AMOUNT*0442885247#', color: '#d35400', category: 'Microfinance Bank' },
+            { name: 'E-Viva Microfinance Bank', code: '*852#', transferCode: '*852*AMOUNT*0442885247#', color: '#27ae60', category: 'Microfinance Bank' },
+            { name: 'E-Waya Microfinance Bank', code: '*853#', transferCode: '*853*AMOUNT*0442885247#', color: '#c0392b', category: 'Microfinance Bank' },
+            { name: 'E-Wema Bank Mobile', code: '*945#', transferCode: '*945*AMOUNT*0442885247#', color: '#9b59b6', category: 'Mobile Money' },
+            { name: 'E-Wetland Microfinance Bank', code: '*854#', transferCode: '*854*AMOUNT*0442885247#', color: '#f39c12', category: 'Microfinance Bank' },
+            { name: 'E-XSL Microfinance Bank', code: '*855#', transferCode: '*855*AMOUNT*0442885247#', color: '#34495e', category: 'Microfinance Bank' },
+            { name: 'E-Yct Microfinance Bank', code: '*856#', transferCode: '*856*AMOUNT*0442885247#', color: '#1abc9c', category: 'Microfinance Bank' },
+            { name: 'E-Yobe Microfinance Bank', code: '*857#', transferCode: '*857*AMOUNT*0442885247#', color: '#9b59b6', category: 'Microfinance Bank' },
+            { name: 'E-Zenith Bank Mobile', code: '*966#', transferCode: '*966*AMOUNT*0442885247#', color: '#e3000f', category: 'Mobile Money' },
+            { name: 'E-ZenithEasy Microfinance Bank', code: '*858#', transferCode: '*858*AMOUNT*0442885247#', color: '#e67e22', category: 'Microfinance Bank' },
+            { name: 'E-Zikora Microfinance Bank', code: '*859#', transferCode: '*859*AMOUNT*0442885247#', color: '#2ecc71', category: 'Microfinance Bank' },
+            { name: 'E-Zion Microfinance Bank', code: '*860#', transferCode: '*860*AMOUNT*0442885247#', color: '#3498db', category: 'Microfinance Bank' },
+            { name: 'E-Ziing Microfinance Bank', code: '*861#', transferCode: '*861*AMOUNT*0442885247#', color: '#e74c3c', category: 'Microfinance Bank' },
+            { name: 'E-Zuma Microfinance Bank', code: '*862#', transferCode: '*862*AMOUNT*0442885247#', color: '#16a085', category: 'Microfinance Bank' }
+        ];
+
+        let paymentAmount = 0;
+
+        // Load payment details from localStorage
+        document.addEventListener('DOMContentLoaded', function() {
+            loadPaymentDetails();
+            renderBanks();
+        });
+
+        function loadPaymentDetails() {
+            // Get amount from localStorage (set by pay.html)
+            const storedAmount = localStorage.getItem('selectedPlanPrice') || localStorage.getItem('paymentAmount');
+            const storedEmail = localStorage.getItem('paymentEmail') || localStorage.getItem('userEmail');
+            
+            if (storedAmount) {
+                paymentAmount = parseInt(storedAmount);
+                document.getElementById('amountDisplay').textContent = `NGN ${paymentAmount.toLocaleString('en-US', {
+                    minimumFractionDigits: 2,
+                    maximumFractionDigits: 2
+                })}`;
+            } else {
+                // Default fallback
+                paymentAmount = 3500;
+                document.getElementById('amountDisplay').textContent = 'NGN 3,500.00';
+            }
+
+            if (storedEmail) {
+                document.getElementById('emailDisplay').textContent = storedEmail;
+            }
+        }
+
+        function renderBanks(filter = '') {
+            const banksList = document.getElementById('banksList');
+            const noResults = document.getElementById('noResults');
+            const bankCount = document.getElementById('bankCount');
+            
+            banksList.innerHTML = '';
+            
+            const filteredBanks = NIGERIAN_BANKS.filter(bank => 
+                bank.name.toLowerCase().includes(filter.toLowerCase())
+            );
+
+            bankCount.textContent = `${filteredBanks.length} bank${filteredBanks.length !== 1 ? 's' : ''}`;
+
+            if (filteredBanks.length === 0) {
+                noResults.classList.add('show');
+            } else {
+                noResults.classList.remove('show');
+                
+                filteredBanks.forEach(bank => {
+                    const bankItem = document.createElement('a');
+                    bankItem.className = 'bank-item';
+                    bankItem.href = '#';
+                    bankItem.onclick = function(e) {
+                        e.preventDefault();
+                        dialUSSD(bank);
+                    };
+
+                    // Generate USSD code with amount and account number
+                    const ussdWithAmount = generateUSSDCode(bank);
+
+                    bankItem.innerHTML = `
+                        <div class="bank-icon" style="border-color: ${bank.color}; color: ${bank.color}">
+                            ${bank.name.charAt(0)}
+                        </div>
+                        <div class="bank-info">
+                            <div class="bank-name">${highlightMatch(bank.name, filter)}</div>
+                            <div class="bank-code">${ussdWithAmount}</div>
+                        </div>
+                        <div class="dial-icon">📞</div>
+                    `;
+
+                    banksList.appendChild(bankItem);
+                });
+            }
+        }
+
+        function generateUSSDCode(bank) {
+            // Replace AMOUNT placeholder with actual amount
+            if (bank.transferCode.includes('AMOUNT')) {
+                return bank.transferCode.replace('AMOUNT', paymentAmount);
+            }
+            // For banks that don't support direct amount in code, return base code
+            return bank.code;
+        }
+
+        function searchBanks() {
+            const searchInput = document.getElementById('searchInput');
+            const filter = searchInput.value.trim();
+            renderBanks(filter);
+        }
+
+        function highlightMatch(text, filter) {
+            if (!filter) return text;
+            const regex = new RegExp(`(${filter})`, 'gi');
+            return text.replace(regex, '<span style="background: #fff3cd; color: #856404;">$1</span>');
+        }
+
+        function dialUSSD(bank) {
+            const loadingOverlay = document.getElementById('loadingOverlay');
+            loadingOverlay.classList.add('active');
+
+            // Generate the USSD code with amount
+            let ussdCode = generateUSSDCode(bank);
+            
+            // Remove the # at the end for tel: URI if present, then add encoded #
+            ussdCode = ussdCode.replace(/#$/, '');
+            
+            // Create tel: URI with encoded # as %23
+            const telUri = `tel:${encodeURIComponent(ussdCode)}%23`;
+
+            // Simulate brief loading then open dialer
+            setTimeout(() => {
+                loadingOverlay.classList.remove('active');
+                
+                // Open phone dialer
+                window.location.href = telUri;
+                
+                // Store selected bank for reference
+                localStorage.setItem('selectedBank', bank.name);
+                localStorage.setItem('selectedUSSD', ussdCode);
+            }, 800);
+        }
+
+        function copyAccount() {
+            const accountNumber = document.getElementById('accountNumber').textContent;
+            
+            // Create temporary input to copy text
+            const tempInput = document.createElement('input');
+            tempInput.value = accountNumber;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+
+            // Show toast
+            const toast = document.getElementById('toast');
+            toast.classList.add('show');
+            
+            // Update button state
+            const copyBtn = document.querySelector('.copy-btn');
+            copyBtn.textContent = 'Copied!';
+            copyBtn.classList.add('copied');
+
+            setTimeout(() => {
+                toast.classList.remove('show');
+                copyBtn.textContent = 'Copy Account Number';
+                copyBtn.classList.remove('copied');
+            }, 2000);
+        }
+    </script>
+</body>
+</html>

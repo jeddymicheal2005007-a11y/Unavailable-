@@ -1,0 +1,1415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>ScrollEarn Pro - Refer & Earn Big</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        :root {
+            --primary: #fe2c55;
+            --primary-dark: #e02648;
+            --secondary: #25f4ee;
+            --accent: #ffd700;
+            --dark: #0a0a0f;
+            --darker: #050508;
+            --card: #12121a;
+            --light: #ffffff;
+            --gray: #8a8b91;
+            --gray-light: #b0b1b5;
+            --success: #00d084;
+            --warning: #ffa500;
+            --danger: #ef4444;
+            --gradient-primary: linear-gradient(135deg, #fe2c55 0%, #ff6b6b 100%);
+            --gradient-secondary: linear-gradient(135deg, #25f4ee 0%, #00d084 100%);
+            --gradient-gold: linear-gradient(135deg, #ffd700 0%, #ffaa00 100%);
+            --shadow-glow: 0 0 30px rgba(254, 44, 85, 0.3);
+            --shadow-card: 0 10px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--darker);
+            color: var(--light);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .app-container {
+            max-width: 414px;
+            margin: 0 auto;
+            min-height: 100vh;
+            position: relative;
+            padding-bottom: 100px;
+        }
+
+        /* Header */
+        .header {
+            position: sticky;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            z-index: 100;
+            background: rgba(5, 5, 8, 0.95);
+            backdrop-filter: blur(20px);
+            padding: 0 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .header-title {
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        .header-action {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 18px;
+            border: none;
+            color: var(--light);
+            transition: all 0.3s ease;
+        }
+
+        .header-action:active {
+            transform: scale(0.95);
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        /* Hero Section */
+        .hero-section {
+            padding: 40px 20px 30px;
+            text-align: center;
+            background: linear-gradient(180deg, rgba(254, 44, 85, 0.1) 0%, transparent 60%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(254, 44, 85, 0.15);
+            border: 1px solid rgba(254, 44, 85, 0.3);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--primary);
+            margin-bottom: 24px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(254, 44, 85, 0.4); }
+            50% { box-shadow: 0 0 20px 10px rgba(254, 44, 85, 0.1); }
+        }
+
+        .hero-title {
+            font-size: 32px;
+            font-weight: 900;
+            line-height: 1.2;
+            margin-bottom: 16px;
+            background: linear-gradient(135deg, #ffffff 0%, #b0b1b5 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-title span {
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-subtitle {
+            font-size: 16px;
+            color: var(--gray-light);
+            line-height: 1.6;
+            margin-bottom: 24px;
+            max-width: 340px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Earning Visual */
+        .earning-visual {
+            background: var(--card);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 24px;
+            padding: 24px;
+            margin: 0 20px 30px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .earning-visual::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--gradient-gold);
+        }
+
+        .earning-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+
+        .earning-label {
+            font-size: 14px;
+            color: var(--gray);
+        }
+
+        .earning-icon {
+            width: 48px;
+            height: 48px;
+            background: var(--gradient-gold);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: var(--darker);
+        }
+
+        .earning-amount {
+            font-size: 48px;
+            font-weight: 900;
+            background: var(--gradient-gold);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 8px;
+        }
+
+        .earning-desc {
+            font-size: 14px;
+            color: var(--gray-light);
+        }
+
+        /* Activation Requirement Banner */
+        .activation-banner {
+            background: linear-gradient(135deg, rgba(254, 44, 85, 0.15), rgba(255, 107, 107, 0.05));
+            border: 1px solid rgba(254, 44, 85, 0.3);
+            border-radius: 20px;
+            padding: 20px;
+            margin: 0 20px 30px;
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+        }
+
+        .activation-icon {
+            width: 44px;
+            height: 44px;
+            background: var(--gradient-primary);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            color: white;
+            flex-shrink: 0;
+        }
+
+        .activation-content {
+            flex: 1;
+        }
+
+        .activation-title {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 6px;
+            color: var(--primary);
+        }
+
+        .activation-text {
+            font-size: 13px;
+            color: var(--gray-light);
+            line-height: 1.5;
+        }
+
+        .activation-highlight {
+            color: var(--light);
+            font-weight: 600;
+        }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin: 0 20px 30px;
+        }
+
+        .stat-box {
+            background: var(--card);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 16px;
+            padding: 16px;
+            text-align: center;
+        }
+
+        .stat-box-value {
+            font-size: 20px;
+            font-weight: 800;
+            color: var(--success);
+            margin-bottom: 4px;
+        }
+
+        .stat-box-label {
+            font-size: 11px;
+            color: var(--gray);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* Referral Code Section */
+        .referral-code-section {
+            background: var(--card);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 24px;
+            padding: 24px;
+            margin: 0 20px 30px;
+            display: none;
+        }
+
+        .referral-code-section.active {
+            display: block;
+            animation: slideUp 0.4s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .code-label {
+            font-size: 14px;
+            color: var(--gray);
+            margin-bottom: 12px;
+            text-align: center;
+        }
+
+        .code-box {
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px dashed rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 20px;
+            text-align: center;
+            margin-bottom: 16px;
+            position: relative;
+        }
+
+        .code-text {
+            font-size: 24px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            color: var(--light);
+            font-family: 'Courier New', monospace;
+        }
+
+        .copy-btn {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: var(--gradient-primary);
+            border: none;
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            color: white;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .share-buttons {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+        }
+
+        .share-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 14px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .share-btn:active {
+            background: rgba(255, 255, 255, 0.1);
+            transform: scale(0.95);
+        }
+
+        .share-btn i {
+            font-size: 20px;
+        }
+
+        .share-btn span {
+            font-size: 10px;
+            color: var(--gray);
+        }
+
+        .share-btn.whatsapp { color: #25d366; }
+        .share-btn.telegram { color: #0088cc; }
+        .share-btn.twitter { color: #1da1f2; }
+        .share-btn.facebook { color: #4267B2; }
+
+        /* How It Works */
+        .section {
+            padding: 0 20px 30px;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+        .section-title {
+            font-size: 24px;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .section-subtitle {
+            font-size: 14px;
+            color: var(--gray);
+        }
+
+        .steps-container {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .step-card {
+            background: var(--card);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 20px;
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            position: relative;
+        }
+
+        .step-number {
+            width: 36px;
+            height: 36px;
+            background: var(--gradient-primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            font-weight: 800;
+            color: white;
+            flex-shrink: 0;
+        }
+
+        .step-content {
+            flex: 1;
+        }
+
+        .step-title {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .step-desc {
+            font-size: 13px;
+            color: var(--gray-light);
+            line-height: 1.5;
+        }
+
+        .step-locked {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(255, 165, 0, 0.15);
+            color: var(--warning);
+            padding: 4px 10px;
+            border-radius: 10px;
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        /* Rewards Breakdown */
+        .rewards-section {
+            background: var(--card);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 24px;
+            padding: 24px;
+            margin: 0 20px 30px;
+        }
+
+        .rewards-title {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .reward-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .reward-item:last-child {
+            border-bottom: none;
+        }
+
+        .reward-info {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .reward-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+        }
+
+        .reward-icon.bronze {
+            background: rgba(205, 127, 50, 0.15);
+            color: #cd7f32;
+        }
+
+        .reward-icon.silver {
+            background: rgba(192, 192, 192, 0.15);
+            color: #c0c0c0;
+        }
+
+        .reward-icon.gold {
+            background: rgba(255, 215, 0, 0.15);
+            color: var(--accent);
+        }
+
+        .reward-icon.platinum {
+            background: rgba(229, 228, 226, 0.15);
+            color: #e5e4e2;
+        }
+
+        .reward-text {
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        .reward-amount {
+            font-size: 18px;
+            font-weight: 800;
+            color: var(--success);
+        }
+
+        /* Milestone Section */
+        .milestone-section {
+            padding: 0 20px 30px;
+        }
+
+        .milestone-card {
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.1), rgba(255, 170, 0, 0.05));
+            border: 2px solid rgba(255, 215, 0, 0.3);
+            border-radius: 24px;
+            padding: 28px 24px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .milestone-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--gradient-gold);
+            color: var(--darker);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+
+        .milestone-title {
+            font-size: 20px;
+            font-weight: 800;
+            margin-bottom: 12px;
+        }
+
+        .milestone-amount {
+            font-size: 56px;
+            font-weight: 900;
+            background: var(--gradient-gold);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 12px;
+        }
+
+        .milestone-desc {
+            font-size: 14px;
+            color: var(--gray-light);
+            line-height: 1.6;
+            margin-bottom: 24px;
+        }
+
+        .milestone-progress {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            height: 10px;
+            overflow: hidden;
+            margin-bottom: 12px;
+        }
+
+        .milestone-fill {
+            height: 100%;
+            background: var(--gradient-gold);
+            border-radius: 10px;
+            transition: width 0.6s ease;
+        }
+
+        .milestone-stats {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            color: var(--gray);
+        }
+
+        /* FAQ Section */
+        .faq-section {
+            padding: 0 20px 30px;
+        }
+
+        .faq-item {
+            background: var(--card);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 16px;
+            margin-bottom: 12px;
+            overflow: hidden;
+        }
+
+        .faq-question {
+            padding: 18px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        .faq-question i {
+            color: var(--gray);
+            transition: transform 0.3s ease;
+        }
+
+        .faq-item.active .faq-question i {
+            transform: rotate(180deg);
+        }
+
+        .faq-answer {
+            padding: 0 20px 18px;
+            font-size: 14px;
+            color: var(--gray-light);
+            line-height: 1.6;
+            display: none;
+        }
+
+        .faq-item.active .faq-answer {
+            display: block;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            padding: 0 20px 40px;
+            text-align: center;
+        }
+
+        .cta-button {
+            width: 100%;
+            background: var(--gradient-primary);
+            color: white;
+            border: none;
+            padding: 18px;
+            border-radius: 16px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 12px;
+            box-shadow: 0 4px 20px rgba(254, 44, 85, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .cta-button:active {
+            transform: scale(0.98);
+        }
+
+        .cta-button.secondary {
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: none;
+        }
+
+        .cta-note {
+            font-size: 12px;
+            color: var(--gray);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .cta-note i {
+            color: var(--success);
+        }
+
+        /* Bottom Nav */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 80px;
+            background: rgba(5, 5, 8, 0.95);
+            backdrop-filter: blur(30px);
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            z-index: 100;
+            padding-bottom: env(safe-area-inset-bottom);
+            max-width: 414px;
+            margin: 0 auto;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+            cursor: pointer;
+            color: var(--gray);
+            font-size: 11px;
+            font-weight: 500;
+            text-decoration: none;
+        }
+
+        .nav-item i {
+            font-size: 24px;
+        }
+
+        .nav-item.active {
+            color: var(--light);
+        }
+
+        .nav-item.add {
+            background: var(--gradient-primary);
+            width: 60px;
+            height: 48px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 26px;
+            margin-top: -20px;
+            border: 4px solid var(--dark);
+            box-shadow: var(--shadow-glow);
+        }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            top: 100px;
+            left: 50%;
+            transform: translateX(-50%) translateY(-100px);
+            background: var(--card);
+            color: var(--light);
+            padding: 14px 28px;
+            border-radius: 28px;
+            font-size: 14px;
+            font-weight: 600;
+            z-index: 3000;
+            opacity: 0;
+            transition: all 0.4s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: var(--shadow-card);
+        }
+
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+
+        /* Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(15px);
+            z-index: 2500;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.4s ease;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+        }
+
+        .modal-overlay.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-content {
+            background: var(--card);
+            width: 100%;
+            max-width: 414px;
+            border-radius: 32px 32px 0 0;
+            padding: 28px 24px 40px 24px;
+            transform: translateY(100%);
+            transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .modal-overlay.show .modal-content {
+            transform: translateY(0);
+        }
+
+        .modal-header {
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+        .modal-title {
+            font-size: 22px;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .modal-text {
+            font-size: 14px;
+            color: var(--gray);
+            line-height: 1.6;
+        }
+
+        .modal-btn {
+            width: 100%;
+            background: var(--gradient-primary);
+            color: white;
+            border: none;
+            padding: 16px;
+            border-radius: 14px;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <div class="header">
+            <button class="header-action" onclick="goBack()">
+                <i class="fas fa-arrow-left"></i>
+            </button>
+            <div class="header-title">Refer & Earn</div>
+            <button class="header-action" onclick="showInfo()">
+                <i class="fas fa-info-circle"></i>
+            </button>
+        </div>
+
+        <!-- Hero Section -->
+        <div class="hero-section">
+            <div class="hero-badge">
+                <i class="fas fa-fire"></i>
+                Limited Time Offer
+            </div>
+            <h1 class="hero-title">
+                Invite Friends.<br>
+                Earn <span>₦5,000</span> Each.
+            </h1>
+            <p class="hero-subtitle">
+                Share your unique referral code and earn massive rewards when your friends join and activate their accounts.
+            </p>
+        </div>
+
+        <!-- Earning Visual -->
+        <div class="earning-visual">
+            <div class="earning-header">
+                <span class="earning-label">Your Potential Earnings</span>
+                <div class="earning-icon">
+                    <i class="fas fa-coins"></i>
+                </div>
+            </div>
+            <div class="earning-amount" id="potentialEarnings">₦0</div>
+            <div class="earning-desc">Based on 0 successful referrals</div>
+        </div>
+
+        <!-- Activation Requirement Banner -->
+        <div class="activation-banner">
+            <div class="activation-icon">
+                <i class="fas fa-crown"></i>
+            </div>
+            <div class="activation-content">
+                <div class="activation-title">Activation Required</div>
+                <div class="activation-text">
+                    You must <span class="activation-highlight">activate your account</span> and complete your <span class="activation-highlight">first ₦100,000 withdrawal</span> before you can start referring others and earning rewards.
+                </div>
+            </div>
+        </div>
+
+        <!-- Stats Grid -->
+        <div class="stats-grid" id="statsGrid" style="display: none;">
+            <div class="stat-box">
+                <div class="stat-box-value" id="totalReferrals">0</div>
+                <div class="stat-box-label">Total Referrals</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-box-value" id="successfulReferrals">0</div>
+                <div class="stat-box-label">Successful</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-box-value" id="totalEarned">₦0</div>
+                <div class="stat-box-label">Earned</div>
+            </div>
+        </div>
+
+        <!-- Referral Code Section -->
+        <div class="referral-code-section" id="referralCodeSection">
+            <div class="code-label">Your Unique Referral Code</div>
+            <div class="code-box">
+                <span class="code-text" id="referralCode">LOADING...</span>
+                <button class="copy-btn" onclick="copyCode()">
+                    <i class="fas fa-copy"></i>
+                </button>
+            </div>
+            <div class="share-buttons">
+                <button class="share-btn whatsapp" onclick="shareWhatsApp()">
+                    <i class="fab fa-whatsapp"></i>
+                    <span>WhatsApp</span>
+                </button>
+                <button class="share-btn telegram" onclick="shareTelegram()">
+                    <i class="fab fa-telegram-plane"></i>
+                    <span>Telegram</span>
+                </button>
+                <button class="share-btn twitter" onclick="shareTwitter()">
+                    <i class="fab fa-twitter"></i>
+                    <span>Twitter</span>
+                </button>
+                <button class="share-btn facebook" onclick="shareFacebook()">
+                    <i class="fab fa-facebook-f"></i>
+                    <span>Facebook</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- How It Works -->
+        <div class="section">
+            <div class="section-header">
+                <h2 class="section-title">How It Works</h2>
+                <p class="section-subtitle">Four simple steps to start earning</p>
+            </div>
+            <div class="steps-container">
+                <div class="step-card">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <div class="step-title">Activate Your Account</div>
+                        <div class="step-desc">Upgrade to any paid plan (Basic, Premium, or VIP) to unlock the referral program.</div>
+                    </div>
+                    <span class="step-locked">Required</span>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <div class="step-title">Complete First Withdrawal</div>
+                        <div class="step-desc">Withdraw your first ₦100,000 to verify your account and activate referral privileges.</div>
+                    </div>
+                    <span class="step-locked">Required</span>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <div class="step-title">Share Your Code</div>
+                        <div class="step-desc">Share your unique referral code with friends via WhatsApp, social media, or direct link.</div>
+                    </div>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <div class="step-title">Earn Rewards</div>
+                        <div class="step-desc">Earn ₦5,000 for each friend who signs up and activates their account. Unlimited earnings!</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Rewards Breakdown -->
+        <div class="rewards-section">
+            <div class="rewards-title">
+                <i class="fas fa-gift" style="color: var(--accent);"></i>
+                Referral Rewards
+            </div>
+            <div class="reward-item">
+                <div class="reward-info">
+                    <div class="reward-icon bronze">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <span class="reward-text">Per Referral (Basic)</span>
+                </div>
+                <span class="reward-amount">₦5,000</span>
+            </div>
+            <div class="reward-item">
+                <div class="reward-info">
+                    <div class="reward-icon silver">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <span class="reward-text">5 Referrals Bonus</span>
+                </div>
+                <span class="reward-amount">+₦10,000</span>
+            </div>
+            <div class="reward-item">
+                <div class="reward-info">
+                    <div class="reward-icon gold">
+                        <i class="fas fa-crown"></i>
+                    </div>
+                    <span class="reward-text">10 Referrals Bonus</span>
+                </div>
+                <span class="reward-amount">+₦25,000</span>
+            </div>
+            <div class="reward-item">
+                <div class="reward-info">
+                    <div class="reward-icon platinum">
+                        <i class="fas fa-gem"></i>
+                    </div>
+                    <span class="reward-text">25 Referrals Bonus</span>
+                </div>
+                <span class="reward-amount">+₦100,000</span>
+            </div>
+        </div>
+
+        <!-- Milestone Section -->
+        <div class="milestone-section">
+            <div class="milestone-card">
+                <div class="milestone-badge">
+                    <i class="fas fa-trophy"></i>
+                    Ultimate Goal
+                </div>
+                <div class="milestone-title">First Withdrawal Milestone</div>
+                <div class="milestone-amount">₦100,000</div>
+                <div class="milestone-desc">
+                    Complete your first ₦100,000 withdrawal to unlock the full referral program and start earning unlimited rewards.
+                </div>
+                <div class="milestone-progress">
+                    <div class="milestone-fill" id="milestoneProgress" style="width: 0%"></div>
+                </div>
+                <div class="milestone-stats">
+                    <span>Current: <span id="currentBalance">₦0</span></span>
+                    <span>Goal: ₦100,000</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- FAQ Section -->
+        <div class="faq-section">
+            <div class="section-header">
+                <h2 class="section-title">Frequently Asked Questions</h2>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    Why do I need to activate my account first?
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    Account activation ensures that all referrers are verified users who understand the platform. This prevents spam and maintains the quality of our community. Activation requires upgrading to any paid plan.
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    What counts as a successful referral?
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    A successful referral is when someone signs up using your code AND activates their account by upgrading to a paid plan. You'll earn ₦5,000 for each successful referral.
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    When will I receive my referral bonus?
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    Referral bonuses are credited to your account immediately after your referred friend activates their account. You can withdraw these earnings once you meet the minimum withdrawal amount for your plan.
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    Is there a limit to how much I can earn?
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    No! There's no cap on referral earnings. The more friends you refer, the more you earn. Plus, you unlock additional milestone bonuses at 5, 10, and 25 successful referrals.
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    Can I refer someone who already has an account?
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    No, referral codes only work for new users who haven't registered on ScrollEarn Pro before. The system automatically checks for existing accounts.
+                </div>
+            </div>
+        </div>
+
+        <!-- CTA Section -->
+        <div class="cta-section" id="ctaSection">
+            <button class="cta-button" id="mainCta" onclick="handleMainCta()">
+                <i class="fas fa-lock"></i>
+                Activate Account to Start
+            </button>
+            <button class="cta-button secondary" onclick="goToHome()">
+                <i class="fas fa-home"></i>
+                Back to Home
+            </button>
+            <div class="cta-note">
+                <i class="fas fa-shield-alt"></i>
+                Secure & Instant Payouts
+            </div>
+        </div>
+    </div>
+
+    <!-- Bottom Nav -->
+    <div class="bottom-nav">
+        <div class="nav-item" onclick="goToHome()">
+            <i class="fas fa-home"></i>
+            <span>Home</span>
+        </div>
+        <div class="nav-item" onclick="goToDiscover()">
+            <i class="fas fa-compass"></i>
+            <span>Discover</span>
+        </div>
+        <div class="nav-item add" onclick="goToCreate()">
+            <i class="fas fa-plus"></i>
+        </div>
+        <div class="nav-item" onclick="goToInbox()">
+            <i class="fas fa-comment-dots"></i>
+            <span>Inbox</span>
+        </div>
+        <div class="nav-item active" onclick="goToProfile()">
+            <i class="fas fa-user"></i>
+            <span>Profile</span>
+        </div>
+    </div>
+
+    <!-- Activation Modal -->
+    <div class="modal-overlay" id="activationModal" onclick="closeModal(event)">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <div class="modal-header">
+                <div class="modal-title">Activation Required</div>
+                <div class="modal-text">
+                    You need to activate your account and complete your first ₦100,000 withdrawal before you can access the referral program.
+                </div>
+            </div>
+            <button class="modal-btn" onclick="goToActivation()">
+                Activate Now
+            </button>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast" id="toast">
+        <i class="fas fa-check-circle" style="color: var(--success);"></i>
+        <span id="toastMessage">Copied to clipboard!</span>
+    </div>
+
+    <script>
+        // Prevent duplicate initialization
+        if (window.__referralsInitialized) {
+            throw new Error('Already initialized');
+        }
+        window.__referralsInitialized = true;
+
+        // State
+        let isActivated = false;
+        let hasCompletedWithdrawal = false;
+        let currentEarnings = 0;
+        let referralCode = '';
+        let referralStats = {
+            total: 0,
+            successful: 0,
+            earned: 0
+        };
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            checkAuth();
+            loadUserData();
+            updateUI();
+        });
+
+        function checkAuth() {
+            const isLoggedIn = localStorage.getItem('loggedIn') === 'yes';
+            if (!isLoggedIn) {
+                window.location.href = 'login.html';
+            }
+        }
+
+        function loadUserData() {
+            // Load activation status
+            isActivated = localStorage.getItem('isActivated') === 'true';
+            
+            // Load earnings
+            currentEarnings = parseFloat(localStorage.getItem('scrollEarnings')) || 0;
+            
+            // Check if completed first 100k withdrawal
+            const withdrawalHistory = JSON.parse(localStorage.getItem('withdrawalHistory') || '[]');
+            const completedWithdrawals = withdrawalHistory.filter(w => w.status === 'completed');
+            const totalWithdrawn = completedWithdrawals.reduce((sum, w) => sum + w.amount, 0);
+            hasCompletedWithdrawal = totalWithdrawn >= 100000;
+            
+            // Generate or load referral code
+            referralCode = localStorage.getItem('referralCode');
+            if (!referralCode) {
+                const email = localStorage.getItem('currentEmail') || 'user';
+                referralCode = generateReferralCode(email);
+                localStorage.setItem('referralCode', referralCode);
+            }
+            
+            // Load referral stats
+            const stats = JSON.parse(localStorage.getItem('referralStats') || '{}');
+            referralStats = {
+                total: stats.total || 0,
+                successful: stats.successful || 0,
+                earned: stats.earned || 0
+            };
+        }
+
+        function generateReferralCode(email) {
+            const prefix = email.split('@')[0].toUpperCase().substring(0, 4);
+            const random = Math.random().toString(36).substring(2, 6).toUpperCase();
+            return `${prefix}${random}`;
+        }
+
+        function updateUI() {
+            // Update potential earnings
+            const potentialEarnings = referralStats.successful * 5000;
+            document.getElementById('potentialEarnings').textContent = '₦' + potentialEarnings.toLocaleString();
+            document.querySelector('.earning-desc').textContent = `Based on ${referralStats.successful} successful referrals`;
+            
+            // Update milestone progress
+            const progress = Math.min((currentEarnings / 100000) * 100, 100);
+            document.getElementById('milestoneProgress').style.width = progress + '%';
+            document.getElementById('currentBalance').textContent = '₦' + currentEarnings.toLocaleString();
+            
+            // Show/hide referral code section based on eligibility
+            const canRefer = isActivated && hasCompletedWithdrawal;
+            const codeSection = document.getElementById('referralCodeSection');
+            const statsGrid = document.getElementById('statsGrid');
+            const mainCta = document.getElementById('mainCta');
+            
+            if (canRefer) {
+                codeSection.classList.add('active');
+                statsGrid.style.display = 'grid';
+                document.getElementById('referralCode').textContent = referralCode;
+                
+                // Update stats
+                document.getElementById('totalReferrals').textContent = referralStats.total;
+                document.getElementById('successfulReferrals').textContent = referralStats.successful;
+                document.getElementById('totalEarned').textContent = '₦' + referralStats.earned.toLocaleString();
+                
+                // Update CTA
+                mainCta.innerHTML = '<i class="fas fa-share-alt"></i> Share Your Code';
+                mainCta.onclick = scrollToCode;
+            } else {
+                // Update CTA based on what's needed
+                if (!isActivated) {
+                    mainCta.innerHTML = '<i class="fas fa-lock"></i> Activate Account to Start';
+                    mainCta.onclick = showActivationModal;
+                } else if (!hasCompletedWithdrawal) {
+                    mainCta.innerHTML = '<i class="fas fa-money-bill-wave"></i> Withdraw ₦100,000 to Unlock';
+                    mainCta.onclick = goToWithdraw;
+                }
+            }
+        }
+
+        function handleMainCta() {
+            // This is handled by updateUI assignment
+        }
+
+        function showActivationModal() {
+            document.getElementById('activationModal').classList.add('show');
+        }
+
+        function closeModal(event) {
+            if (!event || event.target.id === 'activationModal') {
+                document.getElementById('activationModal').classList.remove('show');
+            }
+        }
+
+        function scrollToCode() {
+            document.getElementById('referralCodeSection').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function copyCode() {
+            navigator.clipboard.writeText(referralCode).then(() => {
+                showToast('Referral code copied!');
+            }).catch(() => {
+                // Fallback
+                const textArea = document.createElement('textarea');
+                textArea.value = referralCode;
+                document.body.appendChild(textArea);
+                textArea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textArea);
+                showToast('Referral code copied!');
+            });
+        }
+
+        function shareWhatsApp() {
+            const text = `Join me on ScrollEarn Pro and earn money by watching videos! Use my code ${referralCode} to get started. Sign up here: https://scrollearn.pro/signup?ref=${referralCode}`;
+            window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank');
+        }
+
+        function shareTelegram() {
+            const text = `Join me on ScrollEarn Pro and earn money by watching videos! Use my code ${referralCode} to get started.`;
+            window.open(`https://t.me/share/url?url=https://scrollearn.pro/signup?ref=${referralCode}&text=${encodeURIComponent(text)}`, '_blank');
+        }
+
+        function shareTwitter() {
+            const text = `I'm earning money by watching videos on ScrollEarn Pro! 🎥💰 Use my code ${referralCode} to join and start earning today!`;
+            window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}`, '_blank');
+        }
+
+        function shareFacebook() {
+            window.open(`https://www.facebook.com/sharer/sharer.php?u=https://scrollearn.pro/signup?ref=${referralCode}`, '_blank');
+        }
+
+        function toggleFaq(element) {
+            const faqItem = element.parentElement;
+            const isActive = faqItem.classList.contains('active');
+            
+            // Close all
+            document.querySelectorAll('.faq-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            
+            // Open clicked if wasn't active
+            if (!isActive) {
+                faqItem.classList.add('active');
+            }
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMessage').textContent = message;
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 2500);
+        }
+
+        // Navigation
+        function goBack() {
+            window.history.back();
+        }
+
+        function goToHome() {
+            window.location.href = 'dashboard.html';
+        }
+
+        function goToDiscover() {
+            showToast('Discover coming soon!');
+        }
+
+        function goToCreate() {
+            window.location.href = 'dashboard.html#create';
+        }
+
+        function goToInbox() {
+            showToast('Inbox coming soon!');
+        }
+
+        function goToProfile() {
+            window.location.href = 'profile.html';
+        }
+
+        function goToActivation() {
+            window.location.href = 'profile.html';
+        }
+
+        function goToWithdraw() {
+            window.location.href = 'withdraw.html';
+        }
+
+        function showInfo() {
+            showToast('Referral program v1.0');
+        }
+
+        // Listen for updates
+        window.addEventListener('storage', (e) => {
+            if (e.key === 'isActivated' || e.key === 'scrollEarnings' || e.key === 'withdrawalHistory') {
+                loadUserData();
+                updateUI();
+            }
+        });
+    </script>
+</body>
+</html>

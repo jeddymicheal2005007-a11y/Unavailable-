@@ -1,0 +1,2679 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>ScrollEarn Pro - Profile</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        :root {
+            --primary: #fe2c55;
+            --primary-dark: #e02648;
+            --secondary: #25f4ee;
+            --accent: #ffd700;
+            --dark: #0a0a0f;
+            --darker: #050508;
+            --card: #12121a;
+            --light: #ffffff;
+            --gray: #8a8b91;
+            --gray-light: #b0b1b5;
+            --success: #00d084;
+            --success-dark: #00a859;
+            --warning: #ffa500;
+            --gradient-primary: linear-gradient(135deg, #fe2c55 0%, #ff6b6b 100%);
+            --gradient-secondary: linear-gradient(135deg, #25f4ee 0%, #00d084 100%);
+            --gradient-gold: linear-gradient(135deg, #ffd700 0%, #ffaa00 100%);
+            --shadow-glow: 0 0 30px rgba(254, 44, 85, 0.3);
+            --shadow-card: 0 10px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--darker);
+            color: var(--light);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .app-container {
+            max-width: 414px;
+            margin: 0 auto;
+            min-height: 100vh;
+            position: relative;
+            padding-bottom: 100px;
+        }
+
+        .header {
+            position: sticky;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            z-index: 100;
+            background: rgba(5, 5, 8, 0.95);
+            backdrop-filter: blur(20px);
+            padding: 0 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .header-title {
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        .header-action {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 18px;
+            border: none;
+            color: var(--light);
+            transition: all 0.3s ease;
+        }
+
+        .header-action:active {
+            transform: scale(0.95);
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .profile-hero {
+            padding: 30px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            background: linear-gradient(180deg, rgba(254, 44, 85, 0.1) 0%, transparent 60%);
+        }
+
+        .profile-picture-container {
+            position: relative;
+            width: 120px;
+            height: 120px;
+            margin-bottom: 16px;
+        }
+
+        .profile-picture {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid var(--card);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+            background: var(--card);
+        }
+
+        .profile-picture-edit {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 36px;
+            height: 36px;
+            background: var(--gradient-primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            border: 3px solid var(--darker);
+            font-size: 14px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(254, 44, 85, 0.4);
+        }
+
+        .profile-picture-edit:active {
+            transform: scale(0.9);
+        }
+
+        .profile-name {
+            font-size: 24px;
+            font-weight: 800;
+            margin-bottom: 4px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .verified-badge {
+            color: var(--secondary);
+            font-size: 18px;
+        }
+
+        .profile-username {
+            font-size: 14px;
+            color: var(--gray);
+            margin-bottom: 20px;
+        }
+
+        .activation-status {
+            width: 100%;
+            padding: 12px 16px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 24px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .activation-status.active {
+            background: linear-gradient(135deg, rgba(0, 208, 132, 0.15), rgba(37, 244, 238, 0.05));
+            border: 1px solid rgba(0, 208, 132, 0.3);
+        }
+
+        .activation-status.inactive {
+            background: linear-gradient(135deg, rgba(255, 165, 0, 0.15), rgba(254, 44, 85, 0.05));
+            border: 1px solid rgba(255, 165, 0, 0.3);
+        }
+
+        .status-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+        }
+
+        .activation-status.active .status-icon {
+            background: var(--gradient-secondary);
+            color: white;
+        }
+
+        .activation-status.inactive .status-icon {
+            background: var(--gradient-primary);
+            color: white;
+        }
+
+        .status-text {
+            flex: 1;
+        }
+
+        .status-label {
+            font-size: 12px;
+            color: var(--gray);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 2px;
+        }
+
+        .status-value {
+            font-size: 16px;
+            font-weight: 700;
+        }
+
+        .activation-status.active .status-value {
+            color: var(--success);
+        }
+
+        .activation-status.inactive .status-value {
+            color: var(--warning);
+        }
+
+        .status-arrow {
+            color: var(--gray);
+            font-size: 14px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            width: 100%;
+            margin-bottom: 24px;
+        }
+
+        .stat-card {
+            background: var(--card);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 16px;
+            padding: 16px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .stat-card:active {
+            transform: scale(0.98);
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .stat-value {
+            font-size: 20px;
+            font-weight: 800;
+            margin-bottom: 4px;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .stat-label {
+            font-size: 11px;
+            color: var(--gray);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .withdraw-section {
+            background: var(--card);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 24px;
+            padding: 24px;
+            margin: 0 20px 24px 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .withdraw-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--gradient-primary);
+        }
+
+        .withdraw-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 16px;
+        }
+
+        .withdraw-title {
+            font-size: 14px;
+            color: var(--gray);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .withdraw-icon {
+            width: 44px;
+            height: 44px;
+            background: var(--gradient-secondary);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            color: white;
+        }
+
+        .balance-amount {
+            font-size: 42px;
+            font-weight: 800;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: baseline;
+            gap: 4px;
+        }
+
+        .currency {
+            font-size: 24px;
+            font-weight: 600;
+            color: var(--success);
+        }
+
+        .amount {
+            color: var(--light);
+        }
+
+        .withdraw-btn {
+            width: 100%;
+            background: var(--gradient-primary);
+            color: white;
+            border: none;
+            padding: 16px;
+            border-radius: 16px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 20px rgba(254, 44, 85, 0.3);
+        }
+
+        .withdraw-btn:active {
+            transform: scale(0.98);
+            box-shadow: 0 2px 10px rgba(254, 44, 85, 0.2);
+        }
+
+        .withdraw-btn:disabled {
+            background: var(--gray);
+            cursor: not-allowed;
+            box-shadow: none;
+        }
+
+        .withdraw-btn.locked {
+            background: linear-gradient(135deg, #8a8b91 0%, #6b6b6b 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .withdraw-btn.locked::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            animation: shimmer 2s infinite;
+        }
+
+        @keyframes shimmer {
+            to { left: 100%; }
+        }
+
+        .plan-section {
+            background: var(--card);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 24px;
+            padding: 24px;
+            margin: 0 20px 24px 20px;
+        }
+
+        .plan-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+
+        .plan-title {
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        .plan-badge {
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+        }
+
+        .plan-badge.free {
+            background: rgba(138, 139, 145, 0.2);
+            color: var(--gray);
+        }
+
+        .plan-badge.basic {
+            background: rgba(0, 208, 132, 0.2);
+            color: var(--success);
+        }
+
+        .plan-badge.premium {
+            background: var(--gradient-gold);
+            color: var(--darker);
+        }
+
+        .plan-badge.vip {
+            background: var(--gradient-primary);
+            color: white;
+        }
+
+        .plan-features {
+            list-style: none;
+        }
+
+        .plan-features li {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+            font-size: 14px;
+            color: var(--gray-light);
+        }
+
+        .plan-features li:last-child {
+            border-bottom: none;
+        }
+
+        .plan-features li i {
+            color: var(--success);
+            font-size: 14px;
+        }
+
+        .upgrade-btn {
+            width: 100%;
+            margin-top: 20px;
+            padding: 14px;
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: transparent;
+            color: var(--light);
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .upgrade-btn:active {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .menu-section {
+            background: var(--card);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 24px;
+            overflow: hidden;
+            margin: 0 20px 24px 20px;
+        }
+
+        .menu-item {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 18px 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .menu-item:last-child {
+            border-bottom: none;
+        }
+
+        .menu-item:active {
+            background: rgba(255, 255, 255, 0.03);
+        }
+
+        .menu-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .menu-icon.purple { color: #a855f7; }
+        .menu-icon.blue { color: #3b82f6; }
+        .menu-icon.green { color: var(--success); }
+        .menu-icon.orange { color: #f97316; }
+        .menu-icon.red { color: #ef4444; }
+
+        .menu-content {
+            flex: 1;
+        }
+
+        .menu-label {
+            font-size: 15px;
+            font-weight: 600;
+            margin-bottom: 2px;
+        }
+
+        .menu-sublabel {
+            font-size: 12px;
+            color: var(--gray);
+        }
+
+        .menu-arrow {
+            color: var(--gray);
+            font-size: 14px;
+        }
+
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 80px;
+            background: rgba(5, 5, 8, 0.95);
+            backdrop-filter: blur(30px);
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            z-index: 100;
+            padding-bottom: env(safe-area-inset-bottom);
+            max-width: 414px;
+            margin: 0 auto;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+            cursor: pointer;
+            color: var(--gray);
+            font-size: 11px;
+            font-weight: 500;
+            text-decoration: none;
+        }
+
+        .nav-item i {
+            font-size: 24px;
+        }
+
+        .nav-item.active {
+            color: var(--light);
+        }
+
+        .nav-item.add {
+            background: var(--gradient-primary);
+            width: 60px;
+            height: 48px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 26px;
+            margin-top: -20px;
+            border: 4px solid var(--dark);
+            box-shadow: var(--shadow-glow);
+        }
+
+        .activation-modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(15px);
+            z-index: 2500;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.4s ease;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+        }
+
+        .activation-modal-overlay.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .activation-modal {
+            background: var(--card);
+            width: 100%;
+            max-width: 414px;
+            border-radius: 32px 32px 0 0;
+            padding: 28px 24px 40px 24px;
+            transform: translateY(100%);
+            transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            max-height: 90vh;
+            overflow-y: auto;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-bottom: none;
+        }
+
+        .activation-modal-overlay.show .activation-modal {
+            transform: translateY(0);
+        }
+
+        .activation-header {
+            text-align: center;
+            margin-bottom: 28px;
+        }
+
+        .activation-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, rgba(254, 44, 85, 0.2), rgba(255, 107, 107, 0.1));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 16px auto;
+            font-size: 32px;
+            color: var(--primary);
+            border: 2px solid rgba(254, 44, 85, 0.3);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(254, 44, 85, 0.4); }
+            50% { transform: scale(1.05); box-shadow: 0 0 20px 10px rgba(254, 44, 85, 0.1); }
+        }
+
+        .activation-title {
+            font-size: 24px;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .activation-subtitle {
+            font-size: 14px;
+            color: var(--gray);
+            line-height: 1.5;
+        }
+
+        .plans-container {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .plan-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 2px solid rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            padding: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .plan-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--gradient-primary);
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+
+        .plan-card:hover::before,
+        .plan-card.selected::before {
+            transform: scaleX(1);
+        }
+
+        .plan-card.selected {
+            border-color: var(--primary);
+            background: rgba(254, 44, 85, 0.05);
+        }
+
+        .plan-card.recommended {
+            border-color: var(--accent);
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.1), rgba(255, 170, 0, 0.05));
+        }
+
+        .plan-card.recommended::after {
+            content: 'RECOMMENDED';
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: var(--gradient-gold);
+            color: var(--darker);
+            font-size: 9px;
+            font-weight: 800;
+            padding: 4px 8px;
+            border-radius: 6px;
+            letter-spacing: 0.5px;
+        }
+
+        .plan-card-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 12px;
+        }
+
+        .plan-card-title {
+            font-size: 18px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .plan-card-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+        }
+
+        .plan-card.free .plan-card-icon { background: rgba(138, 139, 145, 0.2); color: var(--gray); }
+        .plan-card.basic .plan-card-icon { background: rgba(0, 208, 132, 0.2); color: var(--success); }
+        .plan-card.premium .plan-card-icon { background: rgba(255, 215, 0, 0.2); color: var(--accent); }
+        .plan-card.vip .plan-card-icon { background: rgba(254, 44, 85, 0.2); color: var(--primary); }
+
+        .plan-card-price {
+            text-align: right;
+        }
+
+        .price-amount {
+            font-size: 22px;
+            font-weight: 800;
+        }
+
+        .price-period {
+            font-size: 11px;
+            color: var(--gray);
+        }
+
+        .plan-card-features {
+            list-style: none;
+            margin-top: 12px;
+            padding-top: 12px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .plan-card-features li {
+            font-size: 13px;
+            color: var(--gray-light);
+            padding: 4px 0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .plan-card-features li i {
+            font-size: 10px;
+            color: var(--success);
+        }
+
+        .activation-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .btn-activate {
+            width: 100%;
+            background: var(--gradient-primary);
+            color: white;
+            border: none;
+            padding: 18px;
+            border-radius: 16px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 20px rgba(254, 44, 85, 0.3);
+        }
+
+        .btn-activate:active {
+            transform: scale(0.98);
+        }
+
+        .btn-activate:disabled {
+            background: var(--gray);
+            cursor: not-allowed;
+            box-shadow: none;
+        }
+
+        .btn-cancel {
+            width: 100%;
+            background: transparent;
+            color: var(--gray);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 16px;
+            border-radius: 16px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-cancel:active {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .modal-close-btn {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 36px;
+            height: 36px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            border: none;
+            color: var(--light);
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .modal-close-btn:active {
+            background: rgba(255, 255, 255, 0.1);
+            transform: rotate(90deg);
+        }
+
+        .confirmation-modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
+            z-index: 2600;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .confirmation-modal-overlay.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .confirmation-modal {
+            background: var(--card);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 24px;
+            padding: 32px;
+            width: 100%;
+            max-width: 360px;
+            text-align: center;
+            transform: scale(0.9) translateY(20px);
+            transition: transform 0.3s ease;
+        }
+
+        .confirmation-modal-overlay.show .confirmation-modal {
+            transform: scale(1) translateY(0);
+        }
+
+        .confirmation-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--gradient-primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px auto;
+            font-size: 32px;
+            box-shadow: 0 10px 40px rgba(254, 44, 85, 0.3);
+        }
+
+        .confirmation-title {
+            font-size: 22px;
+            font-weight: 800;
+            margin-bottom: 12px;
+        }
+
+        .confirmation-plan-name {
+            color: var(--primary);
+            font-size: 24px;
+            font-weight: 900;
+            margin-bottom: 8px;
+        }
+
+        .confirmation-plan-price {
+            font-size: 32px;
+            font-weight: 800;
+            color: var(--success);
+            margin-bottom: 8px;
+        }
+
+        .confirmation-description {
+            font-size: 14px;
+            color: var(--gray);
+            margin-bottom: 24px;
+            line-height: 1.5;
+        }
+
+        .confirmation-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .confirmation-btn {
+            width: 100%;
+            padding: 16px;
+            border-radius: 16px;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+        }
+
+        .confirmation-btn-primary {
+            background: var(--gradient-primary);
+            color: white;
+            box-shadow: 0 4px 20px rgba(254, 44, 85, 0.3);
+        }
+
+        .confirmation-btn-primary:active {
+            transform: scale(0.98);
+        }
+
+        .confirmation-btn-secondary {
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--light);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .confirmation-btn-secondary:active {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .loading-modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(5, 5, 8, 0.95);
+            backdrop-filter: blur(20px);
+            z-index: 2700;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .loading-modal-overlay.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .spinner-container {
+            position: relative;
+            width: 100px;
+            height: 100px;
+        }
+
+        .spinner {
+            width: 100px;
+            height: 100px;
+            border: 4px solid rgba(254, 44, 85, 0.2);
+            border-top-color: var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .spinner-inner {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 40px;
+            color: var(--primary);
+        }
+
+        .loading-text {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--light);
+        }
+
+        .loading-subtext {
+            font-size: 14px;
+            color: var(--gray);
+        }
+
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
+            z-index: 2000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+        }
+
+        .modal-overlay.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-content {
+            background: var(--card);
+            width: 100%;
+            max-width: 414px;
+            border-radius: 28px 28px 0 0;
+            padding: 24px;
+            transform: translateY(100%);
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .modal-overlay.show .modal-content {
+            transform: translateY(0);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+
+        .modal-title {
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        .modal-close {
+            width: 36px;
+            height: 36px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            border: none;
+            color: var(--light);
+        }
+
+        .upload-options {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+
+        .upload-option {
+            background: rgba(255, 255, 255, 0.03);
+            border: 2px dashed rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 30px 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .upload-option:active {
+            background: rgba(255, 255, 255, 0.06);
+            border-color: var(--primary);
+        }
+
+        .upload-option i {
+            font-size: 32px;
+            margin-bottom: 12px;
+            color: var(--primary);
+        }
+
+        .upload-option span {
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--gray-light);
+        }
+
+        .file-input {
+            display: none;
+        }
+
+        .toast {
+            position: fixed;
+            top: 100px;
+            left: 50%;
+            transform: translateX(-50%) translateY(-100px);
+            background: var(--card);
+            color: var(--light);
+            padding: 14px 28px;
+            border-radius: 28px;
+            font-size: 14px;
+            font-weight: 600;
+            z-index: 3000;
+            opacity: 0;
+            transition: all 0.4s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: var(--shadow-card);
+        }
+
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+
+        .toast-icon {
+            color: var(--success);
+        }
+
+        /* Logout Modal Styles */
+        .logout-modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(10px);
+            z-index: 2800;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .logout-modal-overlay.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .logout-modal {
+            background: var(--card);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 24px;
+            padding: 32px;
+            width: 100%;
+            max-width: 340px;
+            text-align: center;
+            transform: scale(0.9) translateY(20px);
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .logout-modal-overlay.show .logout-modal {
+            transform: scale(1) translateY(0);
+        }
+
+        .logout-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px auto;
+            font-size: 28px;
+            color: white;
+            box-shadow: 0 10px 30px rgba(239, 68, 68, 0.3);
+        }
+
+        .logout-title {
+            font-size: 22px;
+            font-weight: 800;
+            margin-bottom: 8px;
+            color: var(--light);
+        }
+
+        .logout-message {
+            font-size: 14px;
+            color: var(--gray);
+            margin-bottom: 28px;
+            line-height: 1.5;
+        }
+
+        .logout-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .logout-btn {
+            width: 100%;
+            padding: 16px;
+            border-radius: 16px;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .logout-btn-confirm {
+            background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+            color: white;
+            box-shadow: 0 4px 20px rgba(239, 68, 68, 0.3);
+        }
+
+        .logout-btn-confirm:active {
+            transform: scale(0.98);
+            box-shadow: 0 2px 10px rgba(239, 68, 68, 0.2);
+        }
+
+        .logout-btn-cancel {
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--gray);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .logout-btn-cancel:active {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--light);
+        }
+
+        /* INFINITY FLOW LOADER STYLES */
+        .infinity-loader-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--darker);
+            z-index: 9999;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.4s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            cursor: pointer; /* Indicates it's tappable */
+        }
+
+        .infinity-loader-overlay.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .infinity-loader-container {
+            position: relative;
+            width: 340px;
+            height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            pointer-events: none; /* Let clicks pass through to overlay */
+        }
+
+        .infinity-pipe {
+            position: relative;
+            width: 280px;
+            height: 140px;
+            filter: drop-shadow(0 0 40px rgba(254, 44, 85, 0.3));
+            pointer-events: none;
+        }
+
+        .infinity-svg {
+            width: 100%;
+            height: 100%;
+            overflow: visible;
+        }
+
+        .pipe-track {
+            fill: none;
+            stroke: rgba(255, 255, 255, 0.06);
+            stroke-width: 28;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .pipe-track-inner {
+            fill: none;
+            stroke: rgba(255, 255, 255, 0.03);
+            stroke-width: 20;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .pipe-fluid {
+            fill: none;
+            stroke: url(#fluidGradient);
+            stroke-width: 18;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            stroke-dasharray: 100 480;
+            stroke-dashoffset: 0;
+            animation: fluidFlow 4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+            filter: drop-shadow(0 0 12px rgba(254, 44, 85, 0.8));
+        }
+
+        .pipe-fluid-2 {
+            fill: none;
+            stroke: url(#fluidGradient2);
+            stroke-width: 14;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            stroke-dasharray: 80 500;
+            stroke-dashoffset: 250;
+            animation: fluidFlow2 4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+            filter: drop-shadow(0 0 10px rgba(37, 244, 238, 0.6));
+            opacity: 0.9;
+        }
+
+        .pipe-fluid-3 {
+            fill: none;
+            stroke: url(#fluidGradient3);
+            stroke-width: 8;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            stroke-dasharray: 60 520;
+            stroke-dashoffset: 400;
+            animation: fluidFlow3 3s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+            filter: drop-shadow(0 0 15px rgba(255, 215, 0, 0.9));
+            opacity: 0.8;
+        }
+
+        .pipe-core {
+            fill: none;
+            stroke: url(#coreGradient);
+            stroke-width: 4;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            stroke-dasharray: 40 540;
+            stroke-dashoffset: 0;
+            animation: coreFlow 2s linear infinite;
+            filter: drop-shadow(0 0 20px rgba(255, 255, 255, 1));
+        }
+
+        @keyframes fluidFlow {
+            0% { stroke-dashoffset: 0; }
+            100% { stroke-dashoffset: -580; }
+        }
+
+        @keyframes fluidFlow2 {
+            0% { stroke-dashoffset: 250; }
+            100% { stroke-dashoffset: -330; }
+        }
+
+        @keyframes fluidFlow3 {
+            0% { stroke-dashoffset: 400; }
+            100% { stroke-dashoffset: -180; }
+        }
+
+        @keyframes coreFlow {
+            0% { stroke-dashoffset: 0; }
+            100% { stroke-dashoffset: -580; }
+        }
+
+        .junction-point {
+            position: absolute;
+            width: 24px;
+            height: 24px;
+            background: radial-gradient(circle, rgba(254, 44, 85, 1) 0%, rgba(37, 244, 238, 0.8) 40%, transparent 70%);
+            border-radius: 50%;
+            top: 50%;
+            transform: translateY(-50%);
+            animation: junctionPulse 2s ease-in-out infinite;
+            filter: blur(2px);
+        }
+
+        .junction-point.left {
+            left: 68px;
+            animation-delay: 0s;
+        }
+
+        .junction-point.right {
+            right: 68px;
+            animation-delay: 1s;
+        }
+
+        @keyframes junctionPulse {
+            0%, 100% { 
+                transform: translateY(-50%) scale(1); 
+                opacity: 0.4;
+                filter: blur(2px) brightness(1);
+            }
+            50% { 
+                transform: translateY(-50%) scale(1.8); 
+                opacity: 1;
+                filter: blur(4px) brightness(1.5);
+            }
+        }
+
+        .center-logo {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 56px;
+            height: 56px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            color: white;
+            z-index: 20;
+            animation: logoBreathe 3s ease-in-out infinite;
+            box-shadow: 
+                0 0 0 4px rgba(254, 44, 85, 0.3),
+                0 0 0 8px rgba(254, 44, 85, 0.1),
+                0 0 40px rgba(254, 44, 85, 0.6);
+        }
+
+        .center-logo::before {
+            content: '';
+            position: absolute;
+            inset: -4px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary), var(--accent), var(--primary));
+            background-size: 300% 300%;
+            border-radius: 20px;
+            z-index: -1;
+            animation: gradientRotate 4s linear infinite;
+            opacity: 0.6;
+        }
+
+        @keyframes logoBreathe {
+            0%, 100% { 
+                transform: translate(-50%, -50%) scale(1); 
+                box-shadow: 
+                    0 0 0 4px rgba(254, 44, 85, 0.3),
+                    0 0 0 8px rgba(254, 44, 85, 0.1),
+                    0 0 40px rgba(254, 44, 85, 0.6);
+            }
+            50% { 
+                transform: translate(-50%, -50%) scale(1.08); 
+                box-shadow: 
+                    0 0 0 4px rgba(37, 244, 238, 0.4),
+                    0 0 0 8px rgba(37, 244, 238, 0.15),
+                    0 0 60px rgba(37, 244, 238, 0.8);
+            }
+        }
+
+        @keyframes gradientRotate {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .infinity-brand-text {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            text-align: center;
+        }
+
+        .infinity-brand-name {
+            font-size: 28px;
+            font-weight: 900;
+            background: linear-gradient(135deg, #fff 0%, var(--secondary) 50%, var(--primary) 100%);
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: gradientShift 3s ease infinite;
+            margin-bottom: 8px;
+            letter-spacing: -0.5px;
+        }
+
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .infinity-brand-tagline {
+            font-size: 11px;
+            color: rgba(255, 255, 255, 0.4);
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        .ambient-glow {
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(254, 44, 85, 0.15) 0%, transparent 60%);
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+            animation: ambientPulse 4s ease-in-out infinite;
+        }
+
+        @keyframes ambientPulse {
+            0%, 100% { opacity: 0.5; transform: translate(-50%, -50%) scale(1); }
+            50% { opacity: 0.8; transform: translate(-50%, -50%) scale(1.1); }
+        }
+
+        .infinity-loading-text {
+            margin-top: 40px;
+            font-size: 16px;
+            color: var(--gray);
+            font-weight: 500;
+            letter-spacing: 2px;
+            animation: loadingTextPulse 2s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        @keyframes loadingTextPulse {
+            0%, 100% { opacity: 0.4; }
+            50% { opacity: 1; }
+        }
+
+        /* Tap hint for loader */
+        .tap-hint {
+            position: absolute;
+            bottom: 100px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.3);
+            letter-spacing: 1px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            pointer-events: none;
+        }
+
+        .infinity-loader-overlay.show .tap-hint {
+            opacity: 1;
+            animation: fadeInOut 2s ease-in-out infinite;
+        }
+
+        @keyframes fadeInOut {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 0.7; }
+        }
+
+        @media (min-width: 768px) {
+            .app-container {
+                border-left: 1px solid rgba(255, 255, 255, 0.05);
+                border-right: 1px solid rgba(255, 255, 255, 0.05);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <div class="header">
+            <button class="header-action" onclick="navigateWithLoader('back')">
+                <i class="fas fa-arrow-left"></i>
+            </button>
+            <div class="header-title">Profile</div>
+            <button class="header-action" onclick="openSettings()">
+                <i class="fas fa-cog"></i>
+            </button>
+        </div>
+
+        <div class="profile-hero">
+            <div class="profile-picture-container">
+                <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=User&backgroundColor=b6e3f4" alt="Profile" class="profile-picture" id="profileImage">
+                <div class="profile-picture-edit" onclick="openImageUpload()">
+                    <i class="fas fa-camera"></i>
+                </div>
+            </div>
+            <div class="profile-name">
+                <span id="displayName">User</span>
+                <i class="fas fa-check-circle verified-badge" id="verifiedIcon" style="display: none;"></i>
+            </div>
+            <div class="profile-username" id="userHandle">@user</div>
+
+            <div class="activation-status inactive" id="activationStatus" onclick="openActivationModal()">
+                <div class="status-icon">
+                    <i class="fas fa-lock" id="statusIcon"></i>
+                </div>
+                <div class="status-text">
+                    <div class="status-label">Account Status</div>
+                    <div class="status-value" id="statusText">Not Activated</div>
+                </div>
+                <i class="fas fa-chevron-right status-arrow"></i>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-value" id="totalViews">0</div>
+                    <div class="stat-label">Views</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="totalLikes">0</div>
+                    <div class="stat-label">Likes</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="daysActive">1</div>
+                    <div class="stat-label">Days Active</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="withdraw-section">
+            <div class="withdraw-header">
+                <div class="withdraw-title">Available Balance</div>
+                <div class="withdraw-icon">
+                    <i class="fas fa-wallet"></i>
+                </div>
+            </div>
+            <div class="balance-amount">
+                <span class="currency">₦</span>
+                <span class="amount" id="balanceAmount">0.00</span>
+            </div>
+            <button class="withdraw-btn locked" id="withdrawBtn" onclick="handleWithdraw()">
+                <i class="fas fa-lock"></i>
+                <span id="withdrawBtnText">No Withdrawal Privileges</span>
+            </button>
+        </div>
+
+        <div class="plan-section">
+            <div class="plan-header">
+                <div class="plan-title">Current Plan</div>
+                <div class="plan-badge free" id="planBadge">FREE</div>
+            </div>
+            <ul class="plan-features" id="planFeatures">
+                <li><i class="fas fa-check"></i> ₦0 per scroll</li>
+                <li><i class="fas fa-check"></i> ₦0 per like</li>
+                <li><i class="fas fa-times" style="color: #ef4444;"></i> No withdrawal privileges</li>
+                <li><i class="fas fa-info-circle" style="color: var(--warning);"></i> Upgrade to withdraw earnings</li>
+            </ul>
+            <button class="upgrade-btn" onclick="openActivationModal()">
+                <i class="fas fa-bolt" style="margin-right: 8px;"></i>Upgrade to Withdraw
+            </button>
+        </div>
+
+        <div class="menu-section">
+            <div class="menu-item" onclick="navigateWithLoader('earnings.html')">
+                <div class="menu-icon purple">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <div class="menu-content">
+                    <div class="menu-label">Earnings History</div>
+                    <div class="menu-sublabel">View your earning records</div>
+                </div>
+                <i class="fas fa-chevron-right menu-arrow"></i>
+            </div>
+            <div class="menu-item" onclick="navigateWithLoader('withdrawalhistory.html')">
+                <div class="menu-icon blue">
+                    <i class="fas fa-history"></i>
+                </div>
+                <div class="menu-content">
+                    <div class="menu-label">Withdrawal History</div>
+                    <div class="menu-sublabel">Track your past withdrawals</div>
+                </div>
+                <i class="fas fa-chevron-right menu-arrow"></i>
+            </div>
+            <div class="menu-item" onclick="navigateWithLoader('refer.html')">
+                <div class="menu-icon green">
+                    <i class="fas fa-users"></i>
+                </div>
+                <div class="menu-content">
+                    <div class="menu-label">Referrals</div>
+                    <div class="menu-sublabel">Invite friends and earn more</div>
+                </div>
+                <i class="fas fa-chevron-right menu-arrow"></i>
+            </div>
+            <div class="menu-item" onclick="navigateWithLoader('support.html')">
+                <div class="menu-icon orange">
+                    <i class="fas fa-headset"></i>
+                </div>
+                <div class="menu-content">
+                    <div class="menu-label">Help & Support</div>
+                    <div class="menu-sublabel">Contact our support team</div>
+                </div>
+                <i class="fas fa-chevron-right menu-arrow"></i>
+            </div>
+            <div class="menu-item" onclick="showLogoutModal()">
+                <div class="menu-icon red">
+                    <i class="fas fa-sign-out-alt"></i>
+                </div>
+                <div class="menu-content">
+                    <div class="menu-label">Logout</div>
+                    <div class="menu-sublabel">Sign out of your account</div>
+                </div>
+                <i class="fas fa-chevron-right menu-arrow"></i>
+            </div>
+        </div>
+    </div>
+
+    <div class="bottom-nav">
+        <div class="nav-item" onclick="navigateWithLoader('dashboard.html')">
+            <i class="fas fa-home"></i>
+            <span>Home</span>
+        </div>
+        <div class="nav-item" onclick="goToDiscover()">
+            <i class="fas fa-compass"></i>
+            <span>Discover</span>
+        </div>
+        <div class="nav-item add" onclick="navigateWithLoader('create.html')">
+            <i class="fas fa-plus"></i>
+        </div>
+        <div class="nav-item" onclick="goToInbox()">
+            <i class="fas fa-comment-dots"></i>
+            <span>Inbox</span>
+        </div>
+        <div class="nav-item active" onclick="goToProfile()">
+            <i class="fas fa-user"></i>
+            <span>Profile</span>
+        </div>
+    </div>
+
+    <div class="activation-modal-overlay" id="activationModal" onclick="closeActivationModal(event)">
+        <div class="activation-modal" onclick="event.stopPropagation()">
+            <button class="modal-close-btn" onclick="closeActivationModal()">
+                <i class="fas fa-times"></i>
+            </button>
+            
+            <div class="activation-header">
+                <div class="activation-icon">
+                    <i class="fas fa-crown"></i>
+                </div>
+                <div class="activation-title">Activate Your Account</div>
+                <div class="activation-subtitle">
+                    Your account is currently on the <strong>Free Plan</strong>. Upgrade to a paid plan to unlock withdrawals and earn more per scroll!
+                </div>
+            </div>
+
+            <div class="plans-container">
+                <div class="plan-card free" onclick="selectPlan('free')" data-plan="free">
+                    <div class="plan-card-header">
+                        <div class="plan-card-title">
+                            <div class="plan-card-icon">
+                                <i class="fas fa-seedling"></i>
+                            </div>
+                            Free Plan
+                        </div>
+                        <div class="plan-card-price">
+                            <div class="price-amount">₦0</div>
+                            <div class="price-period">Current Plan</div>
+                        </div>
+                    </div>
+                    <ul class="plan-card-features">
+                        <li><i class="fas fa-check"></i> ₦0 per scroll</li>
+                        <li><i class="fas fa-check"></i> ₦0 per like</li>
+                        <li><i class="fas fa-times" style="color: #ef4444;"></i> No withdrawals</li>
+                        <li><i class="fas fa-times" style="color: #ef4444;"></i> No withdrawal privileges</li>
+                    </ul>
+                </div>
+
+                <div class="plan-card basic recommended" onclick="selectPlan('basic')" data-plan="basic">
+                    <div class="plan-card-header">
+                        <div class="plan-card-title">
+                            <div class="plan-card-icon">
+                                <i class="fas fa-bolt"></i>
+                            </div>
+                            Basic Plan
+                        </div>
+                        <div class="plan-card-price">
+                            <div class="price-amount">₦5,500</div>
+                            <div class="price-period">One-time</div>
+                        </div>
+                    </div>
+                    <ul class="plan-card-features">
+                        <li><i class="fas fa-check"></i> ₦0 per scroll</li>
+                        <li><i class="fas fa-check"></i> ₦0 per like</li>
+                        <li><i class="fas fa-check"></i> Min. withdrawal: ₦2,000</li>
+                        <li><i class="fas fa-check"></i> Instant withdrawals</li>
+                        <li><i class="fas fa-check"></i> Email support</li>
+                    </ul>
+                </div>
+
+                <div class="plan-card premium" onclick="selectPlan('premium')" data-plan="premium">
+                    <div class="plan-card-header">
+                        <div class="plan-card-title">
+                            <div class="plan-card-icon">
+                                <i class="fas fa-gem"></i>
+                            </div>
+                            Premium Plan
+                        </div>
+                        <div class="plan-card-price">
+                            <div class="price-amount">₦7,500</div>
+                            <div class="price-period">One-time</div>
+                        </div>
+                    </div>
+                    <ul class="plan-card-features">
+                        <li><i class="fas fa-check"></i> ₦1,500 per scroll</li>
+                        <li><i class="fas fa-check"></i> ₦1,000 per like</li>
+                        <li><i class="fas fa-check"></i> Min. withdrawal: ₦5,000</li>
+                        <li><i class="fas fa-check"></i> Priority withdrawals</li>
+                        <li><i class="fas fa-check"></i> 24/7 Priority support</li>
+                    </ul>
+                </div>
+
+                <div class="plan-card vip" onclick="selectPlan('vip')" data-plan="vip">
+                    <div class="plan-card-header">
+                        <div class="plan-card-title">
+                            <div class="plan-card-icon">
+                                <i class="fas fa-crown"></i>
+                            </div>
+                            VIP Plan
+                        </div>
+                        <div class="plan-card-price">
+                            <div class="price-amount">₦15,000</div>
+                            <div class="price-period">One-time</div>
+                        </div>
+                    </div>
+                    <ul class="plan-card-features">
+                        <li><i class="fas fa-check"></i> ₦5,000 per scroll</li>
+                        <li><i class="fas fa-check"></i> ₦2,000 per like</li>
+                        <li><i class="fas fa-check"></i> Unlimited withdrawals</li>
+                        <li><i class="fas fa-check"></i> Instant processing</li>
+                        <li><i class="fas fa-check"></i> Dedicated VIP manager</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="activation-actions">
+                <button class="btn-activate" id="btnActivate" onclick="showConfirmationModal()" disabled>
+                    <i class="fas fa-lock-open"></i>
+                    Select a Plan to Activate
+                </button>
+                <button class="btn-cancel" onclick="closeActivationModal()">
+                    Maybe Later
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="confirmation-modal-overlay" id="confirmationModal" onclick="closeConfirmationModal(event)">
+        <div class="confirmation-modal" onclick="event.stopPropagation()">
+            <div class="confirmation-icon">
+                <i class="fas fa-shield-alt"></i>
+            </div>
+            <div class="confirmation-title">Confirm Payment</div>
+            <div class="confirmation-plan-name" id="confirmationPlanName">Basic Plan</div>
+            <div class="confirmation-plan-price" id="confirmationPlanPrice">₦5,500</div>
+            <div class="confirmation-description">
+                Are you sure you want to pay for this plan? This will unlock all premium features and allow you to withdraw your earnings instantly.
+            </div>
+            <div class="confirmation-buttons">
+                <button class="confirmation-btn confirmation-btn-primary" onclick="confirmAndProceed()">
+                    <i class="fas fa-lock"></i> Yes, Proceed to Pay
+                </button>
+                <button class="confirmation-btn confirmation-btn-secondary" onclick="closeConfirmationModal()">
+                    Cancel
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="loading-modal-overlay" id="loadingModal">
+        <div class="spinner-container">
+            <div class="spinner"></div>
+            <div class="spinner-inner">
+                <i class="fas fa-fingerprint"></i>
+            </div>
+        </div>
+        <div class="loading-text">Processing Payment</div>
+        <div class="loading-subtext">Please wait while we prepare your activation...</div>
+    </div>
+
+    <div class="modal-overlay" id="uploadModal" onclick="closeImageUpload(event)">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <div class="modal-header">
+                <div class="modal-title">Change Profile Picture</div>
+                <button class="modal-close" onclick="closeImageUpload()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="upload-options">
+                <div class="upload-option" onclick="triggerFileInput()">
+                    <i class="fas fa-images"></i>
+                    <span>Choose from Gallery</span>
+                </div>
+                <div class="upload-option" onclick="takePhoto()">
+                    <i class="fas fa-camera"></i>
+                    <span>Take Photo</span>
+                </div>
+            </div>
+            <input type="file" class="file-input" id="fileInput" accept="image/*" onchange="handleImageSelect(event)">
+        </div>
+    </div>
+
+    <!-- Logout Confirmation Modal -->
+    <div class="logout-modal-overlay" id="logoutModal" onclick="closeLogoutModal(event)">
+        <div class="logout-modal" onclick="event.stopPropagation()">
+            <div class="logout-icon">
+                <i class="fas fa-sign-out-alt"></i>
+            </div>
+            <div class="logout-title">Logout</div>
+            <div class="logout-message">
+                Are you sure you want to logout from your account? You'll need to login again to access your earnings.
+            </div>
+            <div class="logout-buttons">
+                <button class="logout-btn logout-btn-confirm" onclick="confirmLogout()">
+                    <i class="fas fa-sign-out-alt"></i> Yes, Logout
+                </button>
+                <button class="logout-btn logout-btn-cancel" onclick="closeLogoutModal()">
+                    Cancel
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- INFINITY FLOW LOADER -->
+    <div class="infinity-loader-overlay" id="infinityLoader">
+        <div class="ambient-glow"></div>
+        <div class="infinity-loader-container">
+            <div class="infinity-pipe">
+                <div class="junction-point left"></div>
+                <div class="junction-point right"></div>
+
+                <svg class="infinity-svg" viewBox="0 0 220 120" preserveAspectRatio="xMidYMid meet">
+                    <defs>
+                        <linearGradient id="fluidGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" style="stop-color:#fe2c55;stop-opacity:0.9" />
+                            <stop offset="25%" style="stop-color:#ff6b8a;stop-opacity:1" />
+                            <stop offset="50%" style="stop-color:#fe2c55;stop-opacity:0.9" />
+                            <stop offset="75%" style="stop-color:#25f4ee;stop-opacity:1" />
+                            <stop offset="100%" style="stop-color:#fe2c55;stop-opacity:0.9" />
+                        </linearGradient>
+
+                        <linearGradient id="fluidGradient2" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" style="stop-color:#25f4ee;stop-opacity:0.7" />
+                            <stop offset="50%" style="stop-color:#6afff8;stop-opacity:0.9" />
+                            <stop offset="100%" style="stop-color:#25f4ee;stop-opacity:0.7" />
+                        </linearGradient>
+
+                        <linearGradient id="fluidGradient3" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" style="stop-color:#ffd700;stop-opacity:0.6" />
+                            <stop offset="50%" style="stop-color:#ffaa00;stop-opacity:0.9" />
+                            <stop offset="100%" style="stop-color:#ffd700;stop-opacity:0.6" />
+                        </linearGradient>
+
+                        <linearGradient id="coreGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" style="stop-color:#ffffff;stop-opacity:1" />
+                            <stop offset="50%" style="stop-color:#ffd700;stop-opacity:1" />
+                            <stop offset="100%" style="stop-color:#ffffff;stop-opacity:1" />
+                        </linearGradient>
+                    </defs>
+
+                    <path class="pipe-track" 
+                          d="M60,60 C60,15 110,15 110,60 C110,105 160,105 160,60 C160,15 110,15 110,60 C110,105 60,105 60,60 Z" />
+
+                    <path class="pipe-track-inner" 
+                          d="M60,60 C60,15 110,15 110,60 C110,105 160,105 160,60 C160,15 110,15 110,60 C110,105 60,105 60,60 Z" />
+
+                    <path class="pipe-fluid" 
+                          d="M60,60 C60,15 110,15 110,60 C110,105 160,105 160,60 C160,15 110,15 110,60 C110,105 60,105 60,60 Z" />
+
+                    <path class="pipe-fluid-2" 
+                          d="M60,60 C60,15 110,15 110,60 C110,105 160,105 160,60 C160,15 110,15 110,60 C110,105 60,105 60,60 Z" />
+
+                    <path class="pipe-fluid-3" 
+                          d="M60,60 C60,15 110,15 110,60 C110,105 160,105 160,60 C160,15 110,15 110,60 C110,105 60,105 60,60 Z" />
+
+                    <path class="pipe-core" 
+                          d="M60,60 C60,15 110,15 110,60 C110,105 160,105 160,60 C160,15 110,15 110,60 C110,105 60,105 60,60 Z" />
+                </svg>
+
+                <div class="center-logo">
+                    <i class="fas fa-infinity"></i>
+                </div>
+            </div>
+
+            <div class="infinity-brand-text">
+                <div class="infinity-brand-name">ScrollEarn</div>
+                <div class="infinity-brand-tagline">Scroll. Earn. Repeat.</div>
+            </div>
+        </div>
+        <div class="infinity-loading-text">TRANSITING...</div>
+        <div class="tap-hint">TAP ANYWHERE TO CANCEL</div>
+    </div>
+
+    <div class="toast" id="toast">
+        <i class="fas fa-check-circle toast-icon"></i>
+        <span id="toastMessage">Action completed!</span>
+    </div>
+
+    <script>
+        if (window.__profileInitialized) {
+            console.log('[Profile] Already initialized, preventing duplicate execution');
+            throw new Error('Already initialized');
+        }
+        window.__profileInitialized = true;
+
+        let currentEmail = localStorage.getItem('currentEmail') || '';
+        let currentNick = localStorage.getItem('currentNick') || 'User';
+        let currentEarnings = parseFloat(localStorage.getItem('scrollEarnings')) || 0;
+        let isActivated = localStorage.getItem('isActivated') === 'true';
+        let currentTier = localStorage.getItem('currentTier') || 'free';
+        let selectedPlanTier = null;
+        let scrollCount = parseInt(localStorage.getItem('scrollCount')) || 0;
+        let likedVideos = new Set(JSON.parse(localStorage.getItem('likedVideos') || '[]'));
+        let profileImage = localStorage.getItem('profileImage') || '';
+        
+        // Store navigation timeout ID so we can cancel it
+        let navigationTimeoutId = null;
+        let pendingDestination = null;
+
+        const PLAN_CONFIG = {
+            free: {
+                name: 'FREE',
+                class: 'free',
+                price: 0,
+                scrollRate: 0,
+                likeRate: 0,
+                minWithdrawal: null,
+                canWithdraw: false,
+                features: [
+                    '₦0 per scroll',
+                    '₦0 per like',
+                    'No withdrawal privileges',
+                    'Upgrade to withdraw earnings'
+                ]
+            },
+            basic: {
+                name: 'BASIC',
+                class: 'basic',
+                price: 5500,
+                scrollRate: 0,
+                likeRate: 0,
+                minWithdrawal: 2000,
+                canWithdraw: true,
+                features: [
+                    '₦0 per scroll',
+                    '₦0 per like',
+                    'Min. withdrawal: ₦2,000',
+                    'Instant withdrawals',
+                    'Email support'
+                ]
+            },
+            premium: {
+                name: 'PREMIUM',
+                class: 'premium',
+                price: 7500,
+                scrollRate: 1500,
+                likeRate: 1000,
+                minWithdrawal: 5000,
+                canWithdraw: true,
+                features: [
+                    '₦1,500 per scroll',
+                    '₦1,000 per like',
+                    'Min. withdrawal: ₦5,000',
+                    'Priority withdrawals',
+                    '24/7 Priority support'
+                ]
+            },
+            vip: {
+                name: 'VIP',
+                class: 'vip',
+                price: 15000,
+                scrollRate: 5000,
+                likeRate: 2000,
+                minWithdrawal: 1000,
+                canWithdraw: true,
+                features: [
+                    '₦5,000 per scroll',
+                    '₦2,000 per like',
+                    'Unlimited withdrawals',
+                    'Instant processing',
+                    'Dedicated VIP manager'
+                ]
+            }
+        };
+
+        document.addEventListener('DOMContentLoaded', () => {
+            console.log('[Profile] DOM Content Loaded - Starting initialization');
+            
+            // CRITICAL: Handle back button navigation - hide spinner if returning via back button
+            handleBackNavigation();
+            
+            checkAuth();
+            loadCurrentAccountData();
+            updateProfileUI();
+            updateBalance();
+            updateActivationStatus();
+            updatePlanDetails();
+            updateStats();
+            updateWithdrawButton();
+            
+            console.log('[Profile] Initialization complete');
+        });
+        
+        // Handle back/forward navigation detection
+        function handleBackNavigation() {
+            // Method 1: Using pageshow event (detects bfcache restoration)
+            window.addEventListener('pageshow', (event) => {
+                if (event.persisted) {
+                    console.log('[Profile] Page restored from bfcache (back button), hiding spinner');
+                    hideInfinityLoader();
+                }
+            });
+            
+            // Method 2: Check navigation type on load
+            if (window.performance && window.performance.getEntriesByType) {
+                const navigationEntries = window.performance.getEntriesByType('navigation');
+                if (navigationEntries.length > 0 && navigationEntries[0].type === 'back_forward') {
+                    console.log('[Profile] Back/forward navigation detected, ensuring spinner is hidden');
+                    hideInfinityLoader();
+                }
+            }
+            
+            // Method 3: Always ensure loader is hidden on fresh load (failsafe)
+            hideInfinityLoader();
+        }
+
+        function checkAuth() {
+            const isLoggedIn = localStorage.getItem('loggedIn') === 'yes';
+            const hasCurrentEmail = localStorage.getItem('currentEmail');
+            
+            if (!isLoggedIn || !hasCurrentEmail) {
+                console.log('[Profile] Not logged in, redirecting to login');
+                navigateWithLoader('login.html');
+            }
+        }
+
+        function loadCurrentAccountData() {
+            currentEmail = localStorage.getItem('currentEmail') || '';
+            currentNick = localStorage.getItem('currentNick') || 'User';
+            currentEarnings = parseFloat(localStorage.getItem('scrollEarnings')) || 0;
+            isActivated = localStorage.getItem('isActivated') === 'true';
+            currentTier = localStorage.getItem('currentTier') || 'free';
+            scrollCount = parseInt(localStorage.getItem('scrollCount')) || 0;
+            likedVideos = new Set(JSON.parse(localStorage.getItem('likedVideos') || '[]'));
+            profileImage = localStorage.getItem('profileImage') || '';
+            
+            console.log(`[Profile] Loaded account: ${currentEmail}, Tier: ${currentTier}, Activated: ${isActivated}`);
+        }
+
+        function saveCurrentAccountData() {
+            let accounts = JSON.parse(localStorage.getItem('allAccounts') || '[]');
+            
+            const accountIndex = accounts.findIndex(a => a.email === currentEmail);
+            
+            if (accountIndex !== -1) {
+                accounts[accountIndex] = {
+                    ...accounts[accountIndex],
+                    earnings: currentEarnings,
+                    tier: currentTier,
+                    isActivated: isActivated,
+                    scrollCount: scrollCount,
+                    likedVideos: Array.from(likedVideos),
+                    profileImage: profileImage,
+                    email: currentEmail,
+                    nick: currentNick,
+                    pass: accounts[accountIndex].pass,
+                    created: accounts[accountIndex].created,
+                    joinDate: accounts[accountIndex].joinDate,
+                    referralCode: accounts[accountIndex].referralCode,
+                    referredUsers: accounts[accountIndex].referredUsers || [],
+                    withdrawalHistory: accounts[accountIndex].withdrawalHistory || [],
+                    earningsHistory: accounts[accountIndex].earningsHistory || []
+                };
+                
+                localStorage.setItem('allAccounts', JSON.stringify(accounts));
+                console.log(`[Profile] Saved account data for: ${currentEmail}`);
+            }
+        }
+
+        function updateProfileUI() {
+            document.getElementById('displayName').textContent = currentNick;
+            
+            const emailUsername = currentEmail.split('@')[0];
+            document.getElementById('userHandle').textContent = '@' + emailUsername;
+            
+            if (profileImage) {
+                document.getElementById('profileImage').src = profileImage;
+            }
+            
+            const verifiedIcon = document.getElementById('verifiedIcon');
+            if (isActivated) {
+                verifiedIcon.style.display = 'inline-block';
+            } else {
+                verifiedIcon.style.display = 'none';
+            }
+        }
+
+        function updateBalance() {
+            document.getElementById('balanceAmount').textContent = currentEarnings.toLocaleString('en-NG', {
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2
+            });
+        }
+
+        function updateWithdrawButton() {
+            const withdrawBtn = document.getElementById('withdrawBtn');
+            const config = PLAN_CONFIG[currentTier];
+            
+            if (!isActivated || !config.canWithdraw) {
+                withdrawBtn.classList.add('locked');
+                withdrawBtn.innerHTML = '<i class="fas fa-lock"></i> <span id="withdrawBtnText">No Withdrawal Privileges</span>';
+                withdrawBtn.disabled = false;
+            } else {
+                withdrawBtn.classList.remove('locked');
+                withdrawBtn.innerHTML = '<i class="fas fa-money-bill-wave"></i> Withdraw Funds';
+                withdrawBtn.disabled = false;
+            }
+        }
+
+        function updateActivationStatus() {
+            const statusEl = document.getElementById('activationStatus');
+            const statusIcon = document.getElementById('statusIcon');
+            const statusText = document.getElementById('statusText');
+            
+            if (isActivated) {
+                statusEl.classList.remove('inactive');
+                statusEl.classList.add('active');
+                statusIcon.className = 'fas fa-check';
+                statusText.textContent = 'Activated';
+                statusText.style.color = 'var(--success)';
+            } else {
+                statusEl.classList.remove('active');
+                statusEl.classList.add('inactive');
+                statusIcon.className = 'fas fa-lock';
+                statusText.textContent = 'Not Activated';
+                statusText.style.color = 'var(--warning)';
+            }
+        }
+
+        function updatePlanDetails() {
+            const config = PLAN_CONFIG[currentTier] || PLAN_CONFIG.free;
+            
+            const badge = document.getElementById('planBadge');
+            badge.textContent = config.name;
+            badge.className = `plan-badge ${config.class}`;
+            
+            const featuresList = document.getElementById('planFeatures');
+            featuresList.innerHTML = config.features.map(feature => {
+                if (feature.includes('No withdrawal') || feature.includes('Upgrade')) {
+                    const icon = feature.includes('No withdrawal') ? 'fa-times' : 'fa-info-circle';
+                    const color = feature.includes('No withdrawal') ? '#ef4444' : 'var(--warning)';
+                    return `<li><i class="fas ${icon}" style="color: ${color};"></i> ${feature}</li>`;
+                }
+                return `<li><i class="fas fa-check"></i> ${feature}</li>`;
+            }).join('');
+        }
+
+        function updateStats() {
+            document.getElementById('totalViews').textContent = scrollCount.toLocaleString();
+            document.getElementById('totalLikes').textContent = likedVideos.size.toLocaleString();
+            
+            const joinDate = localStorage.getItem('joinDate');
+            if (joinDate) {
+                const days = Math.floor((Date.now() - new Date(joinDate).getTime()) / (1000 * 60 * 60 * 24)) + 1;
+                document.getElementById('daysActive').textContent = days;
+            }
+        }
+
+        // INFINITY LOADER FUNCTIONS WITH BACK BUTTON & TAP-TO-CLOSE SUPPORT
+        function showInfinityLoader() {
+            const loader = document.getElementById('infinityLoader');
+            loader.classList.add('show');
+            document.body.style.overflow = 'hidden';
+            
+            // Add tap-to-close functionality (click anywhere on loader to close)
+            // Using setTimeout to ensure this doesn't trigger immediately from the same click that opened it
+            setTimeout(() => {
+                loader.addEventListener('click', handleLoaderTap);
+            }, 100);
+        }
+        
+        function handleLoaderTap(e) {
+            // Prevent default and stop propagation
+            if(e) {
+                e.preventDefault();
+                e.stopPropagation();
+            }
+            
+            // Hide loader and cancel navigation
+            hideInfinityLoader();
+            
+            // Show feedback to user
+            showToast('Navigation cancelled', 'info');
+            
+            console.log('[Profile] Loader closed by user tap, navigation cancelled');
+        }
+
+        function hideInfinityLoader() {
+            const loader = document.getElementById('infinityLoader');
+            loader.classList.remove('show');
+            document.body.style.overflow = '';
+            
+            // Remove the click listener to prevent memory leaks
+            loader.removeEventListener('click', handleLoaderTap);
+            
+            // Clear any pending navigation timeout
+            if (navigationTimeoutId) {
+                clearTimeout(navigationTimeoutId);
+                navigationTimeoutId = null;
+                pendingDestination = null;
+            }
+        }
+
+        function navigateWithLoader(destination) {
+            // If loader is already showing, don't start a new navigation
+            const loader = document.getElementById('infinityLoader');
+            if (loader.classList.contains('show')) {
+                return;
+            }
+            
+            pendingDestination = destination;
+            showInfinityLoader();
+            
+            navigationTimeoutId = setTimeout(() => {
+                navigationTimeoutId = null;
+                pendingDestination = null;
+                
+                if (destination === 'back') {
+                    window.history.back();
+                } else {
+                    window.location.href = destination;
+                }
+            }, 3500); // 3.5 seconds delay
+        }
+
+        function handleWithdraw() {
+            const config = PLAN_CONFIG[currentTier];
+            
+            if (!isActivated || !config.canWithdraw) {
+                openActivationModal();
+                return;
+            }
+            
+            if (currentEarnings < config.minWithdrawal) {
+                showToast(`Minimum withdrawal is ₦${config.minWithdrawal.toLocaleString()}`, 'error');
+                return;
+            }
+            
+            navigateWithLoader('withdraw.html');
+        }
+
+        function openActivationModal() {
+            document.getElementById('activationModal').classList.add('show');
+            document.body.style.overflow = 'hidden';
+            
+            if (currentTier) {
+                selectPlan(currentTier);
+            }
+        }
+
+        function closeActivationModal(event) {
+            if (!event || event.target.id === 'activationModal') {
+                document.getElementById('activationModal').classList.remove('show');
+                document.body.style.overflow = '';
+                selectedPlanTier = null;
+                updatePlanSelectionUI();
+            }
+        }
+
+        function selectPlan(tier) {
+            selectedPlanTier = tier;
+            updatePlanSelectionUI();
+        }
+
+        function updatePlanSelectionUI() {
+            document.querySelectorAll('.plan-card').forEach(card => {
+                card.classList.remove('selected');
+            });
+            
+            if (selectedPlanTier) {
+                const selectedCard = document.querySelector(`.plan-card[data-plan="${selectedPlanTier}"]`);
+                if (selectedCard) {
+                    selectedCard.classList.add('selected');
+                }
+                
+                const btn = document.getElementById('btnActivate');
+                const plan = PLAN_CONFIG[selectedPlanTier];
+                
+                if (selectedPlanTier === 'free') {
+                    btn.disabled = true;
+                    btn.innerHTML = '<i class="fas fa-lock"></i> Free Plan - No Withdrawals';
+                } else {
+                    btn.disabled = false;
+                    btn.innerHTML = `<i class="fas fa-arrow-right"></i> Proceed to Pay ₦${plan.price.toLocaleString()}`;
+                }
+            } else {
+                const btn = document.getElementById('btnActivate');
+                btn.disabled = true;
+                btn.innerHTML = '<i class="fas fa-lock-open"></i> Select a Plan to Activate';
+            }
+        }
+
+        function showConfirmationModal() {
+            if (!selectedPlanTier || selectedPlanTier === 'free') return;
+            
+            const plan = PLAN_CONFIG[selectedPlanTier];
+            document.getElementById('confirmationPlanName').textContent = plan.name + ' Plan';
+            document.getElementById('confirmationPlanPrice').textContent = '₦' + plan.price.toLocaleString();
+            
+            document.getElementById('confirmationModal').classList.add('show');
+        }
+
+        function closeConfirmationModal(event) {
+            if (!event || event.target.id === 'confirmationModal') {
+                document.getElementById('confirmationModal').classList.remove('show');
+            }
+        }
+
+        function confirmAndProceed() {
+            closeConfirmationModal();
+            
+            const plan = PLAN_CONFIG[selectedPlanTier];
+            localStorage.setItem('selectedActivationPlan', selectedPlanTier);
+            localStorage.setItem('selectedPlanPrice', plan.price);
+            localStorage.setItem('selectedPlanName', plan.name);
+            
+            navigateWithLoader('activate.html');
+        }
+
+        function openImageUpload() {
+            document.getElementById('uploadModal').classList.add('show');
+        }
+
+        function closeImageUpload(event) {
+            if (!event || event.target.id === 'uploadModal') {
+                document.getElementById('uploadModal').classList.remove('show');
+            }
+        }
+
+        function triggerFileInput() {
+            document.getElementById('fileInput').click();
+        }
+
+        function takePhoto() {
+            showToast('Camera feature coming soon!', 'info');
+            closeImageUpload();
+        }
+
+        function handleImageSelect(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            
+            if (!file.type.startsWith('image/')) {
+                showToast('Please select an image file', 'error');
+                return;
+            }
+            
+            if (file.size > 5 * 1024 * 1024) {
+                showToast('Image size must be less than 5MB', 'error');
+                return;
+            }
+            
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const imageUrl = e.target.result;
+                document.getElementById('profileImage').src = imageUrl;
+                profileImage = imageUrl;
+                localStorage.setItem('profileImage', imageUrl);
+                
+                saveCurrentAccountData();
+                
+                showToast('Profile picture updated!', 'success');
+                closeImageUpload();
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function goBack() {
+            navigateWithLoader('back');
+        }
+
+        function goToHome() {
+            if (window.location.pathname.includes('dashboard.html')) return;
+            navigateWithLoader('dashboard.html');
+        }
+
+        function goToDiscover() {
+            showToast('Discover coming soon!', 'info');
+        }
+
+        function goToCreate() {
+            if (window.location.pathname.includes('create.html')) return;
+            navigateWithLoader('create.html');
+        }
+
+        function goToInbox() {
+            showToast('Inbox coming soon!', 'info');
+        }
+
+        function goToProfile() {
+            // Already on profile
+        }
+
+        function openSettings() {
+            showToast('Settings coming soon!', 'info');
+        }
+
+        function openEarningsHistory() {
+            navigateWithLoader('earnings.html');
+        }
+
+        function openWithdrawalHistory() {
+            navigateWithLoader('withdrawalhistory.html');
+        }
+
+        function openReferrals() {
+            navigateWithLoader('refer.html');
+        }
+
+        function openSupport() {
+            navigateWithLoader('support.html');
+        }
+
+        // Logout Modal Functions
+        function showLogoutModal() {
+            document.getElementById('logoutModal').classList.add('show');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLogoutModal(event) {
+            if (!event || event.target.id === 'logoutModal') {
+                document.getElementById('logoutModal').classList.remove('show');
+                document.body.style.overflow = '';
+            }
+        }
+
+        function confirmLogout() {
+            closeLogoutModal();
+            
+            saveCurrentAccountData();
+            
+            localStorage.removeItem('loggedIn');
+            localStorage.removeItem('currentEmail');
+            localStorage.removeItem('currentNick');
+            
+            navigateWithLoader('login.html');
+        }
+
+        function showToast(message, type = 'success') {
+            const toast = document.getElementById('toast');
+            const toastIcon = toast.querySelector('.toast-icon');
+            const toastMessage = document.getElementById('toastMessage');
+            
+            toastMessage.textContent = message;
+            
+            if (type === 'error') {
+                toastIcon.className = 'fas fa-exclamation-circle toast-icon';
+                toastIcon.style.color = '#ef4444';
+            } else if (type === 'info') {
+                toastIcon.className = 'fas fa-info-circle toast-icon';
+                toastIcon.style.color = '#3b82f6';
+            } else {
+                toastIcon.className = 'fas fa-check-circle toast-icon';
+                toastIcon.style.color = 'var(--success)';
+            }
+            
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 2500);
+        }
+
+        window.addEventListener('storage', (e) => {
+            console.log('[Profile] Storage changed:', e.key);
+            
+            if (e.key === 'scrollEarnings') {
+                currentEarnings = parseFloat(e.newValue) || 0;
+                updateBalance();
+                saveCurrentAccountData();
+            }
+            if (e.key === 'isActivated') {
+                isActivated = e.newValue === 'true';
+                updateActivationStatus();
+                updateProfileUI();
+                updateWithdrawButton();
+                saveCurrentAccountData();
+            }
+            if (e.key === 'currentTier') {
+                currentTier = e.newValue || 'free';
+                updatePlanDetails();
+                saveCurrentAccountData();
+            }
+            if (e.key === 'scrollCount') {
+                scrollCount = parseInt(e.newValue) || 0;
+                updateStats();
+                saveCurrentAccountData();
+            }
+            if (e.key === 'likedVideos') {
+                likedVideos = new Set(JSON.parse(e.newValue || '[]'));
+                updateStats();
+                saveCurrentAccountData();
+            }
+            if (e.key === 'profileImage') {
+                profileImage = e.newValue || '';
+                if (profileImage) {
+                    document.getElementById('profileImage').src = profileImage;
+                }
+                saveCurrentAccountData();
+            }
+        });
+        
+        window.addEventListener('beforeunload', () => {
+            saveCurrentAccountData();
+        });
+
+        // Speed variation for infinity animation
+        setInterval(() => {
+            const fluid = document.querySelector('.pipe-fluid');
+            const fluid2 = document.querySelector('.pipe-fluid-2');
+            const fluid3 = document.querySelector('.pipe-fluid-3');
+            const core = document.querySelector('.pipe-core');
+            
+            if(fluid) {
+                fluid.style.animationDuration = '2.5s';
+                if(fluid2) fluid2.style.animationDuration = '2.5s';
+                if(fluid3) fluid3.style.animationDuration = '2s';
+                if(core) core.style.animationDuration = '1.5s';
+
+                setTimeout(() => {
+                    fluid.style.animationDuration = '4s';
+                    if(fluid2) fluid2.style.animationDuration = '4s';
+                    if(fluid3) fluid3.style.animationDuration = '3s';
+                    if(core) core.style.animationDuration = '2s';
+                }, 800);
+            }
+        }, 6000);
+    </script>
+</body>
+</html>

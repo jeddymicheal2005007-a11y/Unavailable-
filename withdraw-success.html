@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>ScrollEarn Pro - Withdrawal Successful</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        :root {
+            --primary: #fe2c55;
+            --primary-dark: #e02648;
+            --secondary: #25f4ee;
+            --accent: #ffd700;
+            --dark: #0a0a0f;
+            --darker: #050508;
+            --card: #12121a;
+            --light: #ffffff;
+            --gray: #8a8b91;
+            --gray-light: #b0b1b5;
+            --success: #00d084;
+            --success-dark: #00a859;
+            --warning: #ffa500;
+            --gradient-primary: linear-gradient(135deg, #fe2c55 0%, #ff6b6b 100%);
+            --gradient-secondary: linear-gradient(135deg, #25f4ee 0%, #00d084 100%);
+            --gradient-gold: linear-gradient(135deg, #ffd700 0%, #ffaa00 100%);
+            --shadow-glow: 0 0 30px rgba(254, 44, 85, 0.3);
+            --shadow-card: 0 10px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--darker);
+            color: var(--light);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .app-container {
+            max-width: 414px;
+            margin: 0 auto;
+            min-height: 100vh;
+            position: relative;
+            padding-bottom: 100px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        /* Success Animation */
+        .success-container {
+            text-align: center;
+            animation: fadeInUp 0.6s ease;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .success-icon-wrapper {
+            position: relative;
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 30px;
+        }
+
+        .success-circle {
+            width: 120px;
+            height: 120px;
+            background: var(--gradient-secondary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 60px;
+            color: white;
+            box-shadow: 0 0 40px rgba(37, 244, 238, 0.4);
+            animation: scaleIn 0.5s ease;
+        }
+
+        @keyframes scaleIn {
+            0% { transform: scale(0); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        .success-particles {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 200px;
+            height: 200px;
+            pointer-events: none;
+        }
+
+        .particle {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            background: var(--success);
+            border-radius: 50%;
+            animation: particle 1s ease-out forwards;
+        }
+
+        @keyframes particle {
+            0% {
+                transform: translate(-50%, -50%) scale(1);
+                opacity: 1;
+            }
+            100% {
+                transform: translate(var(--tx), var(--ty)) scale(0);
+                opacity: 0;
+            }
+        }
+
+        .success-title {
+            font-size: 28px;
+            font-weight: 800;
+            margin-bottom: 12px;
+            background: var(--gradient-secondary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .success-subtitle {
+            font-size: 16px;
+            color: var(--gray-light);
+            margin-bottom: 40px;
+        }
+
+        /* Receipt Card */
+        .receipt-card {
+            background: var(--card);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 24px;
+            padding: 28px;
+            width: 100%;
+            margin-bottom: 30px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .receipt-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--gradient-secondary);
+        }
+
+        .receipt-header {
+            text-align: center;
+            margin-bottom: 24px;
+            padding-bottom: 20px;
+            border-bottom: 1px dashed rgba(255, 255, 255, 0.1);
+        }
+
+        .receipt-label {
+            font-size: 12px;
+            color: var(--gray);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+
+        .receipt-amount {
+            font-size: 42px;
+            font-weight: 800;
+            color: var(--success);
+        }
+
+        .receipt-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .receipt-row:last-child {
+            border-bottom: none;
+        }
+
+        .receipt-key {
+            font-size: 14px;
+            color: var(--gray);
+        }
+
+        .receipt-value {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--light);
+            text-align: right;
+        }
+
+        .receipt-value.success {
+            color: var(--success);
+        }
+
+        /* Buttons */
+        .action-buttons {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 18px;
+            border-radius: 16px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            border: none;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .btn:active {
+            transform: scale(0.98);
+        }
+
+        .btn-primary {
+            background: var(--gradient-primary);
+            color: white;
+            box-shadow: 0 4px 20px rgba(254, 44, 85, 0.3);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--light);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Confetti */
+        .confetti-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 1000;
+        }
+
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            animation: confetti-fall 3s ease-out forwards;
+        }
+
+        @keyframes confetti-fall {
+            0% {
+                transform: translateY(-100px) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        /* Bottom Nav */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 80px;
+            background: rgba(5, 5, 8, 0.95);
+            backdrop-filter: blur(30px);
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            z-index: 100;
+            padding-bottom: env(safe-area-inset-bottom);
+            max-width: 414px;
+            margin: 0 auto;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+            cursor: pointer;
+            color: var(--gray);
+            font-size: 11px;
+            font-weight: 500;
+            text-decoration: none;
+        }
+
+        .nav-item i {
+            font-size: 24px;
+        }
+
+        .nav-item.active {
+            color: var(--light);
+        }
+
+        .nav-item.add {
+            background: var(--gradient-primary);
+            width: 60px;
+            height: 48px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 26px;
+            margin-top: -20px;
+            border: 4px solid var(--dark);
+            box-shadow: var(--shadow-glow);
+        }
+
+        .processing-text {
+            font-size: 14px;
+            color: var(--gray);
+            margin-top: 20px;
+        }
+
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 3px solid rgba(255,255,255,0.1);
+            border-top-color: var(--success);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="confetti-container" id="confettiContainer"></div>
+
+    <div class="app-container" id="appContainer">
+        <!-- Processing State -->
+        <div id="processingState" style="text-align: center;">
+            <div class="spinner"></div>
+            <div class="processing-text">Finalizing your withdrawal...</div>
+        </div>
+
+        <!-- Success State (Hidden initially) -->
+        <div id="successState" style="display: none; width: 100%;">
+            <div class="success-container">
+                <div class="success-icon-wrapper">
+                    <div class="success-circle">
+                        <i class="fas fa-check"></i>
+                    </div>
+                    <div class="success-particles" id="particles"></div>
+                </div>
+
+                <div class="success-title">Withdrawal Successful!</div>
+                <div class="success-subtitle">Your funds are on the way</div>
+
+                <div class="receipt-card">
+                    <div class="receipt-header">
+                        <div class="receipt-label">Amount Withdrawn</div>
+                        <div class="receipt-amount" id="displayAmount">₦0.00</div>
+                    </div>
+
+                    <div class="receipt-row">
+                        <span class="receipt-key">Bank</span>
+                        <span class="receipt-value" id="displayBank">--</span>
+                    </div>
+
+                    <div class="receipt-row">
+                        <span class="receipt-key">Account Number</span>
+                        <span class="receipt-value" id="displayAccount">--</span>
+                    </div>
+
+                    <div class="receipt-row">
+                        <span class="receipt-key">Account Name</span>
+                        <span class="receipt-value" id="displayName">--</span>
+                    </div>
+
+                    <div class="receipt-row">
+                        <span class="receipt-key">Transaction ID</span>
+                        <span class="receipt-value" id="displayTxId">--</span>
+                    </div>
+
+                    <div class="receipt-row">
+                        <span class="receipt-key">Status</span>
+                        <span class="receipt-value success">
+                            <i class="fas fa-check-circle"></i> Completed
+                        </span>
+                    </div>
+
+                    <div class="receipt-row">
+                        <span class="receipt-key">New Balance</span>
+                        <span class="receipt-value" id="displayBalance" style="color: var(--success);">₦0.00</span>
+                    </div>
+                </div>
+
+                <div class="action-buttons">
+                    <button class="btn btn-primary" onclick="goToDashboard()">
+                        <i class="fas fa-home"></i> Back to Dashboard
+                    </button>
+                    <button class="btn btn-secondary" onclick="goToProfile()">
+                        <i class="fas fa-user"></i> View Profile
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bottom Nav -->
+    <div class="bottom-nav">
+        <div class="nav-item" onclick="goToDashboard()">
+            <i class="fas fa-home"></i>
+            <span>Home</span>
+        </div>
+        <div class="nav-item" onclick="goToDiscover()">
+            <i class="fas fa-compass"></i>
+            <span>Discover</span>
+        </div>
+        <div class="nav-item add" onclick="goToCreate()">
+            <i class="fas fa-plus"></i>
+        </div>
+        <div class="nav-item" onclick="goToInbox()">
+            <i class="fas fa-comment-dots"></i>
+            <span>Inbox</span>
+        </div>
+        <div class="nav-item" onclick="goToProfile()">
+            <i class="fas fa-user"></i>
+            <span>Profile</span>
+        </div>
+    </div>
+
+    <script>
+        // State
+        let withdrawalData = null;
+        let currentEarnings = 0;
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            processWithdrawal();
+        });
+
+        function processWithdrawal() {
+            // Get pending withdrawal data
+            const pendingData = localStorage.getItem('pendingWithdrawal');
+            
+            if (!pendingData) {
+                // No pending withdrawal, redirect back
+                window.location.href = 'withdraw.html';
+                return;
+            }
+
+            withdrawalData = JSON.parse(pendingData);
+            const amount = parseFloat(withdrawalData.amount);
+
+            // Get current earnings
+            currentEarnings = parseFloat(localStorage.getItem('scrollEarnings')) || 0;
+
+            // Validate sufficient balance
+            if (currentEarnings < amount) {
+                alert('Insufficient balance for this withdrawal');
+                localStorage.removeItem('pendingWithdrawal');
+                window.location.href = 'withdraw.html';
+                return;
+            }
+
+            // Deduct amount from localStorage
+            const newBalance = currentEarnings - amount;
+            localStorage.setItem('scrollEarnings', newBalance.toString());
+
+            // Store transaction history (optional)
+            saveTransactionHistory(withdrawalData, newBalance);
+
+            // Simulate processing delay for realism
+            setTimeout(() => {
+                showSuccessState(newBalance);
+            }, 1500);
+        }
+
+        function saveTransactionHistory(data, newBalance) {
+            const transactions = JSON.parse(localStorage.getItem('transactions') || '[]');
+            const transaction = {
+                id: 'TXN' + Date.now(),
+                type: 'withdrawal',
+                amount: data.amount,
+                bank: data.bank,
+                accountNumber: data.accountNumber,
+                accountName: data.accountName,
+                timestamp: new Date().toISOString(),
+                status: 'completed',
+                balanceAfter: newBalance
+            };
+            transactions.unshift(transaction);
+            localStorage.setItem('transactions', JSON.stringify(transactions));
+        }
+
+        function showSuccessState(newBalance) {
+            document.getElementById('processingState').style.display = 'none';
+            document.getElementById('successState').style.display = 'block';
+
+            // Populate data
+            document.getElementById('displayAmount').textContent = '₦' + parseFloat(withdrawalData.amount).toLocaleString('en-NG', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+            document.getElementById('displayBank').textContent = withdrawalData.bank;
+            document.getElementById('displayAccount').textContent = '****' + withdrawalData.accountNumber.slice(-4);
+            document.getElementById('displayName').textContent = withdrawalData.accountName;
+            document.getElementById('displayTxId').textContent = 'TXN' + Date.now().toString().slice(-8);
+            document.getElementById('displayBalance').textContent = '₦' + newBalance.toLocaleString('en-NG', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+            // Create particles
+            createParticles();
+
+            // Create confetti
+            createConfetti();
+
+            // Clear pending withdrawal
+            localStorage.removeItem('pendingWithdrawal');
+
+            // Notify other tabs of balance update
+            window.dispatchEvent(new StorageEvent('storage', {
+                key: 'scrollEarnings',
+                newValue: newBalance.toString()
+            }));
+        }
+
+        function createParticles() {
+            const container = document.getElementById('particles');
+            for (let i = 0; i < 12; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                const angle = (i / 12) * 360;
+                const distance = 80 + Math.random() * 40;
+                const tx = Math.cos(angle * Math.PI / 180) * distance + 'px';
+                const ty = Math.sin(angle * Math.PI / 180) * distance + 'px';
+                particle.style.setProperty('--tx', tx);
+                particle.style.setProperty('--ty', ty);
+                particle.style.animationDelay = (i * 0.05) + 's';
+                container.appendChild(particle);
+            }
+        }
+
+        function createConfetti() {
+            const container = document.getElementById('confettiContainer');
+            const colors = ['#fe2c55', '#25f4ee', '#ffd700', '#00d084', '#ff6b6b'];
+            
+            for (let i = 0; i < 50; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.left = Math.random() * 100 + '%';
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.animationDelay = Math.random() * 2 + 's';
+                confetti.style.animationDuration = (2 + Math.random() * 2) + 's';
+                container.appendChild(confetti);
+            }
+
+            // Clean up confetti after animation
+            setTimeout(() => {
+                container.innerHTML = '';
+            }, 5000);
+        }
+
+        // Navigation
+        function goToDashboard() {
+            window.location.href = 'dashboard.html';
+        }
+
+        function goToProfile() {
+            window.location.href = 'profile.html';
+        }
+
+        function goToDiscover() {
+            alert('Discover coming soon!');
+        }
+
+        function goToCreate() {
+            window.location.href = 'dashboard.html#create';
+        }
+
+        function goToInbox() {
+            alert('Inbox coming soon!');
+        }
+    </script>
+</body>
+</html>
